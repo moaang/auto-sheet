@@ -2267,7 +2267,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1038';
+    const APP_VERSION = '1039';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -3566,6 +3566,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1039", "Camera label geometry", ["Camera text and marks use their actual bounds when arranging multiline instructions."]],
         ["ver1038", "Camera instruction spacing", ["Multiline camera instructions wrap to fit and move clear of nearby marks."]],
         ["ver1037", "Camera instruction text", ["Multiline camera instructions use natural character widths and white backing sized to each line."]],
         ["ver1036", "Multiline camera directions", ["Camera directions received as a multiline instruction print within one bracket."]],
@@ -3739,6 +3740,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1039", "撮影指示の配置", ["文字や記号の実寸に合わせて複数行の撮影指示を配置します。"]],
         ["ver1038", "撮影指示の間隔", ["複数行の撮影指示を欄の幅に合わせて改行し、周囲の記号を避けて配置します。"]],
         ["ver1037", "撮影指示の文字", ["複数行の撮影指示を自然な文字幅で表示し、白地を各行の文字に合わせます。"]],
         ["ver1036", "撮影指示の複数行表示", ["受け取った複数行の撮影指示を一つの括弧にまとめて出力します。"]],
@@ -3912,6 +3914,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1039", "촬영 지시 배치", ["글자와 기호가 차지하는 실제 크기로 여러 줄 촬영 지시를 배치합니다."]],
         ["ver1038", "촬영 지시 간격", ["여러 줄 촬영 지시는 폭에 맞춰 줄을 나누고 주변 기호를 피해 배치합니다."]],
         ["ver1037", "촬영 지시 글자", ["여러 줄 촬영 지시를 자연 폭으로 쓰고 흰 바탕은 줄마다 글자 크기에 맞춥니다."]],
         ["ver1036", "촬영 지시 여러 줄", ["여러 줄로 받은 촬영 지시를 괄호 하나에 출력합니다."]],
@@ -4085,6 +4088,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1039", "摄影指示布局", ["根据文字和符号的实际范围排版多行摄影指示。"]],
         ["ver1038", "摄影指示间距", ["多行摄影指示按可用宽度换行，并避开周围的符号。"]],
         ["ver1037", "摄影指示文字", ["多行摄影指示采用自然字宽，并按每行文字大小绘制白底。"]],
         ["ver1036", "多行摄影指示", ["将收到的多行摄影指示输出在同一个括号内。"]],
@@ -16467,121 +16471,204 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return seg.label || seg.endLabel ? [] : String(seg.text || '').split('\\n').map(s => s.trim()).filter(Boolean);
     }
 
-    function drawMultilineSheetCameraInstruction(seg, lines, area, peers, emit) {
-      const { x, width, count, first, last, edge } = area;
-      const lane = seg.lane || 0;
-      const step = count > 1 ? Math.max(0, width - 24) / (count - 1) : 0;
-      const center = x + 12 + step * lane;
-      const left = lane ? center - step / 2 : x;
-      const right = lane < count - 1 ? center + step / 2 : x + width;
-      const bracket = left + 4, textX = bracket + 9;
-      const from = Math.max(first, seg.from), to = Math.min(last, seg.to);
-      const top = edge(from), bottom = edge(to + 1);
-      const rowHeight = edge(from + 1) - top;
-      const y0 = top + rowHeight / 2, y1 = bottom - (bottom - edge(to)) / 2;
-      const mid = (y0 + y1) / 2, availableWidth = right - textX - 2;
-      const family = 'Arial, "Yu Gothic", sans-serif', weight = 600, maxSize = 16;
-      const ctx = document.createElement('canvas').getContext('2d');
-      const font = size => { ctx.font = weight + ' ' + size + 'px ' + family; };
-      const measure = text => {
+    function makeTimesheetCameraPainter(area, emit) {
+      const { x, width, count, first, last, edge, preview, track } = area;
+      const right = x + width, family = 'Arial, "Yu Gothic", sans-serif', weight = 600;
+      let ctx;
+      const occupied = [], pending = [], measures = new Map();
+      const gap = count > 1 ? Math.max(0, width - 24) / (count - 1) : width - 12;
+      const rail = lane => x + 12 + (count > 1 ? gap * (lane || 0) : 0);
+      const clamp = (value, lo, hi) => Math.max(lo, Math.min(hi, value));
+
+      function measure(text, size) {
+        const key = size + ':' + text;
+        if (measures.has(key)) return measures.get(key);
+        ctx ||= document.createElement('canvas').getContext('2d');
+        ctx.font = weight + ' ' + size + 'px ' + family;
         const m = ctx.measureText(text);
-        return { text, left: Math.max(0, m.actualBoundingBoxLeft), right: Math.max(m.width, m.actualBoundingBoxRight),
-          up: Math.max(0, m.actualBoundingBoxAscent), down: Math.max(0, m.actualBoundingBoxDescent) };
-      };
-      const spanWidth = (box, scale = 1) => (box.left + box.right) * scale + 4;
-      font(maxSize);
-      const layouts = [lines];
-      const words = lines[0].includes('→') ? [] : lines[0].split(/\s+/);
-      if (words.length > 1) {
-        let best = Infinity, heading;
-        for (let i = 1; i < words.length; i++) {
-          const split = [words.slice(0, i).join(' '), words.slice(i).join(' ')];
-          const w = Math.max(...split.map(text => spanWidth(measure(text))));
-          if (w < best) { best = w; heading = split; }
-        }
-        layouts.push(heading.concat(lines.slice(1)));
+        const box = { text, size, advance: m.width, left: -m.actualBoundingBoxLeft - 2,
+          right: m.actualBoundingBoxRight + 2, up: m.actualBoundingBoxAscent, down: m.actualBoundingBoxDescent };
+        measures.set(key, box);
+        return box;
       }
-      const options = layouts.map(rows => ({ rows, fullWidth: Math.max(...rows.map(text => spanWidth(measure(text)))) }));
-      const blocked = (area.seriesMarks || []).filter(mark => mark.lane !== lane)
-        .map(mark => [mark.y - rowHeight * 1.5, mark.y + rowHeight * 1.5]);
-      const reserve = f => {
-        if (f >= first - 1 && f <= last + 1) blocked.push([edge(f) - rowHeight, edge(f) + rowHeight * 2]);
-      };
-      for (const peer of peers) {
-        if (peer === seg || (peer.lane || 0) === lane || peer.to < from || peer.from > to) continue;
-        if (cameraInstructionLines(peer).length <= 1) {
-          if (peer.label || peer.previewStyle) reserve(peer.from);
-          if (peer.endLabel) reserve(peer.to);
-          if (peer.text) {
-            reserve(Math.floor((peer.from + peer.to) / 2));
-            reserve(Math.floor((Math.max(first, peer.from) + Math.min(last, peer.to)) / 2));
-          }
-        }
+      function characters(m, at, middle, scale = 1) {
+        const h = m.up + m.down + 2;
+        return { m, at, middle, scale, left: at + m.left * scale, right: at + m.right * scale,
+          top: middle - h / 2, bottom: middle + h / 2 };
       }
-      blocked.sort((a, b) => a[0] - b[0]);
-      const fit = scale => {
-        let choice = null;
-        const tryGap = (start, end) => {
-          if (end <= start) return;
-          for (const { rows, fullWidth } of options) {
-            let size = Math.min(maxSize, (availableWidth - 4) * maxSize / Math.max(1, (fullWidth - 4) * scale),
-              (end - start) / (1.25 * rows.length));
-            for (; size >= 7; size -= 0.5) {
-              font(size);
-              const boxes = rows.map(measure), w = Math.max(...boxes.map(b => spanWidth(b, scale)));
-              const lineHeight = Math.max(...boxes.map(b => b.up + b.down + 2));
-              const spacing = Math.max(size * 1.25, lineHeight), h = spacing * (rows.length - 1) + lineHeight;
-              if (w > availableWidth || h > end - start) continue;
-              const y = Math.max(start + h / 2, Math.min(end - h / 2, mid));
-              const offset = Math.abs(y - mid);
-              if (!choice || size > choice.size || (size === choice.size && (w < choice.width * 0.8 ||
-                (w <= choice.width && offset < choice.offset)))) {
-                choice = { size, boxes, width: w, y, spacing, offset, scale };
-              }
-              break;
-            }
-          }
-        };
-        let start = top;
-        for (const [a, b] of blocked) {
-          if (a >= bottom) break;
-          if (b <= start) continue;
-          tryGap(start, a);
-          start = Math.max(start, b);
-        }
-        tryGap(start, bottom);
-        return choice;
-      };
-      let layout = fit(1);
-      if (!layout || layout.size < 10) {
-        const condensed = fit(0.85);
-        if (condensed && (!layout || condensed.size > layout.size)) layout = condensed;
+      function print(box, fill, edit, backing = true) {
+        const { m, at, middle, scale, left, right, top, bottom } = box;
+        if (backing) emit('rect', { x: left, y: top, width: right - left, height: bottom - top,
+          fill: '#fff', 'fill-opacity': 0.5, 'pointer-events': 'none' });
+        const attrs = { x: at, y: middle + (m.up - m.down) / 2, fill, 'font-family': family,
+          'font-size': m.size, 'font-weight': weight, 'dominant-baseline': 'alphabetic' };
+        if (scale !== 1) attrs.transform = 'translate(' + at + ' 0) scale(' + scale + ' 1) translate(' + (-at) + ' 0)';
+        emit('text', attrs, m.text, edit);
+        if (track) occupied.push(box);
       }
-      const warning = !layout && '撮影指示が重なっています / Camera instructions overlap: ' + lines.join(' / ');
-      if (warning && !area.preview) throw new Error(warning);
-      const firstCap = seg.from === from ? bracket + 6 : bracket, lastCap = seg.to === to ? bracket + 6 : bracket;
-      emit('path', { d: 'M' + firstCap + ' ' + y0 + 'H' + bracket + 'V' + y1 + 'H' + lastCap,
-        fill: 'none', stroke: '#111', 'stroke-width': 1.5 });
-      if (warning) {
-        const item = emit('text', { x: bracket + 2, y: mid, fill: '#a52920', 'font-size': 12,
-          'dominant-baseline': 'central', 'aria-label': warning }, '⚠');
+      function label(value, cx, cy, size = 16, anchor = 'middle', fill = '#111', edit, backing = true) {
+        if (!value) return;
+        let m = measure(value, size);
+        const available = Math.max(1, width - 4);
+        while (m.right - m.left > available && size > 7) m = measure(value, size = Math.max(7, size - 1));
+        const scale = Math.min(1, available / (m.right - m.left));
+        const at = cx - scale * (anchor === 'middle' ? m.advance / 2 : anchor === 'end' ? m.advance : 0);
+        print(characters(m, clamp(at, x + 2 - m.left * scale, right - 2 - m.right * scale), cy, scale), fill, edit, backing);
+      }
+      function warn(x, y, value, edit) {
+        const warning = '撮影指示が重なっています / Camera instructions overlap: ' + value;
+        if (!preview) throw new Error(warning);
+        const item = emit('text', { x, y, fill: '#a52920', 'font-size': 12,
+          'dominant-baseline': 'central', 'aria-label': warning }, '⚠', edit);
         const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
         title.textContent = warning;
         item.appendChild(title);
-        return;
       }
-      const placed = layout.boxes.map((b, i) => ({ ...b,
-        y: layout.y + (i - (layout.boxes.length - 1) / 2) * layout.spacing + (b.up - b.down) / 2 }));
-      for (const b of placed) {
-        emit('rect', { x: textX - b.left * layout.scale - 2, y: b.y - b.up - 1, width: spanWidth(b, layout.scale),
-          height: b.up + b.down + 2, fill: '#fff', 'fill-opacity': 0.5, 'pointer-events': 'none' });
+      function stroke(x1, y1, x2, y2, w, owner) {
+        if (!track) return;
+        const pad = w / 2;
+        occupied.push({ left: Math.min(x1, x2) - pad, right: Math.max(x1, x2) + pad,
+          top: Math.min(y1, y2) - pad, bottom: Math.max(y1, y2) + pad, owner });
       }
-      for (const b of placed) {
-        const attrs = { x: textX, y: b.y, fill: '#111', 'font-family': family, 'font-size': layout.size,
-          'font-weight': weight, 'dominant-baseline': 'alphabetic' };
-        if (layout.scale !== 1) attrs.transform = 'translate(' + textX + ' 0) scale(' + layout.scale + ' 1) translate(' + (-textX) + ' 0)';
-        emit('text', attrs, b.text);
+      function guide(x1, y1, x2, y2, w = 1.1) {
+        emit('line', { x1, y1, x2, y2, stroke: '#111', 'stroke-width': w });
+        stroke(x1, y1, x2, y2, w);
       }
+      function bow(laneX, y0, y1, rowH, value, edit) {
+        if (y1 <= y0) return;
+        const span = y1 - y0 + rowH, mid = (y0 + y1) / 2;
+        const bend = Math.min(15, Math.max(5, span * 0.11), Math.max(4, gap * 0.3));
+        const clear = value ? Math.min(rowH * 0.62, span * 0.42) : 0;
+        let d = '', prev;
+        for (let i = 0; i <= 48; i++) {
+          const t = i / 48, py = y0 + (y1 - y0) * t;
+          if (py - y0 < 5 || y1 - py < 5 || (clear && Math.abs(py - mid) < clear)) { prev = null; continue; }
+          const px = laneX + 4 * bend * (1 - t) * t;
+          d += (prev ? 'L' : 'M') + px.toFixed(2) + ' ' + py.toFixed(2);
+          if (prev) stroke(prev[0], prev[1], px, py, 1);
+          prev = [px, py];
+        }
+        if (d) emit('path', { d, fill: 'none', stroke: '#111', 'stroke-width': 1, 'stroke-linecap': 'round' });
+        label(value, laneX + bend, mid, 16, 'middle', '#111', edit);
+      }
+      function endpoint(laneX, mid, value, annotation, rowH) {
+        const base = Math.min(10, rowH * 0.4);
+        const scale = Math.min(1, Math.max(0.4, gap / (base * 2 + 6)));
+        const r = base * scale;
+        const cx = clamp(gap < 20 ? laneX : laneX + r + 10, x + r + 2, right - r - 2);
+        if (Array.from(value).length === 1) {
+          emit('circle', { cx, cy: mid, r, fill: '#fff', stroke: '#111', 'stroke-width': 1.1 });
+          stroke(cx - r, mid - r, cx + r, mid + r, 1.1);
+          label(value, cx, mid, 12 * scale, 'middle', '#111', undefined, false);
+        } else label('(' + value + ')', cx, mid, 11 * scale);
+        if (annotation) {
+          const size = 7 * scale;
+          if (cx + r + measure(annotation, size).right + 3 <= right) label(annotation, cx + r + 2, mid, size, 'start');
+          else label(annotation, cx - r - 2, mid, size, 'end');
+        }
+        return { cx, r, scale };
+      }
+      function polygon(points, fill = 'rgba(31,111,235,.42)', sw = 1.4) {
+        emit('polygon', { points: points.map(p => p.join(',')).join(' '), fill, stroke: '#111',
+          'stroke-width': sw, 'pointer-events': 'none' });
+        const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
+        stroke(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), sw);
+      }
+      function shape(kind, lane, top, height) {
+        const laneW = width / Math.max(3, count);
+        const w = Math.min(Math.max(8, width - 8), Math.max(18, Math.min(width - 10, laneW * 0.82) * (2 / 3)));
+        const x1 = clamp(rail(lane) - w / 2, x + 4, right - 4 - w), x2 = x1 + w, cx = (x1 + x2) / 2;
+        const y1 = top + 2, y2 = top + Math.max(4, height - 2), midY = (y1 + y2) / 2;
+        if (y2 <= y1 + 2) return null;
+        if (kind === 'fi') polygon([[cx, y1], [x2, y2], [x1, y2]]);
+        if (kind === 'fo') polygon([[x1, y1], [x2, y1], [cx, y2]]);
+        if (kind === 'ol') {
+          polygon([[x1, y1], [x2, y1], [cx, midY]]);
+          polygon([[cx, midY], [x2, y2], [x1, y2]]);
+        }
+        return { x1, x2, cx, y1, y2, midY };
+      }
+      function multiline(seg, lines, edit) {
+        const from = Math.max(first, seg.from), to = Math.min(last, seg.to);
+        const top = edge(from), bottom = edge(to + 1);
+        const y0 = (top + edge(from + 1)) / 2, y1 = (edge(to) + bottom) / 2;
+        const lane = seg.lane || 0, bracket = lane ? rail(lane) - gap / 2 + 4 : x + 4;
+        const firstCap = seg.from === from ? bracket + 6 : bracket, lastCap = seg.to === to ? bracket + 6 : bracket;
+        emit('path', { d: 'M' + firstCap + ' ' + y0 + 'H' + bracket + 'V' + y1 + 'H' + lastCap,
+          fill: 'none', stroke: '#111', 'stroke-width': 1.5 });
+        stroke(bracket, y0, bracket, y1, 1.5, seg);
+        stroke(bracket, y0, firstCap, y0, 1.5, seg);
+        stroke(bracket, y1, lastCap, y1, 1.5, seg);
+        pending.push({ seg, lines, edit, top, bottom, mid: (y0 + y1) / 2, bracket });
+      }
+      function nearestY(blocked, lo, hi, middle) {
+        let answer, edge = lo;
+        for (const [a, b] of blocked.sort((x1, x2) => x1[0] - x2[0])) {
+          if (b <= edge) continue;
+          if (a >= hi) break;
+          if (a >= edge) {
+            const y = clamp(middle, edge, a);
+            if (answer === undefined || Math.abs(y - middle) < Math.abs(answer - middle)) answer = y;
+          }
+          edge = b;
+        }
+        if (edge <= hi) {
+          const y = clamp(middle, edge, hi);
+          if (answer === undefined || Math.abs(y - middle) < Math.abs(answer - middle)) answer = y;
+        }
+        return answer;
+      }
+      function place({ seg, lines, edit, top, bottom, mid, bracket }) {
+        const variants = [lines], words = lines[0].includes('→') ? [] : lines[0].split(/\s+/);
+        if (words.length > 1) {
+          let least = Infinity, split;
+          for (let i = 1; i < words.length; i++) {
+            const parts = [words.slice(0, i).join(' '), words.slice(i).join(' ')];
+            const w = Math.max(...parts.map(t => { const m = measure(t, 16); return m.right - m.left; }));
+            if (w < least) { split = parts; least = w; }
+          }
+          variants.push(split.concat(lines.slice(1)));
+        }
+        let best;
+        for (let size = 16; size >= 7 && !best; size -= 0.5) {
+          for (const rows of variants) {
+            const metrics = rows.map(t => measure(t, size));
+            const step = Math.max(size * 1.25, ...metrics.map(m => m.up + m.down + 2));
+            for (const scale of (size < 10 ? [1, 0.85] : [1])) {
+              const span = Math.max(...metrics.map(m => (m.right - m.left) * scale));
+              for (const side of [1, -1]) {
+                const boxes = metrics.map((m, i) => characters(m, side === 1 ? bracket + 9 : bracket - 4 - m.right * scale,
+                  (i - (metrics.length - 1) / 2) * step, scale));
+                if (boxes.some(b => b.left < x + 1 || b.right > right - 1)) continue;
+                const lo = top - boxes[0].top, hi = bottom - boxes[boxes.length - 1].bottom;
+                if (lo > hi) continue;
+                const blocked = [];
+                for (const b of boxes) for (const o of occupied) {
+                  if (o.owner !== seg && b.left < o.right + 1 && b.right > o.left - 1) {
+                    blocked.push([o.top - b.bottom - 1, o.bottom - b.top + 1]);
+                  }
+                }
+                const at = nearestY(blocked, lo, hi, mid);
+                if (at === undefined) continue;
+                const offset = Math.abs(at - mid);
+                if (!best || scale > best.scale || (scale === best.scale &&
+                    (span < best.span * 0.8 || (span <= best.span && offset < best.offset)))) {
+                  best = { at, boxes, span, offset, scale };
+                }
+              }
+            }
+          }
+        }
+        if (!best) return warn(bracket + 2, mid, lines.join(' / '), edit);
+        for (const b of best.boxes) {
+          print({ ...b, middle: b.middle + best.at, top: b.top + best.at, bottom: b.bottom + best.at }, '#111', edit);
+        }
+      }
+      function finish() {
+        pending.sort((a, b) => (a.seg.lane || 0) - (b.seg.lane || 0) || a.seg.from - b.seg.from || a.seg.to - b.seg.to);
+        pending.forEach(place);
+      }
+      return { rail, guide, label, bow, endpoint, polygon, shape, multiline, finish };
     }
 
     function getCameraSegmentDisplayText(seg) {
@@ -16601,44 +16688,24 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return style;
     }
 
-    function drawCameraFilledTriangle(cx, cy, edge) {
-      const size = 15;
-      const half = size / 2;
-      const points = edge === 'end'
-        ? [[cx - half, cy], [cx + half, cy], [cx, cy - size]]
-        : [[cx - half, cy], [cx + half, cy], [cx, cy + size]];
-      appendSvgNode(el('polygon', {
-        points:points.map(function(point){ return point[0] + ',' + point[1]; }).join(' '),
-        fill:'#111',
-        stroke:'#111',
-        'stroke-width':1,
-        'pointer-events':'none'
-      }));
-    }
-
-    function drawCameraMarkerEndpoint(areaX, areaW, rowTop, rowH, lane, laneCount, markerStyle, edge, labelValue, nameEdit) {
-      const guideX = getDistributedLaneX(areaX, areaW, lane || 0, laneCount, 12);
-      const edgeY = edge === 'end' ? rowTop + rowH : rowTop;
-      const midY = rowTop + rowH / 2;
-      const labelY = midY;
-      const endpointLabel = String(labelValue == null ? '' : labelValue).trim();
-      const laneGap = laneCount > 1 ? (areaW - 24) / (laneCount - 1) : (areaW - 12);
-      const baseOffset = 11, baseRingR = sheetMarkerCircleRadius(rowH, rowH);
-      const laneScale = Math.max(0.35, Math.min(1, (laneGap * 0.85) / (baseOffset + baseRingR * 2)));
-      if (markerStyle === '▲') drawCameraFilledTriangle(guideX, edgeY, edge);
-      else if (markerStyle === '-') line(guideX - 8, midY, guideX + 10, midY, '#111', 1.6);
+    function drawCameraMarkerEndpoint(paint, guideX, rowTop, rowH, markerStyle, edge, labelValue, nameEdit) {
+      const y = rowTop + rowH / 2;
+      const value = String(labelValue == null ? '' : labelValue).trim();
+      if (markerStyle === '▲') {
+        const edgeY = edge === 'end' ? rowTop + rowH : rowTop;
+        const tip = edgeY + (edge === 'end' ? -15 : 15);
+        paint.polygon([[guideX - 7.5, edgeY], [guideX + 7.5, edgeY], [guideX, tip]], '#111', 1);
+      } else if (markerStyle === '-') paint.guide(guideX - 8, y, guideX + 10, y, 1.6);
       else return null;
-      if (!endpointLabel) return null;
-      const labelX = guideX + baseOffset * laneScale;
-      drawCircledCameraEndpointLabel(labelX, labelY, endpointLabel, rowH, laneScale);
-      return nameEdit ? makeCameraEndpointNameHit(labelX, labelY, endpointLabel, rowH, laneScale, nameEdit) : null;
+      if (!value) return null;
+      const placement = paint.endpoint(guideX, y, value, String((state.cameraEndpointFr && state.cameraEndpointFr[value]) || '').trim(), rowH);
+      return nameEdit ? makeCameraEndpointNameHit(placement, y, value, rowH, nameEdit) : null;
     }
 
-    function makeCameraEndpointNameHit(cx, cy, label, rowH, laneScale, nameEdit) {
-      const size = cellOutputSize(12) * laneScale;
-      const r = sheetMarkerCircleRadius(rowH, rowH) * laneScale;
-      const width = label.length === 1 ? r * 2 : (label.length + 2) * cellOutputSize(11) * laneScale * 0.62;
-      const x = label.length === 1 ? cx : cx - width / 2;
+    function makeCameraEndpointNameHit({ cx, r, scale }, cy, label, rowH, nameEdit) {
+      const size = 12 * scale;
+      const width = label.length === 1 ? r * 2 : (label.length + 2) * 11 * scale * 0.62;
+      const x = cx - width / 2;
       const half = Math.max(r, size * 0.7, rowH * 0.6);
       const hit = el('rect', { x:x - 2, y:cy - half, width:width + 4, height:half * 2, fill:'transparent', stroke:'none', 'pointer-events':'all', 'font-size':size, 'text-anchor':'start' });
       const seg = nameEdit.seg, field = nameEdit.field;
@@ -16649,70 +16716,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       });
     }
 
-    function drawCircledCameraEndpointLabel(cx, cy, rawLabel, rowH, laneScale) {
-      const str = String(rawLabel == null ? '' : rawLabel).trim();
-      if (!str) return;
-      const sc = laneScale == null ? 1 : laneScale;
-      const annot = String((state.cameraEndpointFr && state.cameraEndpointFr[str]) || '').trim();
-      if (str.length !== 1) {
-        const wide = '(' + str + ')' + (annot ? ' ' + annot : '');
-        drawTextPlate(cx, cy, wide, cellOutputSize(11) * sc, 'middle', false, false);
-        text(cx, cy, wide, cellOutputSize(11) * sc, 'middle', '700', '#111');
-        return;
-      }
-      const r = sheetMarkerCircleRadius(rowH, rowH) * sc;
-      const ringX = cx + r;
-      appendSvgNode(el('circle', { cx:ringX, cy:cy, r:r, fill:'#fff', 'fill-opacity':0.5, stroke:'#111', 'stroke-width':cellOutputStroke(1.1), 'pointer-events':'none' }));
-      const numSize = cellOutputSize(12) * sc;
-      const node = text(ringX, cy + numSize * 0.33, str, numSize, 'middle', '700', '#111');
-      node.setAttribute('dominant-baseline', 'alphabetic');
-      if (annot) {
-        const aSize = cellOutputSize(7) * sc;
-        drawTextPlate(ringX + r + aSize * 0.3, cy + aSize * 0.33, annot, aSize, 'start', false, true);
-        const aNode = text(ringX + r + aSize * 0.3, cy + aSize * 0.33, annot, aSize, 'start', '600', '#111');
-        aNode.setAttribute('dominant-baseline', 'alphabetic');
-      }
-    }
-
-    function drawCameraBow(laneX, yTop, yBottom, spanH, rowH, label, laneGap, editConfig) {
-      if (yBottom <= yTop) return;
-      const bow = laneGap == null
-        ? Math.min(15, Math.max(5, spanH * 0.11))
-        : Math.min(15, Math.max(5, spanH * 0.11), Math.max(4, laneGap * 0.3));
-      const ctrlX = laneX + bow * 2;
-      const midY = (yTop + yBottom) / 2;
-      const gapH = label ? Math.min(rowH * 0.62, spanH * 0.42) : 0;
-      let acc = [];
-      const flush = function() {
-        if (acc.length > 1) {
-          appendSvgNode(el('path', {
-            d:'M' + acc.map(function(p){ return p[0].toFixed(2) + ' ' + p[1].toFixed(2); }).join('L'),
-            fill:'none', stroke:'#111', 'stroke-width':1, 'stroke-linecap':'round', 'pointer-events':'none'
-          }));
-        }
-        acc = [];
-      };
-      for (let k = 0; k <= 48; k++) {
-        const t = k / 48, mt = 1 - t;
-        const py = yTop + (yBottom - yTop) * t;
-        if (py - yTop < 5 || yBottom - py < 5) { flush(); continue; }
-        if (gapH && Math.abs(py - midY) < gapH) { flush(); continue; }
-        acc.push([mt * mt * laneX + 2 * mt * t * ctrlX + t * t * laneX, py]);
-      }
-      flush();
-      if (label) {
-        drawTextPlate(laneX + bow, midY, label, 22, 'middle', true, false);
-        drawCompactText(laneX + bow, midY, label, 22, 'middle', '600', '#111', editConfig);
-      }
-    }
-
-    function drawCameraSeriesBows(block, cameraSegs, cameraLaneCount) {
+    function drawCameraSeriesBows(block, cameraSegs, paint) {
       const list = Array.isArray(state.cameraSeries) ? state.cameraSeries : [];
-      const marks = [];
-      if (!list.length) return marks;
-      const area = getCameraArea(block);
+      if (!list.length) return;
       const rowH = getOutputRowH(block, 'camera');
-      const laneGap = cameraLaneCount > 1 ? (area.w - 24) / (cameraLaneCount - 1) : (area.w - 12);
       list.forEach(function(series){
         const name = String(series && series.name || '').trim();
         const lines = (series && Array.isArray(series.lines)) ? series.lines : [];
@@ -16727,26 +16734,24 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const to = Math.min(wholeTo, block.end);
         if (to <= from) return;
         const lane = mine[0].lane || 0;
-        const laneX = getDistributedLaneX(area.x, area.w, lane, cameraLaneCount, 12);
+        const laneX = paint.rail(lane);
         const yTop = getOutputRowTop(block, from, 'camera') + getOutputRowH(block, 'camera', from) / 2;
         const yBottom = getOutputRowTop(block, to, 'camera') + getOutputRowH(block, 'camera', to) / 2;
         const globalMid = wholeFrom + (wholeTo - wholeFrom) / 2;
         const label = (globalMid >= from && globalMid <= to) ? name : '';
-        if (label) marks.push({ lane, y: (yTop + yBottom) / 2 });
-        drawCameraBow(laneX, yTop, yBottom, getOutputRowTop(block, to + 1, 'camera') - getOutputRowTop(block, from, 'camera'), rowH, label, laneGap, null);
+        paint.bow(laneX, yTop, yBottom, rowH, label);
       });
-      return marks;
     }
 
-    function drawCameraRangeCurve(guideX, guideTop, guideBottom, rowH, seg, from, to, editConfig, laneGap) {
+    function drawCameraRangeCurve(paint, guideX, guideTop, guideBottom, rowH, seg, from, to, editConfig) {
       if (guideBottom <= guideTop) return;
       if (isCameraFrameLabelledSegment(seg)) return;
       const displayText = getCameraSegmentDisplayText(seg);
       const hasText = !!String(displayText || '').trim();
       const globalMid = seg.from + (seg.to - seg.from) / 2;
       const midInThisBlock = hasText && globalMid >= from && globalMid <= to;
-      drawCameraBow(guideX, guideTop + rowH / 2, guideBottom - rowH / 2, guideBottom - guideTop, rowH,
-                    midInThisBlock ? String(displayText || '') : '', laneGap, editConfig);
+      paint.bow(guideX, guideTop + rowH / 2, guideBottom - rowH / 2, rowH,
+                    midInThisBlock ? String(displayText || '') : '', editConfig);
     }
 
     function normalizeCameraShapeToken(value) {
@@ -16785,58 +16790,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return !!(info && (info.field === 'label' || info.field === 'preview') && String(seg && seg.text || '').trim());
     }
 
-    function appendCameraSpecialShapePolygon(points, fill, stroke) {
-      appendSvgNode(el('polygon', {
-        points:points.map(function(point){ return point[0] + ',' + point[1]; }).join(' '),
-        fill:fill || 'rgba(31,111,235,.42)',
-        stroke:stroke || '#111111',
-        'stroke-width':1.4,
-        'pointer-events':'none'
-      }));
-    }
-
-    const CAMERA_SPECIAL_SHAPE_WIDTH_SCALE = 2 / 3;
-
-    function renderCameraSpecialShape(shape, areaX, areaW, rowTop, height, lane, laneCount) {
-      if (!shape) return false;
-      const laneX = getDistributedLaneX(areaX, areaW, lane || 0, laneCount, 12);
-      const laneW = areaW / Math.max(3, Math.max(1, laneCount));
-      const baseW = Math.max(18, Math.min(areaW - 10, laneW * 0.82));
-      const usableW = Math.min(Math.max(8, areaW - 8), Math.max(18, baseW * CAMERA_SPECIAL_SHAPE_WIDTH_SCALE));
-      const minX = areaX + 4;
-      const maxX = areaX + areaW - 4;
-      let x1 = laneX - usableW / 2;
-      let x2 = laneX + usableW / 2;
-      if (x1 < minX) {
-        x1 = minX;
-        x2 = x1 + usableW;
-      }
-      if (x2 > maxX) {
-        x2 = maxX;
-        x1 = x2 - usableW;
-      }
-      const cx = (x1 + x2) / 2;
-      const y1 = rowTop + 2;
-      const y2 = rowTop + Math.max(4, height - 2);
-      const midY = (y1 + y2) / 2;
-      if (y2 <= y1 + 2) return false;
-      if (shape === 'fi') {
-        appendCameraSpecialShapePolygon([[cx, y1], [x2, y2], [x1, y2]]);
-        return { x1:x1, x2:x2, cx:cx, y1:y1, y2:y2, midY:midY };
-      }
-      if (shape === 'fo') {
-        appendCameraSpecialShapePolygon([[x1, y1], [x2, y1], [cx, y2]]);
-        return { x1:x1, x2:x2, cx:cx, y1:y1, y2:y2, midY:midY };
-      }
-      if (shape === 'ol') {
-        appendCameraSpecialShapePolygon([[x1, y1], [x2, y1], [cx, midY]]);
-        appendCameraSpecialShapePolygon([[cx, midY], [x2, y2], [x1, y2]]);
-        return { x1:x1, x2:x2, cx:cx, y1:y1, y2:y2, midY:midY };
-      }
-      return false;
-    }
-
-    function drawCameraTargetShapeText(areaX, areaW, shapeLayout, seg, shapeInfo) {
+    function drawCameraTargetShapeText(paint, areaX, areaW, shapeLayout, seg, shapeInfo) {
+      const text = (x, y, value, size, anchor, weight, fill, edit) => paint.label(value, x, y, size, anchor, fill, edit, false);
       if (!shapeLayout || !isCameraTargetShapeSegment(seg, shapeInfo)) return;
       const targetText = String(seg && seg.text || '').trim();
       const shapeLabel = String(shapeInfo && shapeInfo.label || '').trim();
@@ -16876,7 +16831,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return { cel:String(m[1] || '').trim(), from:String(seg.label || '').trim(), to:String(seg.endLabel || '').trim() };
     }
 
-    function drawWithinCutOlLabels(areaX, areaW, layout, seg, info) {
+    function drawWithinCutOlLabels(paint, areaX, areaW, layout, seg, info) {
+      const text = (x, y, value, size, anchor, weight, fill, edit) => paint.label(value, x, y, size, anchor, fill, edit, false);
       if (!layout || !info) return;
       if (info.from) {
         text(layout.cx, layout.y1 + 11, info.from, 14, 'middle', '800', '#111', {
@@ -18918,23 +18874,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return node;
     }
 
-    function drawTextPlate(x, y, value, size, anchor, compact, alphabetic) {
-      const str = String(value == null ? '' : value);
-      if (!str) return null;
-      const sz = Number(size) || 22;
-      let w = 0;
-      Array.from(str).forEach(function(ch) {
-        w += /[\u3000-\u30ff\u3400-\u9fff\uff01-\uff60\uffe0-\uffe6]/.test(ch) ? sz : sz * 0.56;
-      });
-      if (compact) w *= 0.6667;
-      const px = anchor === 'middle' ? x - w / 2 : (anchor === 'end' ? x - w : x);
-      const py = alphabetic ? y - sz * 0.82 : y - sz * 0.66;
-      return appendSvgNode(el('rect', {
-        x: px - 2, y: py, width: w + 4, height: sz * 1.32,
-        fill:'#fff', 'fill-opacity':0.5, 'pointer-events':'none'
-      }));
-    }
-
     function drawTimelineBoxLabel(areaX, areaW, rowTop, rowH, lane, laneCount, labelValue, editConfig) {
       const label = String(labelValue || '').trim();
       if (!label) return null;
@@ -19089,7 +19028,16 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         }
       });
 
-      const seriesMarks = drawCameraSeriesBows(block, cameraSegs, cameraLaneCount);
+      if (!shouldDrawCurrentLayer()) return;
+      const paint = makeTimesheetCameraPainter({ x: cameraArea.x, width: cameraArea.w, count: cameraLaneCount,
+        first: block.start, last: block.end, preview: interactive !== false,
+        track: cameraSegs.some(s => s.to >= block.start && s.from <= block.end && cameraInstructionLines(s).length > 1),
+        edge: f => getOutputRowEdge(cameraRows, f - block.start) }, (type, attrs, value, edit) => {
+          const item = el(type, attrs, value);
+          if (edit && interactive !== false) attachEditableText(item, edit);
+          return appendSvgNode(item);
+        });
+      drawCameraSeriesBows(block, cameraSegs, paint);
       cameraSegs.forEach(function(seg){
         const from = Math.max(seg.from, block.start);
         const to = Math.min(seg.to, block.end);
@@ -19102,7 +19050,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const x = cameraArea.x;
         const w = cameraArea.w;
         const cameraLaneBounds = getDistributedLaneBounds(x, w, seg.lane || 0, cameraLaneCount, 12);
-        const guideX = getDistributedLaneX(x, w, seg.lane || 0, cameraLaneCount, 12);
+        const guideX = paint.rail(seg.lane);
         const cameraShapeInfo = getCameraSpecialShapeInfo(seg);
         const cameraShape = cameraShapeInfo ? cameraShapeInfo.shape : '';
         const cameraTargetShape = isCameraTargetShapeSegment(seg, cameraShapeInfo);
@@ -19120,39 +19068,34 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const instructionLines = cameraInstructionLines(seg);
         if (instructionLines.length > 1) {
           const editConfig = { laneMenu:true, get:function(){ return seg.text; }, set:function(v){ updateManualBlockField('camera', seg.id, 'text', v); } };
-          drawMultilineSheetCameraInstruction(seg, instructionLines, { x, width: w, count: cameraLaneCount, first: block.start,
-            last: block.end, seriesMarks, preview: interactive !== false, edge: f => getOutputRowEdge(cameraRows, f - block.start) }, cameraSegs, (type, attrs, value) => {
-              const item = el(type, attrs, value);
-              if (type === 'text') attachEditableText(item, editConfig);
-              return appendSvgNode(item);
-            });
+          paint.multiline(seg, instructionLines, editConfig);
         }
         else if (withinCutOl) {
-          const olLayout = renderCameraSpecialShape('ol', x, w, rowTop, height, seg.lane || 0, cameraLaneCount);
-          if (olLayout) drawWithinCutOlLabels(x, w, olLayout, seg, withinCutOl);
+          const olLayout = paint.shape('ol', seg.lane, rowTop, height);
+          if (olLayout) drawWithinCutOlLabels(paint, x, w, olLayout, seg, withinCutOl);
         }
         else if (cameraShape) {
-          const cameraShapeLayout = renderCameraSpecialShape(cameraShape, x, w, rowTop, height, seg.lane || 0, cameraLaneCount);
-          drawCameraTargetShapeText(x, w, cameraShapeLayout, seg, cameraShapeInfo);
+          const cameraShapeLayout = paint.shape(cameraShape, seg.lane, rowTop, height);
+          drawCameraTargetShapeText(paint, x, w, cameraShapeLayout, seg, cameraShapeInfo);
         }
         else {
           const guideTop = rowTop;
           const guideBottom = rowTop + height;
-          if (guideBottom > guideTop) line(guideX, guideTop, guideX, guideBottom, '#111', 1.1);
-          const camLaneGap = cameraLaneCount > 1 ? (w - 24) / (cameraLaneCount - 1) : (w - 12);
-          drawCameraRangeCurve(guideX, guideTop, guideBottom, rowH, seg, from, to, { laneMenu:true, get:function(){ return seg.text || ''; }, set:function(v){ updateManualBlockField('camera', seg.id, 'text', v); } }, camLaneGap);
+          if (guideBottom > guideTop) paint.guide(guideX, guideTop, guideX, guideBottom);
+          drawCameraRangeCurve(paint, guideX, guideTop, guideBottom, rowH, seg, from, to, { laneMenu:true, get:function(){ return seg.text || ''; }, set:function(v){ updateManualBlockField('camera', seg.id, 'text', v); } });
         }
         const splitsConnectedStartMark = normalizeCameraMarkerToken(cameraMarkerStyle) === '▲';
         if (instructionLines.length <= 1 && !withinCutOl && !cameraTargetShape && showsSegmentStart && (!cameraConnection.start || splitsConnectedStartMark)) {
-          endpointNameHits.push(drawCameraMarkerEndpoint(x, w, rowTop, rowH, seg.lane || 0, cameraLaneCount, cameraMarkerStyle, 'start', seg.label, interactive !== false && { seg:seg, field:'label' }));
+          endpointNameHits.push(drawCameraMarkerEndpoint(paint, guideX, rowTop, rowH, cameraMarkerStyle, 'start', seg.label, interactive !== false && { seg:seg, field:'label' }));
         }
         if (!withinCutOl && !cameraTargetShape && seg.endLabel && showsSegmentEnd) {
           const endRowTop = getOutputRowEdge(cameraRows, seg.to - block.start);
-          endpointNameHits.push(drawCameraMarkerEndpoint(x, w, endRowTop, rowH, seg.lane || 0, cameraLaneCount, cameraMarkerStyle, 'end', seg.endLabel, interactive !== false && { seg:seg, field:'endLabel' }));
+          endpointNameHits.push(drawCameraMarkerEndpoint(paint, guideX, endRowTop, rowH, cameraMarkerStyle, 'end', seg.endLabel, interactive !== false && { seg:seg, field:'endLabel' }));
         }
         if (interactive !== false && showsSegmentStart) addTimelineEdgeHandle(block, rowTop, 'camera', seg, 'from', cameraLaneBounds.x, cameraLaneBounds.w, cameraStartEdgeGuide);
         if (interactive !== false && showsSegmentEnd) addTimelineEdgeHandle(block, rowTop + height, 'camera', seg, 'to', cameraLaneBounds.x, cameraLaneBounds.w, cameraEndEdgeGuide);
       });
+      paint.finish();
       endpointNameHits.forEach(function(hit){ if (hit) appendSvgNode(hit); });
       });
     }
