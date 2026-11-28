@@ -2267,7 +2267,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1035';
+    const APP_VERSION = '1036';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -3566,6 +3566,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1036", "Multiline camera directions", ["Camera directions received as a multiline instruction print within one bracket."]],
         ["ver1035", "Cel transfer", ["A sending cel can have only one receiving cel per frame."]],
         ["ver1034", "Dialogue placement from MoArt", ["Sheets made in MoArt keep MoArt’s dialogue columns and the frames where you placed each character, on the sheet and in 「セリフから」.", "If you change a line’s timing, speaker or text, that line goes back to automatic placement."]],
         ["ver1031", "Export confirmation buttons", ["Single and batch export buttons now use “내보내기” in Korean. Retry buttons have shorter labels in Korean and English."]],
@@ -3736,6 +3737,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1036", "撮影指示の複数行表示", ["受け取った複数行の撮影指示を一つの括弧にまとめて出力します。"]],
         ["ver1035", "セル移動", ["同じコマで送り元セルから移せる先は1セルまでです。"]],
         ["ver1034", "MoArtのセリフ配置を保持", ["MoArtで作ったシートは、セリフの列と文字を置いたコマをそのまま使います。シート表示と「セリフから」の両方に反映されます。", "その行の時間・話者・本文を変えると、その行は自動配置に戻ります。"]],
         ["ver1031", "書き出しの確認ボタン", ["韓国語表示では、個別・一括の書き出しボタンに「내보내기」と表示されます。韓国語と英語では、再試行ボタンの文言も短くなりました。"]],
@@ -3906,6 +3908,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1036", "촬영 지시 여러 줄", ["여러 줄로 받은 촬영 지시를 괄호 하나에 출력합니다."]],
         ["ver1035", "셀 이관", ["같은 코마에서 출발 셀 하나가 보낼 수 있는 대상은 한 셀입니다."]],
         ["ver1034", "MoArt 대사 배치 유지", ["MoArt에서 만든 시트는 대사 열과 글자를 놓은 코마를 그대로 씁니다. 시트 표시와 「セリフから」에 모두 반영됩니다.", "그 줄의 시간·화자·본문을 고치면 그 줄은 자동 배치로 돌아갑니다."]],
         ["ver1031", "파일 내보내기 버튼", ["현재 시트나 여러 작업을 파일로 만들 때 확인 버튼에 ‘내보내기’가 표시됩니다. 한국어와 영어의 다시 내보내기 문구도 짧아졌습니다."]],
@@ -4076,6 +4079,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1036", "多行摄影指示", ["将收到的多行摄影指示输出在同一个括号内。"]],
         ["ver1035", "图层转移", ["同一格内，每个转出图层只能有一个接收图层。"]],
         ["ver1034", "保留 MoArt 的台词排布", ["在 MoArt 中制作的摄影表会沿用台词所在的列以及每个字所放的格，摄影表显示和「セリフから」都会使用。", "修改该行的时间、说话人或台词后，该行会恢复自动排布。"]],
         ["ver1031", "导出确认按钮", ["韩语界面的单个和批量导出按钮现在使用“내보내기”（导出）。韩语和英语的重试按钮文字也更简短。"]],
@@ -16451,6 +16455,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return cameraBoundaryLabelsMatch(seg && seg.label, seg && seg.endLabel);
     }
 
+    function cameraInstructionLines(seg) {
+      return seg.label || seg.endLabel ? [] : String(seg.text || '').split('\\n').map(s => s.trim()).filter(Boolean);
+    }
+
     function getCameraSegmentDisplayText(seg) {
       return isCameraFixedHoldSegment(seg) ? 'FIX' : String(seg && seg.text || '');
     }
@@ -18981,7 +18989,24 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         if (!cameraConnection.end && showsSegmentEnd) {
           cameraEndEdgeGuide = drawTimelineEdgeGuide(cameraLaneBounds.x, rowTop + height, cameraLaneBounds.x + cameraLaneBounds.w, isTimelineEdgeBeingDragged('camera', seg, 'to'));
         }
-        if (withinCutOl) {
+        const instructionLines = cameraInstructionLines(seg);
+        if (instructionLines.length > 1) {
+          const bracketX = cameraLaneBounds.x + 5;
+          const y0 = rowTop + rowH / 2, y1 = rowTop + height - rowH / 2;
+          const first = showsSegmentStart ? bracketX + 6 : bracketX, last = showsSegmentEnd ? bracketX + 6 : bracketX;
+          appendSvgNode(el('path', { d:'M' + first + ' ' + y0 + 'H' + bracketX + 'V' + y1 + 'H' + last,
+            fill:'none', stroke:'#111', 'stroke-width':1.5 }));
+          const longest = Math.max(...instructionLines.map(row => Array.from(row).length));
+          const size = Math.max(1, Math.min(18, (cameraLaneBounds.w - 20) / (longest * 0.67),
+            height / (1.25 * instructionLines.length)));
+          const gap = size * 1.25, y = (y0 + y1 - gap * instructionLines.length) / 2;
+          appendSvgNode(el('rect', { x:bracketX + 8, y:y, width:Math.max(0, cameraLaneBounds.w - 18),
+            height:gap * instructionLines.length, fill:'#fff', 'pointer-events':'none' }));
+          const editConfig = { laneMenu:true, get:function(){ return seg.text; }, set:function(v){ updateManualBlockField('camera', seg.id, 'text', v); } };
+          instructionLines.forEach((row, i) =>
+            drawCompactText(bracketX + 10, y + (i + 0.5) * gap, row, size, 'start', '600', '#111', editConfig));
+        }
+        else if (withinCutOl) {
           const olLayout = renderCameraSpecialShape('ol', x, w, rowTop, height, seg.lane || 0, cameraLaneCount);
           if (olLayout) drawWithinCutOlLabels(x, w, olLayout, seg, withinCutOl);
         }
@@ -18997,7 +19022,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           drawCameraRangeCurve(guideX, guideTop, guideBottom, rowH, seg, from, to, { laneMenu:true, get:function(){ return seg.text || ''; }, set:function(v){ updateManualBlockField('camera', seg.id, 'text', v); } }, camLaneGap);
         }
         const splitsConnectedStartMark = normalizeCameraMarkerToken(cameraMarkerStyle) === '▲';
-        if (!withinCutOl && !cameraTargetShape && showsSegmentStart && (!cameraConnection.start || splitsConnectedStartMark)) {
+        if (instructionLines.length <= 1 && !withinCutOl && !cameraTargetShape && showsSegmentStart && (!cameraConnection.start || splitsConnectedStartMark)) {
           endpointNameHits.push(drawCameraMarkerEndpoint(x, w, rowTop, rowH, seg.lane || 0, cameraLaneCount, cameraMarkerStyle, 'start', seg.label, interactive !== false && { seg:seg, field:'label' }));
         }
         if (!withinCutOl && !cameraTargetShape && seg.endLabel && showsSegmentEnd) {
@@ -20440,7 +20465,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const list = getTextMemoPageData(pageIndex);
       stampLegacyCameraMemoStage(list);
       const stageId = getActiveSheetStage().id;
-      const parsedLines = parseManualBlocks(cameraEl.value);
+      const parsedLines = parseManualBlocks(cameraEl.value).filter(seg => cameraInstructionLines(seg).length <= 1);
       const wanted = new Set();
       groupCameraMemoRuns(parsedLines).forEach(function(run){
         const memoText = buildCameraMemoRunText(run);
