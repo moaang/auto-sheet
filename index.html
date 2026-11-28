@@ -2267,7 +2267,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1041';
+    const APP_VERSION = '1042';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -2505,7 +2505,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       }
       const L = model.layout || {};
       return JSON.stringify({
-        p: pageIndex, tp: model.totalPages, single: !!L.singleMode, cameraGroups: model.shootingGrid?.groups.map(g => [g.operation,g.rows.length]),
+        p: pageIndex, tp: model.totalPages, single: !!L.singleMode, cameraGroups: model.shootingGrid && [model.shootingGrid.rows.length, model.shootingGrid.groups.map(g => [g.operation,g.rows.length])],
         dm: L.dualMetrics || null, sm: L.singleMetrics || null,
         gd: generatedDisplay.cells, st: !!state.showTemplate, cl: !!state.showCellLabelOutput, cr: state.cellTextScale,
         cc: (typeof getCellColumnCount === 'function' ? getCellColumnCount() : state.cellColumnCount),
@@ -16746,12 +16746,12 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const heading = typeof authored?.title === 'string' ? authored.title.trim() : '';
       const note = typeof authored?.note === 'string' ? authored.note.trim() : '';
       if (heading.length > 44 || note.length > 80 || /[\r\n]/.test(heading + note)) return null;
-      const sections = [...groups.values()];
+      const sections = [...groups.values()].filter(group => group.operation !== 'PAN');
       const customOperation = sections.length > 1 && /^マルチT\.[UB]$/.test(heading) ? 'レイヤー' + heading.slice(3) : '';
       if (customOperation && !groups.has(customOperation)) return null;
       for (const group of sections) group.heading = group.operation === customOperation ? heading : group.operation;
       return {heading:customOperation ? '' : heading || (sections.length === 1 ? sections[0].operation : ''), note,
-        groups:sections, rows:sections.flatMap(g => g.rows), scaleLabels};
+        groups:sections, rows:[...groups.values()].flatMap(g => g.rows), scaleLabels};
     }
 
     function indexTimesheetShootingLanes(segments, grid) {
@@ -16775,7 +16775,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const step = Math.max(47, ...grid.rows.flatMap(row => row.keys.map(key => width(key.scale, scaleSize, 500) + 13)));
       const headings = [...grid.groups.map(g => g.heading), grid.heading].filter(Boolean);
       const w = Math.max(subjectW + count * step, ...headings.map(h => width('・' + h, 18) + 10), width(grid.note, 16) + 20);
-      const h = 29 * (grid.groups.length + Number(grid.groups.length > 1 && !!grid.heading)) + grid.rows.length * 37 + (grid.note ? 25 : 0);
+      const rowCount = grid.groups.reduce((count, group) => count + group.rows.length, 0);
+      const h = 29 * (grid.groups.length + Number(grid.groups.length > 1 && !!grid.heading)) + rowCount * 37 + (grid.note ? 25 : 0);
       const fit = Math.min(1, gap.w / w, gap.h / h);
       if (fit < 0.82) return null;
       return {...grid, ...gap, family, scaleSize, subjectW, step, w:w*fit, h:h*fit, fit};
@@ -16880,7 +16881,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const yTop = getOutputRowTop(block, from, 'camera') + getOutputRowH(block, 'camera', from) / 2;
         const yBottom = getOutputRowTop(block, to, 'camera') + getOutputRowH(block, 'camera', to) / 2;
         const globalMid = wholeFrom + (wholeTo - wholeFrom) / 2;
-        const label = ((!shootingGrid || !/^(?:PAN|.*レイヤーT\.[UB])$/.test(name)) && globalMid >= from && globalMid <= to) ? name : '';
+        const label = ((!shootingGrid || !/レイヤーT\.[UB]$/.test(name)) && globalMid >= from && globalMid <= to) ? name : '';
         paint.bow(laneX, yTop, yBottom, rowH, label);
       });
     }
@@ -16888,7 +16889,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     function drawCameraRangeCurve(paint, guideX, guideTop, guideBottom, rowH, seg, from, to, editConfig, shootingGrid) {
       if (guideBottom <= guideTop) return;
       if (isCameraFrameLabelledSegment(seg)) return;
-      const displayText = shootingGrid ? '' : getCameraSegmentDisplayText(seg);
+      const displayText = shootingGrid?.scaleLabels.has(seg.label) ? '' : getCameraSegmentDisplayText(seg);
       const hasText = !!String(displayText || '').trim();
       const globalMid = seg.from + (seg.to - seg.from) / 2;
       const midInThisBlock = hasText && globalMid >= from && globalMid <= to;
