@@ -2267,7 +2267,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1044';
+    const APP_VERSION = '1045';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -3567,6 +3567,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1045", "Camera key marks", ["Camera keys attach to their ticks, with shorter ticks in narrow lanes. Lines and arcs stay behind the key symbols."]],
         ["ver1044", "Shooting memos", ["Eligible layer T.U/T.B instructions stay grouped alongside manual notes and other instructions."]],
         ["ver1043", "Cel repeat notation", ["Sheets from MoArt keep an explicit ブレ as one range mark with representative keys."]],
         ["ver1039", "Camera label geometry", ["Camera text and marks use their actual bounds when arranging multiline instructions."]],
@@ -3743,6 +3744,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1045", "カメラキーの目盛り", ["カメラキーを目盛りの先に表示し、狭いレーンでは目盛りを短くします。線と弧はキー記号の背面に描きます。"]],
         ["ver1044", "撮影メモ", ["手書きメモや別の指示が混在しても、まとめられるレイヤーT.U/T.Bは撮影メモの表に残ります。"]],
         ["ver1043", "セルのブレ表記", ["MoArtから読み込んだ明示的なブレを、代表コマと一つの範囲表示で出力します。"]],
         ["ver1039", "撮影指示の配置", ["文字や記号の実寸に合わせて複数行の撮影指示を配置します。"]],
@@ -3919,6 +3921,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1045", "카메라 키 눈금", ["카메라 키는 눈금 끝에 표시하고 좁은 레인에서는 눈금을 줄입니다. 선과 호는 키 기호 뒤에 그립니다."]],
         ["ver1044", "촬영 메모", ["수동 메모나 다른 지시가 섞여도 묶을 수 있는 레이어 T.U/T.B는 촬영 메모 표에 남습니다."]],
         ["ver1043", "셀 ブレ 표기", ["MoArt에서 받은 명시적 ブレ를 대표 키와 한 번의 범위 표시로 출력합니다."]],
         ["ver1039", "촬영 지시 배치", ["글자와 기호가 차지하는 실제 크기로 여러 줄 촬영 지시를 배치합니다."]],
@@ -4095,6 +4098,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1045", "摄影关键帧刻度", ["摄影关键帧显示在刻度末端，狭窄栏位缩短刻度。直线和弧线绘制在关键帧符号下方。"]],
         ["ver1044", "摄影备注", ["混有手动备注或其他指示时，仍可将符合条件的图层T.U/T.B指示保留在摄影备注表中。"]],
         ["ver1043", "格抖动标注", ["将从 MoArt 导入的明确抖动标注输出为代表关键帧和一个区间标记。"]],
         ["ver1039", "摄影指示布局", ["根据文字和符号的实际范围排版多行摄影指示。"]],
@@ -16554,7 +16558,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const { x, width, count, first, last, edge, preview, track } = area;
       const right = x + width, family = 'Arial, "Yu Gothic", sans-serif', weight = 600;
       let ctx;
-      const occupied = [], pending = [], measures = new Map();
+      const occupied = [], pending = [], endpoints = [], measures = new Map();
       const gap = count > 1 ? Math.max(0, width - 24) / (count - 1) : width - 12;
       const rail = lane => timesheetCameraRail(x,width,count,lane);
       const clamp = (value, lo, hi) => Math.max(lo, Math.min(hi, value));
@@ -16578,7 +16582,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       function print(box, fill, edit, backing = true) {
         const { m, at, middle, scale, left, right, top, bottom } = box;
         if (backing) emit('rect', { x: left, y: top, width: right - left, height: bottom - top,
-          fill: '#fff', 'fill-opacity': 0.5, 'pointer-events': 'none' });
+          fill: '#fff', 'fill-opacity': backing === true ? 0.5 : backing, 'pointer-events': 'none' });
         const attrs = { x: at, y: middle + (m.up - m.down) / 2, fill, 'font-family': family,
           'font-size': m.size, 'font-weight': weight, 'dominant-baseline': 'alphabetic' };
         if (scale !== 1) attrs.transform = 'translate(' + at + ' 0) scale(' + scale + ' 1) translate(' + (-at) + ' 0)';
@@ -16630,21 +16634,20 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         if (d) emit('path', { d, fill: 'none', stroke: '#111', 'stroke-width': 1, 'stroke-linecap': 'round' });
         label(value, laneX + bend, mid, 16, 'middle', '#111', edit);
       }
-      function endpoint(laneX, mid, value, annotation, rowH) {
+      function endpoint(laneX, mid, value, annotation, rowH, tick = false) {
         const base = Math.min(10, rowH * 0.4);
         const scale = Math.min(1, Math.max(0.4, gap / (base * 2 + 6)));
         const r = base * scale;
-        const cx = clamp(area.centerEndpoints || gap < 20 ? laneX : laneX + r + 10, x + r + 2, right - r - 2);
-        if (Array.from(value).length === 1) {
-          emit('circle', { cx, cy: mid, r, fill: '#fff', stroke: '#111', 'stroke-width': 1.1 });
-          stroke(cx - r, mid - r, cx + r, mid + r, 1.1);
-          label(value, cx, mid, 12 * scale, 'middle', '#111', undefined, false);
-        } else label('(' + value + ')', cx, mid, 11 * scale);
-        if (annotation) {
-          const size = 7 * scale;
-          if (cx + r + measure(annotation, size).right + 3 <= right) label(annotation, cx + r + 2, mid, size, 'start');
-          else label(annotation, cx - r - 2, mid, size, 'end');
-        }
+        const single = Array.from(value).length === 1;
+        const clearance = single ? r : Math.max(r, measure('(' + value + ')', 11 * scale).advance / 2 + 2);
+        const extension = Math.min(10, Math.max(2, gap - r * 2 - 3));
+        const desired = tick ? laneX + clearance + extension : gap < 20 ? laneX : laneX + r + 10;
+        const cx = clamp(desired, x + r + 2, right - r - 2);
+        const tip = Math.max(x + 3, cx - clearance);
+        const tail = Math.max(x + 1, Math.min(laneX - 8, tip - 3));
+        if (tick) stroke(tail, mid, tip, mid, 1.6);
+        stroke(cx - clearance, mid - r, cx + clearance, mid + r, 1.1);
+        endpoints.push({cx, mid, value, annotation, r, scale, single, tick, tail, tip});
         return { cx, r, scale };
       }
       function polygon(points, fill = 'rgba(31,111,235,.42)', sw = 1.4) {
@@ -16746,6 +16749,20 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       function finish() {
         pending.sort((a, b) => (a.seg.lane || 0) - (b.seg.lane || 0) || a.seg.from - b.seg.from || a.seg.to - b.seg.to);
         pending.forEach(place);
+        for (const key of endpoints) {
+          if (key.tick) emit('line', { x1:key.tail, y1:key.mid, x2:key.tip, y2:key.mid, stroke:'#111', 'stroke-width':1.6 });
+        }
+        for (const {cx, mid, value, annotation, r, scale, single} of endpoints) {
+          if (single) {
+            emit('circle', { cx, cy:mid, r, fill:'#fff', stroke:'#111', 'stroke-width':1.1 });
+            label(value, cx, mid, 12 * scale, 'middle', '#111', undefined, false);
+          } else label('(' + value + ')', cx, mid, 11 * scale, 'middle', '#111', undefined, 1);
+          if (annotation) {
+            const size = 7 * scale;
+            if (cx + r + measure(annotation, size).right + 3 <= right) label(annotation, cx + r + 2, mid, size, 'start');
+            else label(annotation, cx - r - 2, mid, size, 'end');
+          }
+        }
       }
       return { rail, guide, label, bow, endpoint, polygon, shape, multiline, finish };
     }
@@ -16945,10 +16962,12 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const edgeY = edge === 'end' ? rowTop + rowH : rowTop;
         const tip = edgeY + (edge === 'end' ? -15 : 15);
         paint.polygon([[guideX - 7.5, edgeY], [guideX + 7.5, edgeY], [guideX, tip]], '#111', 1);
-      } else if (markerStyle === '-') paint.guide(guideX - 8, y, guideX + 10, y, 1.6);
-      else return null;
-      if (!value) return null;
-      const placement = paint.endpoint(guideX, y, value, shootingGrid?.scaleLabels.has(value) ? '' : String(state.cameraEndpointFr?.[value] || '').trim(), rowH);
+      } else if (markerStyle !== '-') return null;
+      if (!value) {
+        if (markerStyle === '-') paint.guide(guideX - 8, y, guideX + 10, y, 1.6);
+        return null;
+      }
+      const placement = paint.endpoint(guideX, y, value, shootingGrid?.scaleLabels.has(value) ? '' : String(state.cameraEndpointFr?.[value] || '').trim(), rowH, markerStyle === '-');
       return nameEdit ? makeCameraEndpointNameHit(placement, y, value, rowH, nameEdit) : null;
     }
 
@@ -19281,7 +19300,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
       if (!shouldDrawCurrentLayer()) return;
       const paint = makeTimesheetCameraPainter({ x: cameraArea.x, width: cameraArea.w, count: cameraLaneCount,
-        first: block.start, last: block.end, preview: interactive !== false, centerEndpoints:!!shootingGrid,
+        first: block.start, last: block.end, preview: interactive !== false,
         track: cameraSegs.some(s => s.to >= block.start && s.from <= block.end && cameraInstructionLines(s).length > 1),
         edge: f => getOutputRowEdge(cameraRows, f - block.start) }, (type, attrs, value, edit) => {
           const item = el(type, attrs, value);
