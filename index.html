@@ -2267,7 +2267,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1056';
+    const APP_VERSION = '1057';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -2570,7 +2570,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       columns:["cellColumnCount","inbetweenColumnCount"],
       columnOrder:["cellDisplayOrder","cellColumnPlacement"],
       douga:["dougaSheetEnabled","dougaSheetData"],
-      overrides:["markerOverrides","cameraPreviewStyles","cameraEndpointFr","cameraSeries","dotOverrides","dotNotes","layerNameTags","bookNames","sheetDirectives","dialogueLayout"],
+      overrides:["markerOverrides","cameraPreviewStyles","cameraEndpointFr","cameraEndpointDegrees","cameraEndpointBySeries","cameraSeries","dotOverrides","dotNotes","layerNameTags","bookNames","sheetDirectives","dialogueLayout"],
       paperImage:["paperImageDataUrl","paperImageMemoDataUrl","paperImageMemoLayerCount","paperImageName","paperImageMeta","paperImagePixelInfo","paperImageSourceWidth","paperImageSourceHeight"],
       paperOutput:["showTemplate","showHeaderOutput","showDurationPlusOutput","showCellLabelOutput","showPsdMemo"],
       paperLayout:["layoutBoxes","layoutBoxBaseRects","layoutGrid","paperGeneratedOutput"],
@@ -2667,6 +2667,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       markerOverrides: {},
       cameraPreviewStyles: {},
       cameraEndpointFr: {},
+      cameraEndpointDegrees: {},
+      cameraEndpointBySeries: {},
       cameraSeries: [],
       dotOverrides: {},
       dotNotes: {},
@@ -3567,6 +3569,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1057", "Camera", ["Camera key measurements appear below their keys in the shooting memo."]],
         ["ver1056", "Camera", ["Blank input lines preserve connected camera memos."]],
         ["ver1055", "Camera", ["Consecutive camera moves with the same target and instruction share one memo line."]],
         ["ver1054", "BOOK name tags", ["Three or more consecutive BOOK numbers are shown as a range."]],
@@ -3754,6 +3757,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1057", "Camera", ["撮影メモの各キーの下にフレームサイズや回転角を表示します。"]],
         ["ver1056", "Camera", ["空行を挟んでも連続する撮影指示をまとめます。"]],
         ["ver1055", "Camera", ["同じ対象と指示が続くカメラワークを撮影メモの1行にまとめます。"]],
         ["ver1054", "BOOK名札", ["連番が3つ以上のBOOK名札は範囲で表示します。"]],
@@ -3941,6 +3945,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1057", "Camera", ["촬영 메모에서 각 키 아래에 프레임 크기와 회전각을 표시합니다."]],
         ["ver1056", "Camera", ["입력에 빈 줄이 있어도 코마가 이어지는 촬영 지시를 묶습니다."]],
         ["ver1055", "Camera", ["대상과 지시가 같은 연속 카메라워크를 촬영 메모 한 줄에 표시합니다."]],
         ["ver1054", "BOOK 이름표", ["BOOK 번호가 세 개 이상 연속하면 범위로 표시합니다."]],
@@ -4128,6 +4133,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1057", "Camera", ["摄影备注中各关键点的下方显示画框大小与旋转角度。"]],
         ["ver1056", "Camera", ["空行不打断连续的摄影指示。"]],
         ["ver1055", "Camera", ["同一对象的连续相同摄影指示合并为一行。"]],
         ["ver1054", "BOOK 名签", ["连续三个或更多 BOOK 编号用范围表示。"]],
@@ -6242,6 +6248,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       state.markerOverrides = {};
       state.cameraPreviewStyles = {};
       state.cameraEndpointFr = {};
+      state.cameraEndpointDegrees = {};
+      state.cameraEndpointBySeries = {};
       state.cameraSeries = [];
       state.dotOverrides = {};
       state.dotNotes = {};
@@ -16888,6 +16896,55 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return !grid || (!grid.scaleLabels.has(segment.label) && String(segment.text || '').trim() !== 'PAN');
     }
 
+    const TIMESHEET_KEY_VALUE_SIZE = 8.5;
+
+    function timesheetNumericMemoRow(title, labels, annotations, degrees) {
+      const zoom = /T\.[UB](?:\s|$)/i.test(title), rotation = /回転/.test(title);
+      if (!zoom && !rotation) return null;
+      const keys = labels.map(label => {
+        const values = [], scale = annotations?.[label], angle = degrees?.[label];
+        if (zoom && /^\d+(?:\.\d+)?(?:%|Fr)$/.test(scale)) values.push(scale);
+        if (rotation && Number.isFinite(angle)) values.push(angle + '°');
+        return {label, scale:values.join(' · ')};
+      });
+      return keys.some(key => key.scale) ? {title:'・' + title, keys} : null;
+    }
+
+    function measureTimesheetMemoRow(row, maxWidth, fit = 1) {
+      const ctx = document.createElement('canvas').getContext('2d');
+      const width = (s, size, weight) => measureTimesheetCameraText(ctx, s, size, weight).width;
+      const step = Math.max(47, ...row.keys.map(key => Math.max(
+        width(key.scale, TIMESHEET_KEY_VALUE_SIZE, 500) + 13, width(key.label, 12) + 22)));
+      const titleW = width(row.title, 18) + 16;
+      fit = Math.min(fit, maxWidth / (titleW + step + 12));
+      const count = Math.max(1, Math.min(row.keys.length, Math.floor((maxWidth / fit - titleW - 12 + 1e-6) / step)));
+      return {row, fit, step, titleW, count, w:(titleW + count * step + 12) * fit,
+        h:(8 + 37 * Math.ceil(row.keys.length / count)) * fit};
+    }
+
+    function drawTimesheetMemoKey(key, x, y, step, fit, arrow, emit) {
+      const text = (value, dx, dy, size, fill, weight) => emit('text', {
+        x:x + dx*fit, y:y + dy*fit, fill, 'font-family':TIMESHEET_CAMERA_FONT, 'font-size':size*fit,
+        'font-weight':weight, 'text-anchor':'middle', 'dominant-baseline':'central'}, value);
+      const rx = Math.max(8, key.label.length * 4.5 + 2);
+      if (rx === 8) emit('circle', {cx:x, cy:y, r:8*fit, fill:'none', stroke:'#171717', 'stroke-width':fit});
+      else emit('ellipse', {cx:x, cy:y, rx:rx*fit, ry:8*fit, fill:'none', stroke:'#171717', 'stroke-width':fit});
+      text(key.label, 0, 0, 12, '#111', 600);
+      if (key.scale) text(key.scale, 0, 14, TIMESHEET_KEY_VALUE_SIZE, '#4c565a', 500);
+      if (arrow) text('→', step/2, 0, 14, '#313637', 500);
+    }
+
+    function drawTimesheetMemoRow(layout, x, y, emit) {
+      const {row, fit, step, titleW, count} = layout;
+      emit('text', {x:x + 6*fit, y:y + 16*fit, fill:'#111', 'font-family':TIMESHEET_CAMERA_FONT,
+        'font-size':18*fit, 'font-weight':600, 'dominant-baseline':'central'}, row.title);
+      row.keys.forEach((key,i) => {
+        const left = x + (6 + titleW + (i % count + 0.5)*step)*fit;
+        const top = y + (16 + 37*Math.floor(i/count))*fit;
+        drawTimesheetMemoKey(key, left, top, step, fit, i + 1 < row.keys.length, emit);
+      });
+    }
+
     function timesheetShootingGridLayout(grid, gap, obstacles = []) {
       if (!grid) return null;
       const ctx = document.createElement('canvas').getContext('2d');
@@ -16895,7 +16952,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const width = (value, size, weight) => measureTimesheetCameraText(ctx, value, size, weight).width;
       const subjectW = Math.max(...grid.rows.map(row => width(row.subject, 17))) + 20;
       const count = Math.max(...grid.rows.map(row => row.keys.length));
-      const scaleSize = 8.5;
+      const scaleSize = TIMESHEET_KEY_VALUE_SIZE;
       const step = Math.max(47, ...grid.rows.flatMap(row => row.keys.map(key => width(key.scale, scaleSize, 500) + 13)));
       const headings = [...grid.groups.map(g => g.heading), grid.heading].filter(Boolean);
       const w = Math.max(subjectW + count * step, ...headings.map(h => width('・' + h, 18) + 10), width(grid.note, 16) + 20);
@@ -16918,7 +16975,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function drawTimesheetShootingGrid(grid, emit) {
-      const {family, scaleSize, subjectW, step, w, h, fit} = grid;
+      const {family, subjectW, step, w, h, fit} = grid;
       const X = x => grid.x + x * fit, Y = y => grid.y + y * fit;
       function text(value, x, y, size, fill, anchor = 'start', weight = 600) {
         emit('text', {x:X(x), y:Y(y), fill, 'font-family':family, 'font-size':size*fit,
@@ -16936,10 +16993,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           text(row.subject, 11, top, 17, '#111');
           row.keys.forEach((key, k) => {
             const x = subjectW + (k + 0.5) * step;
-            emit('circle', {cx:X(x), cy:Y(top), r:8*fit, fill:'none', stroke:'#171717', 'stroke-width':fit});
-            text(key.label, x, top, 12, '#111', 'middle');
-            text(key.scale, x, top + 14, scaleSize, '#4c565a', 'middle', 500);
-            if (k < row.keys.length - 1) text('→', x + step/2, top, 14, '#313637', 'middle', 500);
+            drawTimesheetMemoKey(key, X(x), Y(top), step, fit, k < row.keys.length - 1, emit);
           });
           if (i < group.rows.length - 1) emit('line', {x1:X(11), x2:grid.x + w, y1:Y(top + 24), y2:Y(top + 24), stroke:'#e1e4e4'});
           top += 37;
@@ -16949,26 +17003,9 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       if (grid.note) text('・' + grid.note, 0, h/fit - 12, 16, '#111');
     }
 
-    function timesheetCameraScaleMemos(segments, annotations, shootingGrid) {
-      const rows = [];
-      const shown = new Set(shootingGrid?.scaleLabels || []);
-      for (const segment of segments) {
-        const values = [];
-        for (const key of [segment.label, segment.endLabel]) {
-          const scale = String(annotations?.[key] || '').trim();
-          if (!shown.has(key) && /^\d+(?:\.\d+)?%$/.test(scale)) {
-            values.push(key + ' ' + scale);
-            shown.add(key);
-          }
-        }
-        if (values.length) rows.push('・' + [segment.text || segment.groupName, values.join(' / ')].filter(Boolean).join(' '));
-      }
-      return rows;
-    }
-
-    function timesheetCameraLaneAnnotation(value) {
+    function timesheetCameraLaneAnnotation(value, inMemo) {
       const annotation = String(value || '').trim();
-      return /^\d+(?:\.\d+)?%$/.test(annotation) ? '' : annotation;
+      return /^\d+(?:\.\d+)?%$/.test(annotation) || (inMemo && /^\d+(?:\.\d+)?Fr$/.test(annotation)) ? '' : annotation;
     }
 
     function timesheetMemoLayout(texts, gap, obstacles, minScale = 0) {
@@ -16980,15 +17017,18 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const result = [];
         let x = gap.x, y = gap.y, colW = 0, fits = true;
         for (const value of texts) {
-          const w = Math.max(48 * scale, Math.min(Math.ceil(ctx.measureText(value).width) + 16 * scale, gap.w / 2));
+          const numeric = typeof value === 'string' ? null : measureTimesheetMemoRow(value, gap.w / 2, scale);
+          const w = numeric?.w ?? Math.max(48 * scale, Math.min(Math.ceil(ctx.measureText(value).width) + 16 * scale, gap.w / 2));
           const lines = [];
-          let part = '';
-          for (const ch of value) {
-            if (part && ctx.measureText(part + ch).width > w - inset * 2) { lines.push(part); part = ''; }
-            part += ch;
+          if (!numeric) {
+            let part = '';
+            for (const ch of value) {
+              if (part && ctx.measureText(part + ch).width > w - inset * 2) { lines.push(part); part = ''; }
+              part += ch;
+            }
+            lines.push(part);
           }
-          lines.push(part);
-          const h = Math.max(26 * scale, size * 1.5 * lines.length + 10 * scale);
+          const h = numeric?.h ?? Math.max(26 * scale, size * 1.5 * lines.length + 10 * scale);
           if (h > gap.h) { fits = false; break; }
           for (;;) {
             if (y + h > gap.y + gap.h) {
@@ -17002,7 +17042,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
             y = hit.y + hit.h + rowGap;
           }
           if (!fits) break;
-          result.push({ x: x, y: y, w: w, h: h, size: size, lines: lines });
+          result.push({ x: x, y: y, w: w, h: h, size: size, lines: lines, numeric });
           colW = Math.max(colW, w);
           y += h + rowGap;
         }
@@ -17014,6 +17054,13 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     function renderTimesheetMemos(node, memos) {
       memos.forEach(function(memo, index) {
         const group = node('g', { 'data-ts-memo': index, 'pointer-events': 'none' });
+        if (memo.numeric) {
+          drawTimesheetMemoRow(memo.numeric, memo.x, memo.y, (type, attrs, value) => {
+            const el = node(type, attrs);
+            if (value != null) el.textContent = value;
+            group.appendChild(el);
+          });
+        }
         memo.lines.forEach(function(value, i) {
           const label = node('text', {
             x: memo.x + memo.size / 3,
@@ -17088,7 +17135,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return isCameraGroupedRunLength(getCameraConnectedRunLength(seg, segments, connections)) ? '-' : '▲';
     }
 
-    function drawCameraMarkerEndpoint(paint, guideX, rowTop, rowH, markerStyle, edge, labelValue, nameEdit) {
+    function drawCameraMarkerEndpoint(paint, guideX, rowTop, rowH, markerStyle, edge, labelValue, annotation, nameEdit) {
       const y = rowTop + rowH / 2;
       const value = String(labelValue == null ? '' : labelValue).trim();
       if (markerStyle === '▲') {
@@ -17100,7 +17147,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         if (markerStyle === '-') paint.guide(guideX - 8, y, guideX + 10, y, 1.6);
         return null;
       }
-      const placement = paint.endpoint(guideX, y, value, timesheetCameraLaneAnnotation(state.cameraEndpointFr?.[value]), rowH, markerStyle === '-');
+      const placement = paint.endpoint(guideX, y, value, annotation, rowH, markerStyle === '-');
       return nameEdit ? makeCameraEndpointNameHit(placement, y, value, rowH, nameEdit) : null;
     }
 
@@ -19437,7 +19484,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return (blocks || []).filter(function(seg){ return !isSilentDialogBlock(seg); });
     }
 
-    function renderRangeSegments(block, dialogSegs, cameraSegs, dialogLaneCount, cameraLaneCount, interactive, shootingGrid) {
+    function renderRangeSegments(block, dialogSegs, cameraSegs, dialogLaneCount, cameraLaneCount, interactive, shootingGrid, laneAnnotation) {
       withDrawLayer('output', function(){
       const dialogRows = getOutputRowGeometry(block, 'dialog'), cameraRows = getOutputRowGeometry(block, 'camera');
       const dialogArea = dialogRows.area, dialogRowH = dialogRows.rowH;
@@ -19540,11 +19587,11 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         }
         const splitsConnectedStartMark = normalizeCameraMarkerToken(cameraMarkerStyle) === '▲';
         if (instructionLines.length <= 1 && !withinCutOl && !cameraTargetShape && showsSegmentStart && (!cameraConnection.start || splitsConnectedStartMark)) {
-          endpointNameHits.push(drawCameraMarkerEndpoint(paint, guideX, rowTop, rowH, cameraMarkerStyle, 'start', seg.label, interactive !== false && { seg:seg, field:'label' }));
+          endpointNameHits.push(drawCameraMarkerEndpoint(paint, guideX, rowTop, rowH, cameraMarkerStyle, 'start', seg.label, laneAnnotation(seg, seg.label), interactive !== false && { seg:seg, field:'label' }));
         }
         if (!withinCutOl && !cameraTargetShape && seg.endLabel && showsSegmentEnd) {
           const endRowTop = getOutputRowEdge(cameraRows, seg.to - block.start);
-          endpointNameHits.push(drawCameraMarkerEndpoint(paint, guideX, endRowTop, rowH, cameraMarkerStyle, 'end', seg.endLabel, interactive !== false && { seg:seg, field:'endLabel' }));
+          endpointNameHits.push(drawCameraMarkerEndpoint(paint, guideX, endRowTop, rowH, cameraMarkerStyle, 'end', seg.endLabel, laneAnnotation(seg, seg.endLabel), interactive !== false && { seg:seg, field:'endLabel' }));
         }
         if (interactive !== false && showsSegmentStart) addTimelineEdgeHandle(block, rowTop, 'camera', seg, 'from', cameraLaneBounds.x, cameraLaneBounds.w, cameraStartEdgeGuide);
         if (interactive !== false && showsSegmentEnd) addTimelineEdgeHandle(block, rowTop + height, 'camera', seg, 'to', cameraLaneBounds.x, cameraLaneBounds.w, cameraEndEdgeGuide);
@@ -20407,10 +20454,66 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       });
     }
 
-    function autoSheetShootingGrid(segments) {
+    function autoSheetNumericRow(title, labels, group) {
+      const values = state.cameraEndpointBySeries?.[group];
+      return timesheetNumericMemoRow(title, labels, values?.endpointFr || state.cameraEndpointFr,
+        values?.endpointDegrees || state.cameraEndpointDegrees);
+    }
+
+    function autoSheetNumericMemoRows(runs, groups) {
+      const rows = new Map();
+      for (const run of runs) {
+        const first = run[0];
+        if (!first.label || !first.endLabel || isCameraFixedHoldSegment(first) || isCameraMemoSpecialShapeLine(first)) continue;
+        const keys = [first.label, ...run.map(seg => seg.endLabel)];
+        const group = groups.get(first.lineIndex);
+        const row = autoSheetNumericRow(first.text, keys, group);
+        if (row) rows.set('cam-' + first.lineIndex, {...row, group});
+      }
+      return rows;
+    }
+
+    function autoSheetKeyMeasurements(segments, runs, groups, grid) {
+      const numericMemoRows = autoSheetNumericMemoRows(runs, groups);
+      const frameKeys = new Set(), percentKeys = new Set(), scaleNotes = new Map();
+      const keyId = (group, label) => JSON.stringify([group || '', label]);
+      for (const row of numericMemoRows.values()) for (const key of row.keys) {
+        const id = keyId(row.group, key.label);
+        if (key.scale.includes('Fr')) frameKeys.add(id);
+        if (key.scale.includes('%')) percentKeys.add(id);
+      }
+      for (const segment of segments) {
+        const group = groups.get(segment.lineIndex);
+        const values = state.cameraEndpointBySeries?.[group]?.endpointFr || state.cameraEndpointFr;
+        const keys = [];
+        for (const label of [segment.label, segment.endLabel]) {
+          const id = keyId(group, label);
+          if (!grid?.scaleLabels.has(label) && !percentKeys.has(id) && /^\d+(?:\.\d+)?%$/.test(values?.[label])) {
+            keys.push(label + ' ' + values[label]);
+            percentKeys.add(id);
+          }
+        }
+        if (keys.length) scaleNotes.set('cam-' + segment.lineIndex, '・' + [segment.text,keys.join(' / ')].filter(Boolean).join(' '));
+      }
+      return {numericMemoRows, scaleNotes, laneAnnotation(seg, key) {
+        const group = groups.get(seg.lineIndex);
+        const values = state.cameraEndpointBySeries?.[group]?.endpointFr || state.cameraEndpointFr;
+        return timesheetCameraLaneAnnotation(values?.[key], frameKeys.has(keyId(group, key)));
+      }};
+    }
+
+    function autoSheetMemoRowFor(memo, rows, stageId) {
+      if (!memo?.auto || memo.edited) return null;
+      if (isCameraMemoOfStage(memo, stageId)) return rows.get(memo.srcKey);
+      const entry = memo.keyRow;
+      if (!String(memo.srcKey || '').startsWith('fx-') || typeof entry?.title !== 'string' ||
+          !Array.isArray(entry.labels) || !entry.labels.length || !entry.labels.every(label => typeof label === 'string' && label)) return null;
+      return autoSheetNumericRow(entry.title, entry.labels, entry.group);
+    }
+
+    function autoSheetShootingGrid(segments, runs) {
       const memos = state.textMemoPages?.[0] || [];
       const stageId = getActiveSheetStage().id;
-      const runs = groupCameraMemoRuns(segments, true);
       const editedKeys = new Set(memos.filter(memo => memo.edited && isCameraMemoOfStage(memo, stageId)).map(memo => memo.srcKey));
       const editedSegments = new Set(runs.filter(run => editedKeys.has('cam-' + run[0].lineIndex)).flat());
       const grid = timesheetShootingGrid(segments, state.cameraEndpointFr, memos, editedSegments);
@@ -20421,7 +20524,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         if (visible.length !== run.length) remaining.set('cam-' + run[0].lineIndex, buildCameraMemoRunText(visible));
       }
       const textFor = memo => {
-        if (memo === grid.authored) return '';
+        if (memo === grid.authored || (memo.id && memo.id === grid.authored?.id)) return '';
         if (!memo.edited && isCameraMemoOfStage(memo, stageId) && remaining.has(memo.srcKey)) return remaining.get(memo.srcKey);
         return memo.text;
       };
@@ -20437,7 +20540,9 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const layers = resolvePreviewEndFrames(applyLeadingCrossSegments(applyDotOverrides(baseLayers)), durationInputFrame);
       const dialogBlocks = assignDialogLanes(getRenderableDialogBlocks(parseManualBlocks(getSheetInputValue('dialogManual'))));
       const cameraLines = camera.lines ?? parseManualBlocks(getSheetInputValue('cameraManual'));
-      const shootingGrid = camera.lines ? camera.grid : autoSheetShootingGrid(cameraLines);
+      const groups = camera.groups || cameraGroupsByLine();
+      const runs = camera.runs || groupCameraMemoRuns(cameraLines, true, groups);
+      const shootingGrid = camera.lines ? camera.grid : autoSheetShootingGrid(cameraLines, runs);
       const cameraBlocks = assignCameraLanes(applyCameraPreviewStyles(cameraLines), shootingGrid);
       const contentMaxFrame = getContentMaxFrame(layers, dialogBlocks, cameraBlocks);
       const hasContent = hasRenderableTimelineContent(layers, dialogBlocks, cameraBlocks);
@@ -20466,6 +20571,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         dialogBlocks: dialogBlocks,
         cameraBlocks: cameraBlocks,
         shootingGrid: shootingGrid,
+        ...autoSheetKeyMeasurements(cameraLines, runs, groups, shootingGrid),
         celRepeats: celRepeats,
         contentMaxFrame: contentMaxFrame,
         hasContent: hasContent,
@@ -20483,7 +20589,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     let previewShootingGrid = null;
-    let previewCameraScaleMemos = [];
+    let previewCameraMemoSources = new Set();
     const previewOverlayFrames = new Map();
     let previewSelectionBlocks = [];
     function refreshPreviewOverlay(kind, changed) {
@@ -20493,12 +20599,17 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       if (currentSvgTarget !== svg) return;
       if (kind === 'memo') {
         const segments = parseManualBlocks(getSheetInputValue('cameraManual'));
-        const shootingGrid = autoSheetShootingGrid(segments);
+        const groups = cameraGroupsByLine();
+        const runs = groupCameraMemoRuns(segments, true, groups);
+        const shootingGrid = autoSheetShootingGrid(segments, runs);
         const shown = previewShootingGrid?.laneByLabel;
         const next = shootingGrid?.laneByLabel;
         if (shown?.size !== next?.size || (next && [...next].some(([key, lane]) => shown.get(key) !== lane))) {
-          renderPage(svg, state.currentPreviewPage || 0, getRenderModel({lines:segments, grid:shootingGrid}), true);
-        } else renderTextMemos(state.currentPreviewPage || 0, true, shootingGrid, previewCameraScaleMemos);
+          renderPage(svg, state.currentPreviewPage || 0, getRenderModel({lines:segments, runs, groups, grid:shootingGrid}), true);
+        } else {
+          const {numericMemoRows,scaleNotes} = autoSheetKeyMeasurements(segments, runs, groups, shootingGrid);
+          renderTextMemos(state.currentPreviewPage || 0, true, shootingGrid, numericMemoRows, scaleNotes, previewCameraMemoSources);
+        }
         updateTextMemoEditorPosition();
       } else if (kind === 'image') renderPastedImages(state.currentPreviewPage || 0, true);
       else if (kind === 'range') previewSelectionBlocks.forEach(function(item){
@@ -20660,7 +20771,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const family = key.indexOf('cam-') === 0 ? 0 : 1;
       return family * 1e6 + (m ? Number(m[2]) : 999999);
     }
-    function layoutAutoTextMemos(pageIndex) {
+    function layoutAutoTextMemos(pageIndex, numericRows) {
       const list = getTextMemoPageData(pageIndex);
       const autos = list.filter(function(item){ return item && item.auto; });
       if (!autos.length) return;
@@ -20671,11 +20782,17 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const d = autoTextMemoOrderKey(a) - autoTextMemoOrderKey(b);
         return d || String((a && a.srcKey) || '').localeCompare(String((b && b.srcKey) || ''));
       });
+      if (!numericRows) {
+        const groups = cameraGroupsByLine();
+        numericRows = autoSheetNumericMemoRows(groupCameraMemoRuns(parseManualBlocks(getSheetInputValue('cameraManual')), true, groups), groups);
+      }
+      const stageId = getActiveSheetStage().id;
       const halfW = Math.max(TEXT_MEMO_MIN_W, gap.w / 2);
       const gapRight = gap.x + gap.w, gapBottom = gap.y + gap.h;
       let colX = gap.x, colW = 0, y = gap.y;
       autos.forEach(function(memo){
-        const size = measureTextMemoBox(memo, String(memo.text || ''), halfW);
+        const row = autoSheetMemoRowFor(memo, numericRows, stageId);
+        const size = row ? measureTimesheetMemoRow(row, halfW, (memo.fontSize || 18) / 18) : measureTextMemoBox(memo, String(memo.text || ''), halfW);
         const w = size.w, h = Math.max(TEXT_MEMO_MIN_H, size.h);
         for (let guard = 0; guard < 400; guard++) {
           if (y + h > gapBottom) { colX += colW + AUTO_MEMO_COL_GAP; colW = 0; y = gap.y; }
@@ -21037,11 +21154,15 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return cores.length ? '・' + cores.join(' ') : '';
     }
 
-    function groupCameraMemoRuns(parsedLines, forMemo = false) {
+    function cameraGroupsByLine() {
       const targets = new Map();
-      if (forMemo) for (const series of state.cameraSeries || []) {
+      for (const series of state.cameraSeries || []) {
         for (const index of series.lines || []) targets.set(index, series.group);
       }
+      return targets;
+    }
+
+    function groupCameraMemoRuns(parsedLines, forMemo = false, targets = forMemo && cameraGroupsByLine()) {
       const runs = [];
       let previous;
       (parsedLines || []).forEach(function(parsed){
@@ -21092,7 +21213,9 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const stageId = getActiveSheetStage().id;
       const parsedLines = parseManualBlocks(cameraEl.value);
       const wanted = new Set();
-      groupCameraMemoRuns(parsedLines, true).forEach(function(run){
+      const groups = cameraGroupsByLine();
+      const runs = groupCameraMemoRuns(parsedLines, true, groups);
+      runs.forEach(function(run){
         const memoText = buildCameraMemoRunText(run);
         if (!memoText) return;
         const key = 'cam-' + run[0].lineIndex;
@@ -21117,7 +21240,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const srcKey = String((list[i] && list[i].srcKey) || '');
         if (list[i] && !list[i].edited && isCameraMemoOfStage(list[i], stageId) && !wanted.has(srcKey)) list.splice(i, 1);
       }
-      layoutAutoTextMemos(pageIndex);
+      layoutAutoTextMemos(pageIndex, autoSheetNumericMemoRows(runs, groups));
       if (!activeSheetSnapshot) refreshPreviewOverlay('memo', true);
     }
 
@@ -21858,13 +21981,24 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         group.appendChild(el('text', { x:x, y:y, fill:memo.color || '#111111', 'font-size':fontSize, 'font-family':'Arial, Helvetica, sans-serif', 'font-weight':seg.bold ? '900' : '600', 'dominant-baseline':'middle', 'pointer-events':'none' }, display));
         x += w;
       });
+      bindTextMemoGroup(group, memo);
+    }
+
+    function bindTextMemoGroup(group, memo) {
       group.addEventListener('pointerdown', function(event){ beginTextMemoPointerIntent(event, memo.id, state.currentPreviewPage || 0); }, { passive:false });
       attachContextAction(group, function(event){ openTextMemoContextMenu(event, state.currentPreviewPage || 0, memo.id); });
       group.addEventListener('wheel', handleTextMemoWheel, { passive:false });
       appendSvgNode(group);
     }
 
-    function renderTextMemoText(memo) {
+    function renderTextMemoText(memo, row) {
+      if (row) {
+        const group = el('g', {class:'text-memo-box', 'data-text-memo-id':memo.id});
+        const layout = measureTimesheetMemoRow(row, memo.w, (memo.fontSize || 18) / 18);
+        drawTimesheetMemoRow(layout, memo.x, memo.y, (kind, attrs, value) => group.appendChild(el(kind, attrs, value)));
+        bindTextMemoGroup(group, memo);
+        return;
+      }
       const lines = wrapTextMemoLines(memo.text || '', memo);
       lines.forEach(function(lineInfo, idx){ renderTextMemoLineRich(memo, lineInfo || { text:'', start:0, end:0 }, idx); });
     }
@@ -21944,16 +22078,29 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       appendSvgNode(node);
     }
 
-    function renderTextMemos(pageIndex, interactive, shootingGrid, scaleMemos) {
+    function renderTextMemos(pageIndex, interactive, shootingGrid, numericRows, scaleNotes, pageSources) {
       withDrawLayer('output', function(){ renderPreviewOverlayGroup('data-text-memos', interactive, function(){
         if (pageIndex === 0 && shootingGrid && shouldDrawCurrentLayer()) drawTimesheetShootingGrid(shootingGrid, (type, attrs, value) => appendSvgNode(el(type, attrs, value)));
         const memos = getTextMemoPageData(pageIndex);
-        if (scaleMemos.length && shouldDrawCurrentLayer()) {
-          const gap = getTextMemoGapRect();
-          const occupied = memos.filter(memo => pageIndex !== 0 || !shootingGrid || shootingGrid.textFor(memo)).map(memo => clampTextMemoBox({...memo}));
-          if (pageIndex === 0 && shootingGrid) occupied.push(shootingGrid);
-          const layout = timesheetMemoLayout(scaleMemos, gap, occupied) || timesheetMemoLayout(scaleMemos, gap, []);
-          renderTimesheetMemos((kind, attrs) => appendSvgNode(el(kind, attrs)), layout || []);
+        const stageId = getActiveSheetStage().id;
+        if ((numericRows.size || scaleNotes.size) && shouldDrawCurrentLayer()) {
+          const visible = row => pageIndex !== 0 || !shootingGrid?.scaleLabels.has(row.keys[0].label);
+          const covered = new Set(Object.values(state.textMemoPages || {}).flat().filter(memo =>
+            isCameraMemoOfStage(memo, stageId)).map(memo => memo.srcKey));
+          const remaining = [...numericRows].filter(([source, row]) => pageSources.has(source) && visible(row) && !covered.has(source)).map(([,row]) => row);
+          for (const [source, text] of scaleNotes) if (pageSources.has(source)) remaining.push(text);
+          if (remaining.length) {
+            const gap = getTextMemoGapRect();
+            const occupied = memos.filter(memo => pageIndex !== 0 || !shootingGrid || shootingGrid.textFor(memo)).map(memo => clampTextMemoBox({...memo}));
+            if (pageIndex === 0 && shootingGrid) occupied.push(shootingGrid);
+            let layout = timesheetMemoLayout(remaining, gap, occupied, 0.82);
+            if (!layout) {
+              const compact = remaining.map(row => typeof row === 'string' ? row :
+                row.title + ' ' + row.keys.map(key => [key.label,key.scale].filter(Boolean).join(' ')).join(' → '));
+              layout = timesheetMemoLayout(compact, gap, occupied, 0.58) || timesheetMemoLayout(compact, gap, []);
+            }
+            renderTimesheetMemos((kind, attrs) => appendSvgNode(el(kind, attrs)), layout || []);
+          }
         }
         memos.forEach(function(memo){
           const text = pageIndex === 0 && shootingGrid ? shootingGrid.textFor(memo) : memo.text;
@@ -21963,7 +22110,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           const isActive = (state.activeTextMemo && state.activeTextMemo.pageIndex === pageIndex && state.activeTextMemo.id === memo.id) || positionAdjustActive;
           const isEditingThisMemo = !!(state.textMemoEditor && Number(state.textMemoEditor.pageIndex || 0) === Number(pageIndex || 0) && state.textMemoEditor.id === memo.id);
           renderTextMemoSelectionHit(memo, pageIndex, interactive, isActive);
-          if ((text || isActive) && !isEditingThisMemo) renderTextMemoText(text === memo.text ? memo : {...memo, text, rich:[]});
+          if ((text || isActive) && !isEditingThisMemo) renderTextMemoText(text === memo.text ? memo : {...memo, text, rich:[]},
+            text && autoSheetMemoRowFor(memo, numericRows, stageId));
           if (interactive && isActive && currentSvgTarget === svg && shouldShowTextMemoControls()) renderTextMemoControls(memo);
           renderTextMemoInitialHint(memo, pageIndex);
         });
@@ -22821,7 +22969,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const layersById = new Map(model.layout.layers.map(function(layer){ return [layer.uid, layer]; }));
       const baseLayersById = new Map(model.layout.baseLayers.map(function(layer){ return [layer.uid, layer]; }));
       const blocks = getBlocksForPage(model.layout, pageIndex);
-      const pageCamera = new Set();
+      const pageSources = new Set();
       blocks.forEach(function(block){
         const rendered = renderBlock({
           offsetY:0,
@@ -22845,16 +22993,17 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         });
         const blockDialogs = model.dialogBlocks.filter(function(seg){ return !(seg.to < rendered.start || seg.from > rendered.end); });
         const blockCameras = model.cameraBlocks.filter(function(seg){ return !(seg.to < rendered.start || seg.from > rendered.end); });
-        blockCameras.forEach(seg => pageCamera.add(seg));
-        renderRangeSegments(rendered, blockDialogs, blockCameras, model.dialogLaneCount, model.cameraLaneCount, isInteractive, model.shootingGrid);
+        for (const seg of blockCameras) {
+          if (seg.from >= rendered.start && seg.from <= rendered.end) pageSources.add('cam-' + seg.lineIndex);
+        }
+        renderRangeSegments(rendered, blockDialogs, blockCameras, model.dialogLaneCount, model.cameraLaneCount, isInteractive, model.shootingGrid, model.laneAnnotation);
         renderRepeatContinuations(rendered, model.layout, durationFrame, explicitDurationFrame, isInteractive);
         renderPastDurationDimming(rendered, durationFrame);
         renderDurationBoundary(rendered, durationFrame, isInteractive);
       });
       renderTextMemoHitArea(pageIndex, isInteractive);
-      const scaleMemos = timesheetCameraScaleMemos(pageCamera, state.cameraEndpointFr, model.shootingGrid);
-      if (currentSvgTarget === svg) previewCameraScaleMemos = scaleMemos;
-      renderTextMemos(pageIndex, isInteractive, model.shootingGrid, scaleMemos);
+      if (currentSvgTarget === svg) previewCameraMemoSources = pageSources;
+      renderTextMemos(pageIndex, isInteractive, model.shootingGrid, model.numericMemoRows, model.scaleNotes, pageSources);
       renderPastedImages(pageIndex, isInteractive);
       const unplacedNames = renderLayerNameTags(pageIndex, model.layout, isInteractive);
       if (renderOptions?.unplacedLayerNames) for (const name of unplacedNames) renderOptions.unplacedLayerNames.add(name);
@@ -23017,6 +23166,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         markerOverrides:state.markerOverrides || {},
         cameraPreviewStyles:state.cameraPreviewStyles || {},
         cameraEndpointFr:state.cameraEndpointFr || {},
+        cameraEndpointDegrees:state.cameraEndpointDegrees || {},
+        cameraEndpointBySeries:state.cameraEndpointBySeries || {},
         cameraSeries:state.cameraSeries || [],
         dotOverrides:state.dotOverrides || {},
         dotNotes:state.dotNotes || {},
@@ -23051,6 +23202,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       state.markerOverrides = snap.markerOverrides && typeof snap.markerOverrides === 'object' ? cloneSheetData(snap.markerOverrides) : {};
       state.cameraPreviewStyles = snap.cameraPreviewStyles && typeof snap.cameraPreviewStyles === 'object' ? cloneSheetData(snap.cameraPreviewStyles) : {};
       state.cameraEndpointFr = snap.cameraEndpointFr && typeof snap.cameraEndpointFr === 'object' ? cloneSheetData(snap.cameraEndpointFr) : {};
+      state.cameraEndpointDegrees = cloneSheetData(snap.cameraEndpointDegrees || {});
+      state.cameraEndpointBySeries = cloneSheetData(snap.cameraEndpointBySeries || {});
       state.cameraSeries = Array.isArray(snap.cameraSeries) ? cloneSheetData(snap.cameraSeries) : [];
       state.dotOverrides = snap.dotOverrides && typeof snap.dotOverrides === 'object' ? cloneSheetData(snap.dotOverrides) : {};
       state.dotNotes = snap.dotNotes && typeof snap.dotNotes === 'object' ? cloneSheetData(snap.dotNotes) : {};
@@ -26535,7 +26688,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       Object.entries(paper.layoutBoxes || {}).forEach(function(entry){ item(entry[1], 'paper.layoutBoxes.' + entry[0]); });
       array(paper.cellDisplayOrder, 'paper.cellDisplayOrder', scalar);
       const overrides = copy.overrides || {};
-      ['markerOverrides','cameraPreviewStyles','cameraEndpointFr','dotOverrides','dotNotes','bookNames','dialogueLayout'].forEach(function(key){ record(overrides[key], 'overrides.' + key); });
+      ['markerOverrides','cameraPreviewStyles','cameraEndpointFr','cameraEndpointDegrees','cameraEndpointBySeries','dotOverrides','dotNotes','bookNames','dialogueLayout'].forEach(function(key){ record(overrides[key], 'overrides.' + key); });
       array(overrides.layerNameTags, 'overrides.layerNameTags', item);
       array(overrides.sheetDirectives, 'overrides.sheetDirectives', item);
       array(overrides.cameraSeries, 'overrides.cameraSeries', function(series,path){ item(series,path); array(series.lines,path + '.lines',scalar); scalar(series.name,path + '.name'); });
@@ -26558,7 +26711,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         item(stage,path); record(stage.content,path + '.content');
         const content = stage.content || {};
         ['cellDisplayOrder','layerNameTags','cameraSeries','sheetDirectives'].forEach(function(key){ array(content[key],path + '.content.' + key, key === 'cellDisplayOrder' ? scalar : item); });
-        ['header','markerOverrides','cameraPreviewStyles','cameraEndpointFr','dotOverrides','dotNotes','bookNames','dialogueLayout','dougaSheetData'].forEach(function(key){ record(content[key],path + '.content.' + key); });
+        ['header','markerOverrides','cameraPreviewStyles','cameraEndpointFr','cameraEndpointDegrees','cameraEndpointBySeries','dotOverrides','dotNotes','bookNames','dialogueLayout','dougaSheetData'].forEach(function(key){ record(content[key],path + '.content.' + key); });
       });
       return migrateCsvSettingsPayload(copy);
     }
