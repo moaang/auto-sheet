@@ -2267,7 +2267,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1042';
+    const APP_VERSION = '1043';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -2513,6 +2513,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         lb: state.layoutBoxes || {}, it: !!interactive, lang: state.lang,
         pi: staticPaperSourceRevision,
         cells: updateStaticCellRevision(L), mo: state.markerOverrides || {}, dn: state.dotNotes || {},
+        repeatNotation: model.celRepeats ? state.sheetDirectives : undefined,
         df: (typeof getDurationFrameCount === 'function' ? getDurationFrameCount() : 0)
       });
     }
@@ -3566,6 +3567,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1043", "Cel repeat notation", ["Sheets from MoArt keep an explicit ブレ as one range mark with representative keys."]],
         ["ver1039", "Camera label geometry", ["Camera text and marks use their actual bounds when arranging multiline instructions."]],
         ["ver1038", "Camera instruction spacing", ["Multiline camera instructions wrap to fit and move clear of nearby marks."]],
         ["ver1037", "Camera instruction text", ["Multiline camera instructions use natural character widths and white backing sized to each line."]],
@@ -3740,6 +3742,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1043", "セルのブレ表記", ["MoArtから読み込んだ明示的なブレを、代表コマと一つの範囲表示で出力します。"]],
         ["ver1039", "撮影指示の配置", ["文字や記号の実寸に合わせて複数行の撮影指示を配置します。"]],
         ["ver1038", "撮影指示の間隔", ["複数行の撮影指示を欄の幅に合わせて改行し、周囲の記号を避けて配置します。"]],
         ["ver1037", "撮影指示の文字", ["複数行の撮影指示を自然な文字幅で表示し、白地を各行の文字に合わせます。"]],
@@ -3914,6 +3917,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1043", "셀 ブレ 표기", ["MoArt에서 받은 명시적 ブレ를 대표 키와 한 번의 범위 표시로 출력합니다."]],
         ["ver1039", "촬영 지시 배치", ["글자와 기호가 차지하는 실제 크기로 여러 줄 촬영 지시를 배치합니다."]],
         ["ver1038", "촬영 지시 간격", ["여러 줄 촬영 지시는 폭에 맞춰 줄을 나누고 주변 기호를 피해 배치합니다."]],
         ["ver1037", "촬영 지시 글자", ["여러 줄 촬영 지시를 자연 폭으로 쓰고 흰 바탕은 줄마다 글자 크기에 맞춥니다."]],
@@ -4088,6 +4092,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1043", "格抖动标注", ["将从 MoArt 导入的明确抖动标注输出为代表关键帧和一个区间标记。"]],
         ["ver1039", "摄影指示布局", ["根据文字和符号的实际范围排版多行摄影指示。"]],
         ["ver1038", "摄影指示间距", ["多行摄影指示按可用宽度换行，并避开周围的符号。"]],
         ["ver1037", "摄影指示文字", ["多行摄影指示采用自然字宽，并按每行文字大小绘制白底。"]],
@@ -15672,6 +15677,30 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     const SHEET_DIRECTIVE_KINDS = {
+      celRepeat: {
+        normalize: normalizeCelRepeatNotation,
+        fromParts: function(parts) {
+          const end = parseTimecode(parts[1]);
+          const pairs = value => String(value || '').split(',').filter(Boolean).map(item => {
+            const [frameText, cell] = item.split('=');
+            return [Number(frameText), cell];
+          });
+          if (parts.length !== 4 || !end) return { error:'bad-option' };
+          return { directive:{ kind:'celRepeat', column:parts[0], end,
+            label:'ブレ', keys:pairs(parts[2]), omit:pairs(parts[3]) } };
+        },
+        toParts: function(d) {
+          const pairs = values => values.map(pair => pair.join('=')).join(',');
+          return [d.column, frameToShakuPosition(d.end), pairs(d.keys), pairs(d.omit)];
+        },
+        columns: ['column'],
+        analyze: function(d, columns, totalFrames, all) {
+          const matches = columns.get(d.column) || [];
+          if (matches.length !== 1) return { issues:[{ code:matches.length ? 'ambiguous-column' : 'unknown-column' }] };
+          const plan = autoSheetCelRepeatNotation(all, matches[0], d.column, totalFrames);
+          return { issues:plan?.marks.get(d.frame)?.label === d.label ? [] : [{ code:'representative-keys-or-range' }] };
+        }
+      },
       celTransfer: {
         normalize: function(d) {
           const from = String(d.from == null ? '' : d.from).trim(), to = String(d.to == null ? '' : d.to).trim();
@@ -15820,9 +15849,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         columns.get(name).push(extendSheetDirectiveLayer(layer, totalFrames));
       });
       const seen = new Set();
-      return normalizeSheetDirectives(directives).map(function(d, index){
-        const key = JSON.stringify([d.kind, d.from, d.frame]);
-        const out = SHEET_DIRECTIVE_KINDS[d.kind].analyze(d, columns, totalFrames);
+      const normalized = normalizeSheetDirectives(directives);
+      return normalized.map(function(d, index){
+        const key = JSON.stringify([d.kind, d.column || d.from, d.frame]);
+        const out = SHEET_DIRECTIVE_KINDS[d.kind].analyze(d, columns, totalFrames, normalized);
         if (seen.has(key)) out.issues.push({ code:'duplicate-directive' });
         seen.add(key);
         return Object.assign({ index:index, directive:d, ok:!out.issues.length }, out);
@@ -15830,7 +15860,21 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function shiftSheetDirectivesForShaku(list, fromFrame, frameCount, mode) {
+      const cut = mode === 'cut';
+      const frameAt = function(f) {
+        if (f < fromFrame) return f;
+        if (cut && f < fromFrame + frameCount) return null;
+        return f + (cut ? -frameCount : frameCount);
+      };
       return normalizeSheetDirectives(list).map(function(d){
+        if (d.kind === 'celRepeat') {
+          const movedEnd = frameAt(d.end);
+          const movePairs = pairs => pairs.map(pair => [frameAt(pair[0]), pair[1]]);
+          const keys = movePairs(d.keys);
+          if (keys.some(pair => pair[0] === null)) return null;
+          return normalizeCelRepeatNotation({...d, keys, end:movedEnd ?? fromFrame - 1,
+            omit:movePairs(d.omit).filter(pair => pair[0] !== null)});
+        }
         if (mode === 'cut') {
           if (d.frame >= fromFrame + frameCount) return Object.assign({}, d, { frame:d.frame - frameCount });
           return d.frame >= fromFrame ? null : d;
@@ -16812,6 +16856,47 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         top += 6;
       }
       if (grid.note) text('・' + grid.note, 0, h/fit - 12, 16, '#111');
+    }
+
+    function normalizeCelRepeatNotation(d) {
+      if (d?.kind !== 'celRepeat' || d.label !== 'ブレ' || typeof d.column !== 'string' || !d.column.trim()) return null;
+      const pairs = function(value) {
+        return Array.isArray(value) && value.every(function(pair) {
+          return Array.isArray(pair) && pair.length === 2 && Number.isSafeInteger(pair[0]) && pair[0] > 0 &&
+            typeof pair[1] === 'string' && /^[0-9]+[A-Za-z'′]*$/.test(pair[1]);
+        }) ? value.map(function(pair) { return pair.slice(); }) : null;
+      };
+      const keys = pairs(d.keys), omit = pairs(d.omit);
+      if (!keys?.length || !omit || !Number.isSafeInteger(d.end)) return null;
+      const frame = keys[keys.length - 1][0] + 1;
+      if (d.end < frame || keys.some(function(pair, i) { return i && pair[0] <= keys[i - 1][0]; }) ||
+          omit.some(function(pair, i) { return pair[0] < frame || pair[0] > d.end || (i && pair[0] <= omit[i - 1][0]); })) return null;
+      return { kind: 'celRepeat', column: d.column.trim(), label: d.label, keys, frame, end: d.end, omit };
+    }
+
+    function projectCelRepeatNotation(list, column, keyAt, total, reserved) {
+      const notes = (list || []).filter(function(d) { return d.kind === 'celRepeat' && d.column === column; });
+      if (!notes.length) return null;
+      const marks = new Map(), hidden = new Map();
+      const visibleKeys = new Set(notes.flatMap(function(note) { return note.keys.map(function(pair) { return pair[0]; }); }));
+      notes.forEach(function(d) {
+        const all = d.keys.concat(d.omit);
+        const omitted = new Set(d.omit.map(function(pair) { return pair[0]; }));
+        const nativeRepeat = keyAt(d.frame) === 'rep';
+        const next = keyAt(d.end + 1);
+        if (d.end > total || (d.end < total && (!next || next === 'rep')) || (nativeRepeat && omitted.size) ||
+            d.omit.some(function(pair) { return visibleKeys.has(pair[0]); }) ||
+            all.some(function(pair) { return keyAt(pair[0]) !== pair[1] || reserved?.has(pair[0]); })) return;
+        for (let frame = d.frame; frame <= d.end; frame++) {
+          if (marks.has(frame) || ((reserved?.has(frame) || keyAt(frame) != null) &&
+              !(nativeRepeat && frame === d.frame) && !omitted.has(frame))) return;
+        }
+        d.omit.forEach(function(pair) { hidden.set(pair[0], d.end); });
+        for (let frame = d.frame; frame <= d.end; frame++) {
+          marks.set(frame, { label: frame === d.frame ? d.label : '', nativeRepeat });
+        }
+      });
+      return { marks, hidden };
     }
 
     function getCameraSegmentDisplayText(seg) {
@@ -19502,6 +19587,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const baseLayer = params.baseLayersById.get(entry.uid);
         const holdBoundaryFrames = getCellHoldBoundaryFrames(layer);
         const frameRows = prepareCellBlockFrames(layer, params.startFrame, params.frameCount);
+        const column = String(entry.label || '').trim();
+        const celRepeat = params.celRepeats?.get(column);
         const bounds = getOutputCellBounds(templateBlock, colIndex);
         const x1 = bounds.x1, x2 = bounds.x2;
         const previewEndFrame = Math.max(0, Math.round(Number(layer && layer.previewEndFrame) || 0));
@@ -19510,7 +19597,15 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           const y1 = getOutputRowTop(templateBlock, absFrame, 'cell');
           const y2 = getOutputRowTop(templateBlock, absFrame + 1, 'cell');
           const frameRow = frameRows[i];
-          const seg = frameRow.seg;
+          const repeatNotation = celRepeat?.marks.get(absFrame);
+          if (repeatNotation && !repeatNotation.label && !repeatNotation.nativeRepeat) {
+            renderCellContinuationLine((x1 + x2) / 2, y1 + 1.5, y2 - 1.5, '#111', 1, false);
+            continue;
+          }
+          const raw = frameRow.seg;
+          const suppressed = repeatNotation?.label && !repeatNotation.nativeRepeat ||
+            (raw && absFrame <= (celRepeat?.hidden.get(raw.from) || 0));
+          const seg = suppressed ? null : raw;
           const repeatMark = frameRow.repeat;
           const dotMark = repeatMark ? null : frameRow.dot;
           const wavyMark = frameRow.wavy;
@@ -19518,10 +19613,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           const isAutoLeadingCrossSeg = !!(seg && seg.kind === 'cross' && seg.autoLeadingCross);
           const isExplicitCrossSeg = !!(seg && seg.kind === 'cross' && !seg.autoLeadingCross);
           const isPreviewEndFrame = !!(layer && previewEndFrame === absFrame);
-          if (params.interactive && (!seg || isAutoLeadingCrossSeg) && !dotMark && !repeatMark && !wavyMark && !crossMark) {
+          if (params.interactive && !repeatNotation && (!seg || isAutoLeadingCrossSeg) && !dotMark && !repeatMark && !wavyMark && !crossMark) {
             addEmptyCellInlineEditHit(entry, absFrame, { x1:x1, y1:y1, x2:x2, y2:y2 }, { dragRange:{ minFrame:params.startFrame, maxFrame:params.startFrame + params.frameCount - 1 }, block:templateBlock, colIndex:colIndex });
           }
-          if (!layer && !seg && !dotMark && !repeatMark && !wavyMark && !crossMark) continue;
+          if (!layer && !seg && !dotMark && !repeatMark && !repeatNotation && !wavyMark && !crossMark) continue;
           if (seg) {
             const shouldDrawSegmentHoldLine = shouldRenderCellHoldLineAtFrame(holdBoundaryFrames, seg, absFrame, holdTargetEnd);
             if (absFrame > seg.from) {
@@ -19650,10 +19745,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
               });
             }
           }
-          if (repeatMark) {
-            const validRepeat = isValidLayerRepeatMark(layer, repeatMark);
-            text(getCellTextX(x1, x2), (y1 + y2) / 2, repeatMark.text || 'リピート', cellOutputSize(8), getCellTextAnchor(), '700', validRepeat ? '#111' : RED);
-            if (params.interactive) {
+          if (repeatNotation?.label || repeatMark) {
+            const validRepeat = repeatNotation || isValidLayerRepeatMark(layer, repeatMark);
+            text(getCellTextX(x1, x2), (y1 + y2) / 2, repeatNotation?.label || repeatMark.text || 'リピート', cellOutputSize(8), getCellTextAnchor(), '700', validRepeat ? '#111' : RED);
+            if (params.interactive && repeatMark) {
               addCellFrameEditHit(entry, absFrame, { x1:x1, y1:y1, x2:x2, y2:y2 }, {
                 initialValue:'rep',
                 cursor:'pointer',
@@ -19669,8 +19764,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
       const returnedBlock = {...templateBlock, end:params.startFrame + params.frameCount - 1, durationFrame:params.durationFrame || 0};
       renderDougaSheet(returnedBlock, params.originalEntries, state.dougaSheetData);
-      renderDurationHoldExtensions(returnedBlock, params.originalEntries, params.layersById, params.durationFrame || 0);
-      renderPreviewEndMarkers(returnedBlock, params.originalEntries, params.layersById);
+      renderDurationHoldExtensions(returnedBlock, params.originalEntries, params.layersById, params.durationFrame || 0, params.celRepeats);
+      renderPreviewEndMarkers(returnedBlock, params.originalEntries, params.layersById, params.celRepeats);
       renderSheetDirectiveArrows(returnedBlock, params.originalEntries, params.layersById);
       withDrawLayer('output', function(){
         const labelArea = getCellLabelArea(templateBlock);
@@ -19833,7 +19928,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       });
     }
 
-    function renderPreviewEndMarkers(block, originalEntries, layersById) {
+    function renderPreviewEndMarkers(block, originalEntries, layersById, celRepeats) {
       if (!block || !layersById) return;
       withDrawLayer('output', function(){
         (originalEntries || []).forEach(function(entry, columnIndex){
@@ -19841,6 +19936,11 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           const layer = layersById.get(entry.uid);
           const endFrame = Math.max(0, Math.round(Number(layer && layer.previewEndFrame) || 0));
           if (!endFrame || endFrame < block.start || endFrame > block.end) return;
+          const notation = celRepeats?.get(String(entry.label || '').trim());
+          if (notation) {
+            const last = getLayerLastExposureSegment(layer);
+            if (notation.marks.has(endFrame) || (last && endFrame <= (notation.hidden.get(last.from) || 0))) return;
+          }
           const bounds = getOutputCellBounds(block, columnIndex);
           const rowTop = getOutputRowTop(block, endFrame, 'cell');
           const rowH = getOutputRowH(block, 'cell', endFrame);
@@ -19848,6 +19948,28 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           node.setAttribute('pointer-events', 'none');
         });
       });
+    }
+
+    function autoSheetCelRepeatNotation(directives, layer, column, total) {
+      if (!layer || !directives.some(d => d.kind === 'celRepeat' && d.column === column)) return null;
+      const keys = new Map(), reserved = new Set();
+      (layer.segments || []).forEach(seg => {
+        if (seg.kind !== 'cross') keys.set(seg.from, String(seg.label));
+        else if (!seg.autoLeadingCross) keys.set(seg.from, 'x');
+      });
+      (layer.marks || []).forEach(mark => {
+        if (mark.type === 'repeat' && !keys.has(mark.frame)) keys.set(mark.frame, 'rep');
+        else reserved.add(mark.frame);
+      });
+      directives.forEach(d => {
+        if (d.kind !== 'celTransfer') return;
+        const targetFrame = d.to === column ? d.frame : d.from === column ? d.frame - 1 : null;
+        if (targetFrame === null) return;
+        reserved.add(targetFrame);
+        const anchor = (layer.segments || []).find(seg => seg.from <= targetFrame && seg.to >= targetFrame);
+        if (anchor) reserved.add(anchor.from);
+      });
+      return projectCelRepeatNotation(directives, column, f => keys.get(f), total, reserved);
     }
 
     function getSheetDirectiveColumns(originalEntries, layersById) {
@@ -19936,7 +20058,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return next;
     }
 
-    function renderDurationHoldExtensions(block, originalEntries, layersById, durationFrame) {
+    function renderDurationHoldExtensions(block, originalEntries, layersById, durationFrame, celRepeats) {
       const targetDuration = Math.round(Number(durationFrame) || 0);
       if (!targetDuration || targetDuration < block.start) return;
       withDrawLayer('output', function(){
@@ -19951,7 +20073,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           const holdBoundaryFrames = getCellHoldBoundaryFrames(layer);
           if (!shouldRenderCellEndHoldLine(holdBoundaryFrames, lastSeg, targetLimit)) return;
           const lastIsExplicitCross = lastSeg.kind === 'cross' && !lastSeg.autoLeadingCross;
-          const fromFrame = Math.max(block.start, lastSeg.to + 1);
+          const repeat = celRepeats?.get(String(entry.label || '').trim());
+          const fromFrame = Math.max(block.start, lastSeg.to + 1, (repeat?.hidden.get(lastSeg.from) || 0) + 1);
           const toFrame = Math.min(block.end, targetLimit);
           if (toFrame < fromFrame) return;
           const previewEndFrame = Math.max(0, Math.round(Number(layer.previewEndFrame) || 0));
@@ -20078,6 +20201,21 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const hasContent = hasRenderableTimelineContent(layers, dialogBlocks, cameraBlocks);
       const maxFrame = Math.max(contentMaxFrame, getPreviewOnlyMaxFrame(layers), durationInputFrame || 1);
       const layout = computeLayout(layers, baseLayers, maxFrame);
+      const directives = state.sheetDirectives || [];
+      let celRepeats;
+      if (directives.some(d => d.kind === 'celRepeat')) {
+        celRepeats = new Map();
+        const columns = new Map();
+        layout.originalEntries.forEach(entry => {
+          if (!entry.isActual) return;
+          const name = String(entry.label || '').trim();
+          columns.set(name, columns.has(name) ? null : layout.layers.find(layer => layer.uid === entry.uid));
+        });
+        columns.forEach((layer, column) => {
+          const notation = autoSheetCelRepeatNotation(directives, layer, column, durationInputFrame || maxFrame);
+          if (notation) celRepeats.set(column, notation);
+        });
+      }
       const totalPages = Math.max(1, Math.ceil(layout.maxFrame / layout.pageFrames));
       return {
         drawingCounts:state.drawingCountPosition ? getDrawingCounts(layers) : null,
@@ -20086,6 +20224,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         dialogBlocks: dialogBlocks,
         cameraBlocks: cameraBlocks,
         shootingGrid: shootingGrid,
+        celRepeats: celRepeats,
         contentMaxFrame: contentMaxFrame,
         hasContent: hasContent,
         dialogLaneCount: Math.max(1, ...dialogBlocks.map(function(seg){ return (seg.lane || 0) + 1; }), 1),
@@ -22422,6 +22561,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           inbetweenW:block.metrics.inbetweenW,
           cameraW:block.metrics.cameraW,
           shootingGrid:model.shootingGrid,
+          celRepeats:model.celRepeats,
           pageIndex:pageIndex,
           interactive:isInteractive,
           durationFrame:explicitDurationFrame || 0
