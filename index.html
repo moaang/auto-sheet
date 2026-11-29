@@ -2267,7 +2267,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1049';
+    const APP_VERSION = '1050';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -3567,6 +3567,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1050", "Camera lane overflow", ["Instructions that do not fit in the camera lane appear in the shooting memo."]],
         ["ver1049", "Shooting memo order", ["Automatic shooting memos list the target and instruction before the keys."]],
         ["ver1048", "Camera key lettering", ["Camera key letters fit inside their circles while respecting the sheet text size."]],
         ["ver1047", "Camera key placement and editing", ["Camera key marks, lane guides and editing targets align. Camera key labels follow the sheet text size."]],
@@ -3747,6 +3748,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1050", "撮影欄の長い指示", ["撮影欄に収まらない指示は撮影メモに表示します。"]],
         ["ver1049", "撮影メモの記載順", ["自動撮影メモでは対象と指示を先に、キーマークを後に表示します。"]],
         ["ver1048", "撮影キーの文字", ["シートの文字サイズ設定に合わせ、撮影キーの文字を丸印の内側に収めます。"]],
         ["ver1047", "撮影キーの位置と編集", ["撮影キーとレーンのガイド、編集位置をそろえました。キーの文字はシートの文字サイズ設定に従います。"]],
@@ -3927,6 +3929,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1050", "카메라 레인의 긴 지시", ["카메라 레인에 들어가지 않는 지시는 위쪽 촬영 메모에 표시합니다."]],
         ["ver1049", "촬영 메모 표기 순서", ["자동 촬영 메모에 대상과 지시를 먼저 표시하고 키 기호를 뒤에 씁니다."]],
         ["ver1048", "촬영 키 글자", ["시트 글자 크기 설정을 적용하고 촬영 키 글자를 원 안에 맞춥니다."]],
         ["ver1047", "촬영 키 위치와 편집", ["촬영 키 표식과 레인 가이드, 편집 위치를 맞췄습니다. 키 글자는 시트 글자 크기 설정을 따릅니다."]],
@@ -4107,6 +4110,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1050", "摄影栏的长指示", ["摄影栏放不下的指示会显示在摄影备注中。"]],
         ["ver1049", "摄影备注顺序", ["自动摄影备注先显示对象和指示，再显示关键帧符号。"]],
         ["ver1048", "摄影关键帧文字", ["按表格的字号设置调整摄影关键帧文字，使其留在圆圈内。"]],
         ["ver1047", "摄影关键帧的标记和编辑", ["统一了摄影关键帧标记、栏位辅助线和编辑位置。关键帧文字遵循表格字号设置。"]],
@@ -16590,7 +16594,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function makeTimesheetCameraPainter(area, emit) {
-      const { x, width, count, first, last, edge, preview, track } = area;
+      const { x, width, count, first, last, edge, track, overflow } = area;
       const right = x + width, family = TIMESHEET_CAMERA_FONT, weight = 600;
       let ctx;
       const endpointTextSize = area.endpointTextSize || (size => size);
@@ -16633,15 +16637,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const scale = Math.min(1, available / (m.right - m.left));
         const at = cx - scale * (anchor === 'middle' ? m.advance / 2 : anchor === 'end' ? m.advance : 0);
         print(characters(m, clamp(at, x + 2 - m.left * scale, right - 2 - m.right * scale), cy, scale), fill, edit, backing);
-      }
-      function warn(x, y, seg, value, edit) {
-        const warning = '撮影指示が重なっています / Camera instructions overlap (' + seg.from + '–' + seg.to + 'F): ' + value;
-        if (!preview) throw new Error(warning);
-        const item = emit('text', { x, y, fill: '#a52920', 'font-size': 12,
-          'dominant-baseline': 'central', 'aria-label': warning }, '⚠', edit);
-        const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
-        title.textContent = warning;
-        item.appendChild(title);
       }
       function stroke(x1, y1, x2, y2, w, owner) {
         if (!track) return;
@@ -16775,7 +16770,22 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
             }
           }
         }
-        if (!best) return warn(bracket + 2, mid, seg, lines.join(' / '), edit);
+        if (!best) {
+          if (!overflow) return;
+          overflow.set(seg, lines);
+          const pairs = lines.map(line => /(?:^|\s)([^\s→]+)\s*→\s*([^\s→]+)$/.exec(line)).filter(Boolean);
+          const starts = [...new Set(pairs.map(match => match[1]))].join('・');
+          const ends = [...new Set(pairs.map(match => match[2]))].join('・');
+          const firstY = (top + edge(Math.max(first, seg.from) + 1)) / 2;
+          const lastY = (edge(Math.min(last, seg.to)) + bottom) / 2;
+          if (firstY === lastY) {
+            label(starts && ends ? starts + ' → ' + ends : '', bracket + 9, firstY, 12, 'start', '#111', edit);
+          } else {
+            if (seg.from >= first) label(starts, bracket + 9, firstY, 12, 'start', '#111', edit);
+            if (seg.to <= last) label(ends, bracket + 9, lastY, 12, 'start', '#111', edit);
+          }
+          return;
+        }
         for (const b of best.boxes) {
           print({ ...b, middle: b.middle + best.at, top: b.top + best.at, bottom: b.bottom + best.at }, '#111', edit);
         }
@@ -16922,6 +16932,91 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       if (grid.note) text('・' + grid.note, 0, h/fit - 12, 16, '#111');
     }
 
+    function timesheetCameraMemoRows(overflow, segments, annotations, shootingGrid) {
+      const rows = [...overflow.values()].map(lines => lines.map(line => '・' + line.replace(/^・\s*/, '')).join('\n'));
+      const shown = new Set(shootingGrid?.scaleLabels || []);
+      for (const segment of segments) {
+        const values = [];
+        for (const key of [segment.label, segment.endLabel]) {
+          const scale = String(annotations?.[key] || '').trim();
+          if (!shown.has(key) && /^\d+(?:\.\d+)?%$/.test(scale)) {
+            values.push(key + ' ' + scale);
+            shown.add(key);
+          }
+        }
+        if (values.length) rows.push('・' + [segment.text || segment.groupName, values.join(' / ')].filter(Boolean).join(' '));
+      }
+      return rows;
+    }
+
+    function timesheetCameraLaneAnnotation(value) {
+      const annotation = String(value || '').trim();
+      return /^\d+(?:\.\d+)?%$/.test(annotation) ? '' : annotation;
+    }
+
+    function timesheetMemoLayout(texts, gap, obstacles, minScale = 0) {
+      if (!texts.length) return [];
+      const ctx = document.createElement('canvas').getContext('2d');
+      for (let scale = 1; scale >= Math.max(minScale, Number.EPSILON); scale *= 0.85) {
+        const size = 18 * scale, inset = 6 * scale, rowGap = 8 * scale, colGap = 12 * scale;
+        ctx.font = '600 ' + size + 'px Arial, Helvetica, sans-serif';
+        const result = [];
+        let x = gap.x, y = gap.y, colW = 0, fits = true;
+        for (const value of texts) {
+          const paragraphs = value.split('\n');
+          const widest = Math.max(...paragraphs.map(line => ctx.measureText(line).width));
+          const w = Math.max(48 * scale, Math.min(Math.ceil(widest) + 16 * scale, gap.w / 2));
+          const lines = [];
+          for (const paragraph of paragraphs) {
+            let part = '';
+            for (const ch of paragraph) {
+              if (part && ctx.measureText(part + ch).width > w - inset * 2) { lines.push(part); part = ''; }
+              part += ch;
+            }
+            lines.push(part);
+          }
+          const h = Math.max(26 * scale, size * 1.5 * lines.length + 10 * scale);
+          if (h > gap.h) { fits = false; break; }
+          for (;;) {
+            if (y + h > gap.y + gap.h) {
+              x += Math.max(colW, w) + colGap;
+              colW = 0;
+              y = gap.y;
+            }
+            if (x + w > gap.x + gap.w) { fits = false; break; }
+            const hit = obstacles.find(function(box) { return x < box.x + box.w && x + w > box.x && y < box.y + box.h && y + h > box.y; });
+            if (!hit) break;
+            y = hit.y + hit.h + rowGap;
+          }
+          if (!fits) break;
+          result.push({ x: x, y: y, w: w, h: h, size: size, lines: lines });
+          colW = Math.max(colW, w);
+          y += h + rowGap;
+        }
+        if (fits) return result;
+      }
+      return null;
+    }
+
+    function renderTimesheetMemos(node, memos) {
+      memos.forEach(function(memo, index) {
+        const group = node('g', { 'data-ts-memo': index, 'pointer-events': 'none' });
+        memo.lines.forEach(function(value, i) {
+          const label = node('text', {
+            x: memo.x + memo.size / 3,
+            y: memo.y + memo.size * (8 / 18 + 0.65 + i * 1.25),
+            'font-size': memo.size,
+            'font-family': 'Arial, Helvetica, sans-serif',
+            'font-weight': 600,
+            fill: '#111111',
+            'dominant-baseline': 'middle'
+          });
+          label.textContent = value;
+          group.appendChild(label);
+        });
+      });
+    }
+
     function normalizeCelRepeatNotation(d) {
       if (d?.kind !== 'celRepeat' || d.label !== 'ブレ' || typeof d.column !== 'string' || !d.column.trim()) return null;
       const pairs = function(value) {
@@ -16980,7 +17075,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return isCameraGroupedRunLength(getCameraConnectedRunLength(seg, segments, connections)) ? '-' : '▲';
     }
 
-    function drawCameraMarkerEndpoint(paint, guideX, rowTop, rowH, markerStyle, edge, labelValue, nameEdit, shootingGrid) {
+    function drawCameraMarkerEndpoint(paint, guideX, rowTop, rowH, markerStyle, edge, labelValue, nameEdit) {
       const y = rowTop + rowH / 2;
       const value = String(labelValue == null ? '' : labelValue).trim();
       if (markerStyle === '▲') {
@@ -16992,7 +17087,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         if (markerStyle === '-') paint.guide(guideX - 8, y, guideX + 10, y, 1.6);
         return null;
       }
-      const placement = paint.endpoint(guideX, y, value, shootingGrid?.scaleLabels.has(value) ? '' : String(state.cameraEndpointFr?.[value] || '').trim(), rowH, markerStyle === '-');
+      const placement = paint.endpoint(guideX, y, value, timesheetCameraLaneAnnotation(state.cameraEndpointFr?.[value]), rowH, markerStyle === '-');
       return nameEdit ? makeCameraEndpointNameHit(placement, y, value, rowH, nameEdit) : null;
     }
 
@@ -19277,7 +19372,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return (blocks || []).filter(function(seg){ return !isSilentDialogBlock(seg); });
     }
 
-    function renderRangeSegments(block, dialogSegs, cameraSegs, dialogLaneCount, cameraLaneCount, interactive, shootingGrid) {
+    function renderRangeSegments(block, dialogSegs, cameraSegs, dialogLaneCount, cameraLaneCount, interactive, shootingGrid, overflow) {
       withDrawLayer('output', function(){
       const dialogRows = getOutputRowGeometry(block, 'dialog'), cameraRows = getOutputRowGeometry(block, 'camera');
       const dialogArea = dialogRows.area, dialogRowH = dialogRows.rowH;
@@ -19324,7 +19419,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
       if (!shouldDrawCurrentLayer()) return;
       const paint = makeTimesheetCameraPainter({ x: cameraArea.x, width: cameraArea.w, count: cameraLaneCount,
-        first: block.start, last: block.end, preview: interactive !== false,
+        first: block.start, last: block.end, overflow,
         endpointTextSize:cellOutputSize, track: cameraSegs.some(s => s.to >= block.start && s.from <= block.end && cameraInstructionLines(s).length > 1),
         edge: f => getOutputRowEdge(cameraRows, f - block.start) }, (type, attrs, value, edit) => {
           const item = el(type, attrs, value);
@@ -19380,11 +19475,11 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         }
         const splitsConnectedStartMark = normalizeCameraMarkerToken(cameraMarkerStyle) === '▲';
         if (instructionLines.length <= 1 && !withinCutOl && !cameraTargetShape && showsSegmentStart && (!cameraConnection.start || splitsConnectedStartMark)) {
-          endpointNameHits.push(drawCameraMarkerEndpoint(paint, guideX, rowTop, rowH, cameraMarkerStyle, 'start', seg.label, interactive !== false && { seg:seg, field:'label' }, shootingGrid));
+          endpointNameHits.push(drawCameraMarkerEndpoint(paint, guideX, rowTop, rowH, cameraMarkerStyle, 'start', seg.label, interactive !== false && { seg:seg, field:'label' }));
         }
         if (!withinCutOl && !cameraTargetShape && seg.endLabel && showsSegmentEnd) {
           const endRowTop = getOutputRowEdge(cameraRows, seg.to - block.start);
-          endpointNameHits.push(drawCameraMarkerEndpoint(paint, guideX, endRowTop, rowH, cameraMarkerStyle, 'end', seg.endLabel, interactive !== false && { seg:seg, field:'endLabel' }, shootingGrid));
+          endpointNameHits.push(drawCameraMarkerEndpoint(paint, guideX, endRowTop, rowH, cameraMarkerStyle, 'end', seg.endLabel, interactive !== false && { seg:seg, field:'endLabel' }));
         }
         if (interactive !== false && showsSegmentStart) addTimelineEdgeHandle(block, rowTop, 'camera', seg, 'from', cameraLaneBounds.x, cameraLaneBounds.w, cameraStartEdgeGuide);
         if (interactive !== false && showsSegmentEnd) addTimelineEdgeHandle(block, rowTop + height, 'camera', seg, 'to', cameraLaneBounds.x, cameraLaneBounds.w, cameraEndEdgeGuide);
@@ -20323,6 +20418,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     let previewShootingGrid = null;
+    let previewCameraMemos = [];
     const previewOverlayFrames = new Map();
     let previewSelectionBlocks = [];
     function refreshPreviewOverlay(kind, changed) {
@@ -20337,7 +20433,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const next = shootingGrid?.laneByLabel;
         if (shown?.size !== next?.size || (next && [...next].some(([key, lane]) => shown.get(key) !== lane))) {
           renderPage(svg, state.currentPreviewPage || 0, getRenderModel({lines:segments, grid:shootingGrid}), true);
-        } else renderTextMemos(state.currentPreviewPage || 0, true, shootingGrid);
+        } else renderTextMemos(state.currentPreviewPage || 0, true, shootingGrid, previewCameraMemos);
         updateTextMemoEditorPosition();
       } else if (kind === 'image') renderPastedImages(state.currentPreviewPage || 0, true);
       else if (kind === 'range') previewSelectionBlocks.forEach(function(item){
@@ -21777,10 +21873,18 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       appendSvgNode(node);
     }
 
-    function renderTextMemos(pageIndex, interactive, shootingGrid) {
+    function renderTextMemos(pageIndex, interactive, shootingGrid, cameraMemos) {
       withDrawLayer('output', function(){ renderPreviewOverlayGroup('data-text-memos', interactive, function(){
         if (pageIndex === 0 && shootingGrid && shouldDrawCurrentLayer()) drawTimesheetShootingGrid(shootingGrid, (type, attrs, value) => appendSvgNode(el(type, attrs, value)));
-        getTextMemoPageData(pageIndex).forEach(function(memo){
+        const memos = getTextMemoPageData(pageIndex);
+        if (cameraMemos.length && shouldDrawCurrentLayer()) {
+          const gap = getTextMemoGapRect();
+          const occupied = memos.filter(memo => pageIndex !== 0 || !shootingGrid || shootingGrid.textFor(memo)).map(memo => clampTextMemoBox({...memo}));
+          if (pageIndex === 0 && shootingGrid) occupied.push(shootingGrid);
+          const layout = timesheetMemoLayout(cameraMemos, gap, occupied) || timesheetMemoLayout(cameraMemos, gap, []);
+          renderTimesheetMemos((kind, attrs) => appendSvgNode(el(kind, attrs)), layout || []);
+        }
+        memos.forEach(function(memo){
           const text = pageIndex === 0 && shootingGrid ? shootingGrid.textFor(memo) : memo.text;
           if (!text && text !== memo.text) return;
           clampTextMemoBox(memo);
@@ -22645,6 +22749,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const layersById = new Map(model.layout.layers.map(function(layer){ return [layer.uid, layer]; }));
       const baseLayersById = new Map(model.layout.baseLayers.map(function(layer){ return [layer.uid, layer]; }));
       const blocks = getBlocksForPage(model.layout, pageIndex);
+      const overflow = new Map(), pageCamera = new Set();
       blocks.forEach(function(block){
         const rendered = renderBlock({
           offsetY:0,
@@ -22668,13 +22773,16 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         });
         const blockDialogs = model.dialogBlocks.filter(function(seg){ return !(seg.to < rendered.start || seg.from > rendered.end); });
         const blockCameras = model.cameraBlocks.filter(function(seg){ return !(seg.to < rendered.start || seg.from > rendered.end); });
-        renderRangeSegments(rendered, blockDialogs, blockCameras, model.dialogLaneCount, model.cameraLaneCount, isInteractive, model.shootingGrid);
+        blockCameras.forEach(seg => pageCamera.add(seg));
+        renderRangeSegments(rendered, blockDialogs, blockCameras, model.dialogLaneCount, model.cameraLaneCount, isInteractive, model.shootingGrid, overflow);
         renderRepeatContinuations(rendered, model.layout, durationFrame, explicitDurationFrame, isInteractive);
         renderPastDurationDimming(rendered, durationFrame);
         renderDurationBoundary(rendered, durationFrame, isInteractive);
       });
       renderTextMemoHitArea(pageIndex, isInteractive);
-      renderTextMemos(pageIndex, isInteractive, model.shootingGrid);
+      const cameraMemos = timesheetCameraMemoRows(overflow, pageCamera, state.cameraEndpointFr, model.shootingGrid);
+      if (currentSvgTarget === svg) previewCameraMemos = cameraMemos;
+      renderTextMemos(pageIndex, isInteractive, model.shootingGrid, cameraMemos);
       renderPastedImages(pageIndex, isInteractive);
       renderLayerNameTags(pageIndex, model.layout, isInteractive);
       renderSerifuCaptureArea(isInteractive);
