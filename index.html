@@ -2267,7 +2267,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1043';
+    const APP_VERSION = '1044';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -3567,6 +3567,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1044", "Shooting memos", ["Eligible layer T.U/T.B instructions stay grouped alongside manual notes and other instructions."]],
         ["ver1043", "Cel repeat notation", ["Sheets from MoArt keep an explicit ブレ as one range mark with representative keys."]],
         ["ver1039", "Camera label geometry", ["Camera text and marks use their actual bounds when arranging multiline instructions."]],
         ["ver1038", "Camera instruction spacing", ["Multiline camera instructions wrap to fit and move clear of nearby marks."]],
@@ -3742,6 +3743,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1044", "撮影メモ", ["手書きメモや別の指示が混在しても、まとめられるレイヤーT.U/T.Bは撮影メモの表に残ります。"]],
         ["ver1043", "セルのブレ表記", ["MoArtから読み込んだ明示的なブレを、代表コマと一つの範囲表示で出力します。"]],
         ["ver1039", "撮影指示の配置", ["文字や記号の実寸に合わせて複数行の撮影指示を配置します。"]],
         ["ver1038", "撮影指示の間隔", ["複数行の撮影指示を欄の幅に合わせて改行し、周囲の記号を避けて配置します。"]],
@@ -3917,6 +3919,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1044", "촬영 메모", ["수동 메모나 다른 지시가 섞여도 묶을 수 있는 레이어 T.U/T.B는 촬영 메모 표에 남습니다."]],
         ["ver1043", "셀 ブレ 표기", ["MoArt에서 받은 명시적 ブレ를 대표 키와 한 번의 범위 표시로 출력합니다."]],
         ["ver1039", "촬영 지시 배치", ["글자와 기호가 차지하는 실제 크기로 여러 줄 촬영 지시를 배치합니다."]],
         ["ver1038", "촬영 지시 간격", ["여러 줄 촬영 지시는 폭에 맞춰 줄을 나누고 주변 기호를 피해 배치합니다."]],
@@ -4092,6 +4095,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1044", "摄影备注", ["混有手动备注或其他指示时，仍可将符合条件的图层T.U/T.B指示保留在摄影备注表中。"]],
         ["ver1043", "格抖动标注", ["将从 MoArt 导入的明确抖动标注输出为代表关键帧和一个区间标记。"]],
         ["ver1039", "摄影指示布局", ["根据文字和符号的实际范围排版多行摄影指示。"]],
         ["ver1038", "摄影指示间距", ["多行摄影指示按可用宽度换行，并避开周围的符号。"]],
@@ -16520,8 +16524,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function drawTimesheetShootingGroups(grid, x, y, w, h, emit) {
-      const rail = lane => timesheetCameraRail(x,w,grid.rows.length,lane);
-      const step = grid.rows.length > 1 ? rail(1) - rail(0) : w - 24;
+      const rail = lane => timesheetCameraRail(x,w,grid.laneCount,lane);
+      const step = grid.laneCount > 1 ? rail(1) - rail(0) : w - 24;
       const ctx = document.createElement('canvas').getContext('2d');
       const family = 'Arial, "Yu Gothic", sans-serif';
       let first = 0;
@@ -16530,7 +16534,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const start = Math.max(x+3,rail(first)-Math.min(7,step/3));
         const end = Math.min(x+w-3,rail(last)+Math.min(7,step/3));
         const left = first === 0 ? x+3 : (rail(first-1) + rail(first))/2+2;
-        const right = last === grid.rows.length-1 ? x+w-3 : (rail(last) + rail(last+1))/2-2;
+        const right = last === grid.laneCount-1 ? x+w-3 : (rail(last) + rail(last+1))/2-2;
         const cx = (left + right) / 2;
         ctx.font = '600 14px ' + family;
         const available = Math.max(1,right-left);
@@ -16746,66 +16750,73 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return { rail, guide, label, bow, endpoint, polygon, shape, multiline, finish };
     }
 
-    function timesheetShootingGrid(segments, annotations, memos) {
-      const notes = memos || [];
-      if (notes.some(m => m?.text && !m.shootingMemo && !(m.auto && !m.edited && String(m.srcKey).startsWith('cam-')))) return null;
-      const runs = new Map(), pans = [];
+    function timesheetShootingGrid(segments, annotations, memos, editedSegments) {
+      const runs = new Map(), uses = new Map();
       for (const seg of segments) {
-        const text = String(seg.text || '').trim();
-        const match = /^(.+?)\s+(レイヤーT\.[UB])$/.exec(text);
-        if (seg.from >= seg.to) return null;
-        if (match) {
-          const [, subject, operation] = match;
-          if (!runs.has(subject)) runs.set(subject, {subject, operation, list:[]});
-          const run = runs.get(subject);
-          if (run.operation !== operation) return null;
-          run.list.push(seg);
-        } else if (text === 'PAN') pans.push(seg);
-        else return null;
-      }
-      if (!runs.size || (runs.size === 1 && !pans.length)) return null;
-      const panRuns = [];
-      for (const seg of pans.sort((a,b) => a.from - b.from)) {
-        const run = panRuns.find(item => item.list.at(-1).to === seg.from && item.list.at(-1).endLabel === seg.label);
-        if (run) run.list.push(seg);
-        else panRuns.push({subject:'', operation:'PAN', list:[seg]});
-      }
-      const seen = new Set(), groups = new Map(), scaleLabels = new Set();
-      for (const {subject, operation, list} of [...runs.values(), ...panRuns]) {
-        list.sort((a, b) => a.from - b.from);
-        if (list.some((seg, i) => i > 0 && (list[i - 1].to !== seg.from || list[i - 1].endLabel !== seg.label))) return null;
-        const scale = operation !== 'PAN';
-        const keys = [list[0].label, ...list.map(seg => seg.endLabel)].map(label => ({label, scale:annotations?.[label] || ''}));
-        for (const key of keys) {
-          if (!/^[a-z0-9]$/i.test(key.label) || (scale && !/^\d+(?:\.\d+)?%$/.test(key.scale)) || seen.has(key.label)) return null;
-          seen.add(key.label);
-          if (scale) scaleLabels.add(key.label);
+        for (const label of new Set([seg.label, seg.endLabel])) {
+          if (!uses.has(label)) uses.set(label, []);
+          uses.get(label).push(seg);
         }
+        const match = /^(.+?)\s+(レイヤーT\.[UB])$/.exec(String(seg.text || '').trim());
+        if (!match) continue;
+        const [, subject, operation] = match;
+        const id = operation + '\n' + subject;
+        if (!runs.has(id)) runs.set(id, {subject, operation, list:[]});
+        runs.get(id).list.push(seg);
+      }
+      const groups = new Map(), scaleLabels = new Set();
+      for (const {subject, operation, list} of runs.values()) {
+        list.sort((a,b) => a.from - b.from);
+        if (list.some((seg,i) => editedSegments?.has(seg) || !(seg.from < seg.to) ||
+            (i > 0 && (list[i - 1].to !== seg.from || list[i - 1].endLabel !== seg.label)))) continue;
+        const members = new Set(list);
+        const keys = [list[0].label, ...list.map(seg => seg.endLabel)].map(label => ({label, scale:annotations?.[label] || ''}));
+        if (new Set(keys.map(key => key.label)).size !== keys.length ||
+            keys.some(key => !/^[a-z0-9]$/i.test(key.label) || !/^\d+(?:\.\d+)?%$/.test(key.scale) ||
+              uses.get(key.label).some(seg => !members.has(seg)))) continue;
         const direction = operation.endsWith('.U') ? 1 : -1;
-        if (scale && keys.some((key, i) => i > 0 && direction * (parseFloat(key.scale) - parseFloat(keys[i - 1].scale)) < 0)) return null;
+        if (keys.some((key,i) => i > 0 && direction * (parseFloat(key.scale) - parseFloat(keys[i - 1].scale)) < 0)) continue;
         if (!groups.has(operation)) groups.set(operation,{operation, rows:[]});
         groups.get(operation).rows.push({subject, keys});
+        keys.forEach(key => scaleLabels.add(key.label));
       }
-      const authored = notes.find(memo => memo?.shootingMemo)?.shootingMemo;
-      const heading = typeof authored?.title === 'string' ? authored.title.trim() : '';
-      const note = typeof authored?.note === 'string' ? authored.note.trim() : '';
+      if (!groups.size) return null;
+      const notes = memos || [];
+      const single = groups.size === 1 && groups.values().next().value.rows.length === 1;
+      if (single && segments.every(seg => scaleLabels.has(seg.label)) &&
+          !notes.some(memo => memo?.text && (!memo.auto || memo.edited))) return null;
+      const authored = notes.find(memo => memo?.shootingMemo && !memo.edited);
+      const heading = typeof authored?.shootingMemo.title === 'string' ? authored.shootingMemo.title.trim() : '';
+      const note = typeof authored?.shootingMemo.note === 'string' ? authored.shootingMemo.note.trim() : '';
       if (heading.length > 44 || note.length > 80 || /[\r\n]/.test(heading + note)) return null;
-      const sections = [...groups.values()].filter(group => group.operation !== 'PAN');
-      const customOperation = sections.length > 1 && /^マルチT\.[UB]$/.test(heading) ? 'レイヤー' + heading.slice(3) : '';
-      if (customOperation && !groups.has(customOperation)) return null;
-      for (const group of sections) group.heading = group.operation === customOperation ? heading : group.operation;
-      return {heading:customOperation ? '' : heading || (sections.length === 1 ? sections[0].operation : ''), note,
-        groups:sections, rows:[...groups.values()].flatMap(g => g.rows), scaleLabels};
+      const sections = [...groups.values()];
+      const customOperation = /^マルチT\.[UB]$/.test(heading) ? 'レイヤー' + heading.slice(3) : '';
+      const appliedHeading = !customOperation || groups.has(customOperation) ? heading : '';
+      for (const group of sections) group.heading = group.operation === customOperation ? appliedHeading : group.operation;
+      return {heading:sections.length > 1 && customOperation ? '' : appliedHeading || (sections.length === 1 ? sections[0].operation : ''),
+        note, authored, groups:sections, rows:sections.flatMap(g => g.rows), scaleLabels};
+    }
+
+    function timesheetSegmentNeedsMemo(segment, grid) {
+      return !grid || (!grid.scaleLabels.has(segment.label) && String(segment.text || '').trim() !== 'PAN');
     }
 
     function indexTimesheetShootingLanes(segments, grid) {
       if (!grid) return;
-      const lanes = new Map();
+      const lanes = new Map(), ungrouped = new Map();
       grid.rows.forEach((row, i) => row.keys.forEach(key => lanes.set(key.label, i)));
-      segments.forEach(seg => { seg.lane = lanes.get(seg.label); });
+      for (const seg of segments) {
+        if (lanes.has(seg.label)) seg.lane = lanes.get(seg.label);
+        else {
+          const lane = seg.lane || 0;
+          if (!ungrouped.has(lane)) ungrouped.set(lane, grid.rows.length + ungrouped.size);
+          seg.lane = ungrouped.get(lane);
+        }
+      }
+      grid.laneCount = grid.rows.length + ungrouped.size;
     }
 
-    function timesheetShootingGridLayout(grid, gap) {
+    function timesheetShootingGridLayout(grid, gap, obstacles = []) {
       if (!grid) return null;
       const ctx = document.createElement('canvas').getContext('2d');
       const family = 'Arial, "Yu Gothic", sans-serif';
@@ -16821,9 +16832,20 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const w = Math.max(subjectW + count * step, ...headings.map(h => width('・' + h, 18) + 10), width(grid.note, 16) + 20);
       const rowCount = grid.groups.reduce((count, group) => count + group.rows.length, 0);
       const h = 29 * (grid.groups.length + Number(grid.groups.length > 1 && !!grid.heading)) + rowCount * 37 + (grid.note ? 25 : 0);
-      const fit = Math.min(1, gap.w / w, gap.h / h);
-      if (fit < 0.82) return null;
-      return {...grid, ...gap, family, scaleSize, subjectW, step, w:w*fit, h:h*fit, fit};
+      const xs = [gap.x, ...obstacles.map(box => box.x + box.w + 8)];
+      const ys = [gap.y, ...obstacles.map(box => box.y + box.h + 8)];
+      const limit = Math.min(1, gap.w / w, gap.h / h);
+      if (limit < 0.82) return null;
+      for (const fit of new Set([limit, Math.max(0.82, limit * 0.91), 0.82])) {
+        const wide = w*fit, high = h*fit;
+        for (const y of ys) for (const x of xs) {
+          if (x + wide > gap.x + gap.w || y + high > gap.y + gap.h ||
+              obstacles.some(box => x < box.x + box.w + 8 && x + wide > box.x - 8 &&
+                y < box.y + box.h + 8 && y + high > box.y - 8)) continue;
+          return {...grid, x, y, family, scaleSize, subjectW, step, w:wide, h:high, fit};
+        }
+      }
+      return null;
     }
 
     function drawTimesheetShootingGrid(grid, emit) {
@@ -16966,7 +16988,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const yTop = getOutputRowTop(block, from, 'camera') + getOutputRowH(block, 'camera', from) / 2;
         const yBottom = getOutputRowTop(block, to, 'camera') + getOutputRowH(block, 'camera', to) / 2;
         const globalMid = wholeFrom + (wholeTo - wholeFrom) / 2;
-        const label = ((!shootingGrid || !/レイヤーT\.[UB]$/.test(name)) && globalMid >= from && globalMid <= to) ? name : '';
+        const grouped = shootingGrid && lines.every(index => shootingGrid.lines.has(index));
+        const label = (!grouped && globalMid >= from && globalMid <= to) ? name : '';
         paint.bow(laneX, yTop, yBottom, rowH, label);
       });
     }
@@ -20183,9 +20206,26 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     function autoSheetShootingGrid(segments) {
       const memos = state.textMemoPages?.[0] || [];
-      if (memos.some(m => m?.shootingMemo && m.edited)) return null;
-      const grid = timesheetShootingGrid(segments, state.cameraEndpointFr, memos);
-      return grid ? timesheetShootingGridLayout(grid, getTextMemoGapRect()) : null;
+      const stageId = getActiveSheetStage().id;
+      const runs = groupCameraMemoRuns(segments.filter(seg => cameraInstructionLines(seg).length <= 1));
+      const editedKeys = new Set(memos.filter(memo => memo.edited && isCameraMemoOfStage(memo, stageId)).map(memo => memo.srcKey));
+      const editedSegments = new Set(runs.filter(run => editedKeys.has('cam-' + run[0].lineIndex)).flat());
+      const grid = timesheetShootingGrid(segments, state.cameraEndpointFr, memos, editedSegments);
+      if (!grid) return null;
+      const remaining = new Map();
+      for (const run of runs) {
+        const visible = run.filter(seg => timesheetSegmentNeedsMemo(seg, grid));
+        if (visible.length !== run.length) remaining.set('cam-' + run[0].lineIndex, buildCameraMemoRunText(visible));
+      }
+      const textFor = memo => {
+        if (memo === grid.authored) return '';
+        if (!memo.edited && isCameraMemoOfStage(memo, stageId) && remaining.has(memo.srcKey)) return remaining.get(memo.srcKey);
+        return memo.text;
+      };
+      const obstacles = memos.filter(memo => textFor(memo)).map(memo => clampTextMemoBox({...memo}));
+      const layout = timesheetShootingGridLayout(grid, getTextMemoGapRect(), obstacles);
+      const lines = new Set(segments.filter(seg => grid.scaleLabels.has(seg.label)).map(seg => seg.lineIndex));
+      return layout && {...layout, textFor, lines};
     }
 
     function getRenderModel() {
@@ -20240,6 +20280,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return getRenderModel();
     }
 
+    let visibleCameraGrouping = '';
     const previewOverlayFrames = new Map();
     let previewSelectionBlocks = [];
     function refreshPreviewOverlay(kind, changed) {
@@ -20248,7 +20289,11 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       }
       if (currentSvgTarget !== svg) return;
       if (kind === 'memo') {
-        renderTextMemos(state.currentPreviewPage || 0, true);
+        const segments = parseManualBlocks(getSheetInputValue('cameraManual'));
+        const shootingGrid = autoSheetShootingGrid(segments);
+        if ([...(shootingGrid?.scaleLabels || [])].join() !== visibleCameraGrouping) {
+          renderPage(svg, state.currentPreviewPage || 0, getRenderModel(), true);
+        } else renderTextMemos(state.currentPreviewPage || 0, true, shootingGrid);
         updateTextMemoEditorPosition();
       } else if (kind === 'image') renderPastedImages(state.currentPreviewPage || 0, true);
       else if (kind === 'range') previewSelectionBlocks.forEach(function(item){
@@ -21683,13 +21728,14 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       withDrawLayer('output', function(){ renderPreviewOverlayGroup('data-text-memos', interactive, function(){
         if (pageIndex === 0 && shootingGrid && shouldDrawCurrentLayer()) drawTimesheetShootingGrid(shootingGrid, (type, attrs, value) => appendSvgNode(el(type, attrs, value)));
         getTextMemoPageData(pageIndex).forEach(function(memo){
-          if (shootingGrid && (memo.shootingMemo || (memo.auto && !memo.edited && String(memo.srcKey).startsWith('cam-')))) return;
+          const text = pageIndex === 0 && shootingGrid ? shootingGrid.textFor(memo) : memo.text;
+          if (!text && text !== memo.text) return;
           clampTextMemoBox(memo);
           const positionAdjustActive = shouldShowTextMemoControls() && currentSvgTarget === svg;
           const isActive = (state.activeTextMemo && state.activeTextMemo.pageIndex === pageIndex && state.activeTextMemo.id === memo.id) || positionAdjustActive;
           const isEditingThisMemo = !!(state.textMemoEditor && Number(state.textMemoEditor.pageIndex || 0) === Number(pageIndex || 0) && state.textMemoEditor.id === memo.id);
           renderTextMemoSelectionHit(memo, pageIndex, interactive, isActive);
-          if ((memo.text || isActive) && !isEditingThisMemo) renderTextMemoText(memo);
+          if ((text || isActive) && !isEditingThisMemo) renderTextMemoText(text === memo.text ? memo : {...memo, text, rich:[]});
           if (interactive && isActive && currentSvgTarget === svg && shouldShowTextMemoControls()) renderTextMemoControls(memo);
           renderTextMemoInitialHint(memo, pageIndex);
         });
@@ -22524,6 +22570,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       currentDrawLayer = 'output';
       setSvgTarget(targetSvg || svg);
       if (currentSvgTarget === svg) {
+        visibleCameraGrouping = [...(model.shootingGrid?.scaleLabels || [])].join();
         ensureRenderLayers();
         const sig = computeStaticSig(pageIndex, model, isInteractive, generatedDisplay);
         __staticValid = (__staticG.childNodes.length > 0 && sig === __staticSig);
