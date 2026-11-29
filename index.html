@@ -2267,7 +2267,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1054';
+    const APP_VERSION = '1055';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -3567,6 +3567,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1055", "Camera", ["Consecutive camera moves with the same target and instruction share one memo line."]],
         ["ver1054", "BOOK name tags", ["Three or more consecutive BOOK numbers are shown as a range."]],
         ["ver1053", "BOOK name tags", ["The sheet still exports if a BOOK name tag cannot fit and reports which tags are missing. Automatic BOOK numbers increase from left to right and appear individually when grouped."]],
         ["ver1052", "Camera lane instructions", ["Camera instructions stay in the lane; layout warnings no longer interrupt export."]],
@@ -3752,6 +3753,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1055", "Camera", ["同じ対象と指示が続くカメラワークを撮影メモの1行にまとめます。"]],
         ["ver1054", "BOOK名札", ["連番が3つ以上のBOOK名札は範囲で表示します。"]],
         ["ver1053", "BOOK名札", ["BOOK名札が収まらない場合も書き出しを続け、配置できなかった名前を表示します。自動番号は左から順に振り、まとめた名札にも個別の番号を表示します。"]],
         ["ver1052", "撮影欄の指示", ["指示は撮影欄に残ります。配置の警告で書き出しを中止しません。"]],
@@ -3937,6 +3939,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1055", "Camera", ["대상과 지시가 같은 연속 카메라워크를 촬영 메모 한 줄에 표시합니다."]],
         ["ver1054", "BOOK 이름표", ["BOOK 번호가 세 개 이상 연속하면 범위로 표시합니다."]],
         ["ver1053", "BOOK 이름표", ["BOOK 이름표를 배치할 수 없어도 시트를 내보내고 빠진 이름을 표시합니다. 자동 번호는 왼쪽부터 붙이고 묶음에도 번호를 하나씩 표시합니다."]],
         ["ver1052", "카메라 레인의 지시", ["촬영 지시는 레인에 두며, 배치 경고가 내보내기를 중단시키지 않습니다."]],
@@ -4122,6 +4125,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1055", "Camera", ["同一对象的连续相同摄影指示合并为一行。"]],
         ["ver1054", "BOOK 名签", ["连续三个或更多 BOOK 编号用范围表示。"]],
         ["ver1053", "BOOK 名签", ["BOOK 名签无法放置时仍会导出，并显示未放置的名称。自动编号从左到右，合并标签也逐一显示编号。"]],
         ["ver1052", "摄影栏指示", ["指示保留在摄影栏，布局警告不会中断导出。"]],
@@ -20402,7 +20406,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     function autoSheetShootingGrid(segments) {
       const memos = state.textMemoPages?.[0] || [];
       const stageId = getActiveSheetStage().id;
-      const runs = groupCameraMemoRuns(segments.filter(seg => cameraInstructionLines(seg).length <= 1));
+      const runs = groupCameraMemoRuns(segments.filter(seg => cameraInstructionLines(seg).length <= 1), true);
       const editedKeys = new Set(memos.filter(memo => memo.edited && isCameraMemoOfStage(memo, stageId)).map(memo => memo.srcKey));
       const editedSegments = new Set(runs.filter(run => editedKeys.has('cam-' + run[0].lineIndex)).flat());
       const grid = timesheetShootingGrid(segments, state.cameraEndpointFr, memos, editedSegments);
@@ -21016,16 +21020,12 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     function buildCameraMemoRunText(run) {
       const lines = (run || []).filter(Boolean);
       if (!lines.length) return '';
-      const chainable = lines.length > 1 && lines.every(function(parsed){
-        return !isCameraMemoSpecialShapeLine(parsed)
-          && !isCameraTargetShapeDirective(String(parsed.label || '').trim())
-          && !String(parsed.text || '').trim();
-      });
-      if (chainable) {
-        const labels = [circledCameraLabel(String(lines[0].label || '').trim())]
-          .concat(lines.map(function(parsed){ return circledCameraLabel(String(parsed.endLabel || '').trim()); }))
-          .filter(function(value){ return String(value || '').trim(); });
-        return labels.length ? '・' + labels.join('→') : '';
+      if (lines.every(parsed => !isCameraMemoSpecialShapeLine(parsed) && parsed.label && parsed.endLabel)) {
+        const first = lines[0], text = String(first.text || '').trim();
+        if (text === 'FIX' || (!text && isCameraFixedHoldSegment(first))) return '';
+        const key = value => text && /^[ァ-ヿ]$/u.test(value) ? value : circledCameraLabel(value);
+        const keys = [first.label, ...lines.map(parsed => parsed.endLabel)];
+        return '・' + (text ? text + ' ' : '') + keys.map(key).join('→');
       }
       const cores = lines.map(function(parsed){
         return String(buildCameraMemoText(parsed) || '').replace(/^・/, '').trim();
@@ -21033,11 +21033,19 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return cores.length ? '・' + cores.join(' ') : '';
     }
 
-    function groupCameraMemoRuns(parsedLines) {
+    function groupCameraMemoRuns(parsedLines, forMemo = false) {
+      const targets = new Map();
+      if (forMemo) for (const series of state.cameraSeries || []) {
+        for (const index of series.lines || []) targets.set(index, series.group);
+      }
       const runs = [];
       (parsedLines || []).forEach(function(parsed){
         const last = runs.length ? runs[runs.length - 1] : null;
-        if (last && cameraMemoLinesConnected(last[last.length - 1], parsed)) last.push(parsed);
+        const prev = last && last[last.length - 1];
+        if (prev && cameraMemoLinesConnected(prev, parsed) && (!forMemo || (
+          parsed.lineIndex === prev.lineIndex + 1 && targets.get(prev.lineIndex) === targets.get(parsed.lineIndex)
+          && String(prev.text || '').trim() === String(parsed.text || '').trim()
+          && !isCameraFixedHoldSegment(prev) && !isCameraFixedHoldSegment(parsed)))) last.push(parsed);
         else runs.push([parsed]);
       });
       return runs;
@@ -21078,7 +21086,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const parsed = parseManualBlocks(cameraEl.value);
       const parsedLines = parsed.filter(seg => cameraInstructionLines(seg).length <= 1);
       const wanted = new Set();
-      groupCameraMemoRuns(parsedLines).forEach(function(run){
+      groupCameraMemoRuns(parsedLines, true).forEach(function(run){
         const memoText = buildCameraMemoRunText(run);
         if (!memoText) return;
         const key = 'cam-' + run[0].lineIndex;
