@@ -2267,7 +2267,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1058';
+    const APP_VERSION = '1059';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -2576,16 +2576,17 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       paperLayout:["layoutBoxes","layoutBoxBaseRects","layoutGrid","paperGeneratedOutput"],
       memo:["memoPages","textMemoPages"],
       pastedImages:["pastedImages"],
+      documentRecovery:["loadedWorkImagesOmitted"],
       stages:["stages","activeStageId"],
       workPreferences:["drawingCountPosition","memoMode","memoTool","memoColor","memoPenSize","memoEraserSize","shortcuts","sheetZoom","currentPreviewPage"],
       renderContext:["lang","totalPages","exportFilenameOverride"],
       loadReset:["previewSpacePanKey","shakuFlash","shakuMode","shakuSelection","textMemoEditMode"]
     };
     const SHEET_STATE_SCOPES = {
-      settings:["readability","columns","columnOrder","douga","overrides","paperImage","paperOutput","paperLayout","memo","pastedImages","workPreferences","loadReset"],
-      historySource:["csvGenerated","readability"],
+      settings:["readability","columns","columnOrder","douga","overrides","paperImage","paperOutput","paperLayout","memo","pastedImages","documentRecovery","workPreferences","loadReset"],
+      historySource:["csvGenerated","readability","documentRecovery"],
       content:["columns","columnOrder","douga","overrides"],
-      snapshot:["csv","csvGenerated","readability","columns","columnOrder","douga","overrides","paperImage","paperOutput","paperLayout","memo","pastedImages","stages","workPreferences","renderContext"]
+      snapshot:["csv","csvGenerated","readability","columns","columnOrder","douga","overrides","paperImage","paperOutput","paperLayout","memo","pastedImages","documentRecovery","stages","workPreferences","renderContext"]
     };
     const SHEET_HEADER_INPUTS = ['episode','title','cutNo','seconds','frames','author','page'];
     const SHEET_COMMAND_INPUTS = { timeline:'timelineCommandInput', dialog:'dialogManual', camera:'cameraManual' };
@@ -2679,6 +2680,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       exportDirectoryHandle: null,
       exportDirectoryName: '',
       loadedSettingsFiles: [],
+      loadedWorkImagesOmitted: false,
       loadedSettingsDirectoryName: '',
       loadedSettingsDirectoryScanned: false,
       loadedSettingsDirectoryHandle: null,
@@ -3569,6 +3571,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1059", "Saving recovered work", ["Undoing New Sheet restores the save warning if the recovered work is missing images."]],
         ["ver1058", "Camera", ["Deleted camera memos stay deleted. FIX scale notes can be moved and edited."]],
         ["ver1057", "Camera", ["Camera key measurements appear below their keys in the shooting memo."]],
         ["ver1056", "Camera", ["Blank input lines preserve connected camera memos."]],
@@ -3758,6 +3761,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1059", "復元した作業の保存", ["画像が省かれた作業で「新規シート」を取り消すと、保存時の警告も復元されます。"]],
         ["ver1058", "Camera", ["削除した撮影メモは再表示されません。FIXの倍率メモも移動・編集できます。"]],
         ["ver1057", "Camera", ["撮影メモの各キーの下にフレームサイズや回転角を表示します。"]],
         ["ver1056", "Camera", ["空行を挟んでも連続する撮影指示をまとめます。"]],
@@ -3947,6 +3951,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1059", "복구한 작업 저장", ["이미지가 빠진 작업에서 ‘새 시트’를 실행취소하면 저장 경고도 돌아옵니다."]],
         ["ver1058", "Camera", ["삭제한 촬영 메모가 다시 나타나지 않습니다. FIX 배율 메모도 옮기고 편집할 수 있습니다."]],
         ["ver1057", "Camera", ["촬영 메모에서 각 키 아래에 프레임 크기와 회전각을 표시합니다."]],
         ["ver1056", "Camera", ["입력에 빈 줄이 있어도 코마가 이어지는 촬영 지시를 묶습니다."]],
@@ -4136,6 +4141,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1059", "保存恢复的工作", ["如果恢复的工作缺少图像，撤销“新建摄影表”时也会恢复保存警告。"]],
         ["ver1058", "Camera", ["删除的摄影备注不会再次显示。FIX 缩放备注可移动和编辑。"]],
         ["ver1057", "Camera", ["摄影备注中各关键点的下方显示画框大小与旋转角度。"]],
         ["ver1056", "Camera", ["空行不打断连续的摄影指示。"]],
@@ -26351,7 +26357,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function clearSheetData() {
-      loadedWorkImagesOmitted = false;
+      state.loadedWorkImagesOmitted = false;
       documentLoadGeneration++;
       paperLoadGeneration++;
       cancelPendingPaperAutoAlign();
@@ -26514,8 +26520,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return saveExportBlob(blob, filename);
     }
 
-    let loadedWorkImagesOmitted = false;
-
     function confirmSaveWithOmittedImages() {
       return new Promise(function(resolve){
         const backdrop = document.createElement('div');
@@ -26544,7 +26548,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     async function saveCurrentSettings() {
       let blob, filename;
       try {
-        if (loadedWorkImagesOmitted && !(await confirmSaveWithOmittedImages())) { setExportStatus(ioText('canceled')); return; }
+        if (state.loadedWorkImagesOmitted && !(await confirmSaveWithOmittedImages())) { setExportStatus(ioText('canceled')); return; }
         if (flushPendingCommandInputRender()) flushQueuedRender();
         const payload = collectCurrentSettingsPayload();
         filename = makeFilenameBase('settei') + '.json';
@@ -26712,6 +26716,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const paperRestore = withSheetSnapshot(snapshot, function(){
         const ui = payload.ui || {};
         const input = payload.input || {};
+        state.loadedWorkImagesOmitted = !!payload.imagesOmitted;
         if (ui.lang && getSheetInputNode('languageSelect')) getSheetInputNode('languageSelect').value = ui.lang;
         if (ui.exportFormat) getSheetInputNode('exportFormatSelect').value = ui.exportFormat;
         if (ui.sheetZoom !== undefined) state.sheetZoom = clampSheetZoom(ui.sheetZoom);
@@ -26801,7 +26806,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       updateLanguage({ render:false });
       applySheetZoom();
       prepareLoadedTextMemos(payload);
-      loadedWorkImagesOmitted = !!payload.imagesOmitted;
       render();
       if (typeof initContentHistory === 'function') initContentHistory();
       setExportStatus(ioText('workLoaded'));
