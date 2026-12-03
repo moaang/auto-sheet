@@ -2267,7 +2267,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1060';
+    const APP_VERSION = '1061';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -3106,11 +3106,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       } catch (err) {}
     }
 
-    function roundedPaperHeaderIdentityValue(value) {
-      const n = Number(value);
-      return Number.isFinite(n) ? Math.round(n * 1000) / 1000 : 0;
-    }
-
     function normalizedPaperHeaderIdentityLines(header) {
       const left = Number(header && header.x);
       const width = Number(header && header.w);
@@ -3118,35 +3113,22 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return mergePaperAutoAlignUniquePositions(header.lines || [], 5)
         .map(function(value){ return (Number(value) - left) / width; })
         .filter(function(value){ return Number.isFinite(value) && value >= -0.045 && value <= 1.045; })
-        .map(function(value){ return roundedPaperHeaderIdentityValue(Math.max(0, Math.min(1, value))); })
-        .filter(function(value, index, list){ return index === 0 || Math.abs(value - list[index - 1]) > 0.004; })
-        .sort(function(a,b){ return a - b; });
+        .map(function(value){ return roundUsageNumber(Math.max(0, Math.min(1, value)), 3); })
+        .filter(function(value, index, list){ return index === 0 || Math.abs(value - list[index - 1]) > 0.004; });
     }
 
-    function paperHeaderIdentityIntervals(values) {
-      const x = (values || []).map(Number).filter(Number.isFinite).sort(function(a,b){ return a-b; });
+    function paperHeaderIdentityIntervals(sortedX) {
       const intervals = [];
-      for (let i = 1; i < x.length; i++) {
-        const w = x[i] - x[i - 1];
-        if (w > 0.004) intervals.push(roundedPaperHeaderIdentityValue(w));
+      for (let i = 1; i < sortedX.length; i++) {
+        const w = sortedX[i] - sortedX[i - 1];
+        if (w > 0.004) intervals.push(roundUsageNumber(w, 3));
       }
       return intervals;
-    }
-
-    function paperHeaderIdentityCellIndex(values, x) {
-      const n = Number(x);
-      const lines = (values || []).map(Number).filter(Number.isFinite).sort(function(a,b){ return a-b; });
-      if (!Number.isFinite(n) || lines.length < 2) return -1;
-      for (let i = 0; i + 1 < lines.length; i++) {
-        if (n >= lines[i] - 0.012 && n <= lines[i + 1] + 0.012) return i;
-      }
-      return -1;
     }
 
     function makePaperHeaderIdentityFingerprint(result) {
       const overlay = result && result.overlay ? result.overlay : {};
       const header = overlay.header || {};
-      const left = Number(header.x);
       const width = Number(header.w);
       const top = Number(header.y);
       const height = Number(header.h);
@@ -3155,27 +3137,16 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const splitDetected = !!(labelBand && labelBand.detected);
       const splitY = splitDetected ? Number(labelBand.splitY) : NaN;
       const splitRatio = splitDetected && Number.isFinite(splitY) && Number.isFinite(top) && height > 0
-        ? roundedPaperHeaderIdentityValue((splitY - top) / height)
+        ? roundUsageNumber((splitY - top) / height, 3)
         : 0;
-      const plus = header.durationPlus || null;
-      const slash = header.pageSlashBox || null;
-      const plusNorm = plus && Number.isFinite(Number(plus.x)) && Number.isFinite(left) && width > 0
-        ? roundedPaperHeaderIdentityValue((Number(plus.x) - left) / width)
-        : -1;
-      const slashNorm = slash && Number.isFinite(Number(slash.x)) && Number.isFinite(Number(slash.w)) && Number.isFinite(left) && width > 0
-        ? roundedPaperHeaderIdentityValue((Number(slash.x) + Number(slash.w) / 2 - left) / width)
-        : -1;
       return {
         x:x,
         intervals:paperHeaderIdentityIntervals(x),
-        count:x.length,
         pageWidthRatio:width / PAGE_W,
         top:Number.isFinite(top) ? top / PAGE_H : 0,
         h:Number.isFinite(height) ? height / PAGE_H : 0,
         split:splitDetected ? 1 : 0,
-        splitRatio:splitRatio,
-        plusIndex:paperHeaderIdentityCellIndex(x, plusNorm),
-        slashIndex:paperHeaderIdentityCellIndex(x, slashNorm)
+        splitRatio:splitRatio
       };
     }
 
