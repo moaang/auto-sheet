@@ -2267,7 +2267,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1062';
+    const APP_VERSION = '1063';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -3549,6 +3549,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1063", "Batch export", ["If a ZIP reaches its size limit, you can still download the files that fit. If the ZIP download request fails, you can export the affected projects again."]],
         ["ver1060", "Import CLIP paper", ["The paper picker and paper drop area now accept CLIP files."]],
         ["ver1059", "Saving recovered work", ["Undoing New Sheet restores the save warning if the recovered work is missing images."]],
         ["ver1058", "Camera", ["Deleted camera memos stay deleted. FIX scale notes can be moved and edited."]],
@@ -3740,6 +3741,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1063", "一括書き出し", ["ZIPの容量上限に達しても、収まったファイルはダウンロードできます。ZIPのダウンロード要求に失敗した場合は、対象の作業をもう一度書き出せます。"]],
         ["ver1060", "CLIPファイルの用紙を読み込み", ["用紙欄でCLIPファイルを選択またはドロップできます。"]],
         ["ver1059", "復元した作業の保存", ["画像が省かれた作業で「新規シート」を取り消すと、保存時の警告も復元されます。"]],
         ["ver1058", "Camera", ["削除した撮影メモは再表示されません。FIXの倍率メモも移動・編集できます。"]],
@@ -3931,6 +3933,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1063", "일괄 내보내기", ["ZIP 용량 한도에 이르면 그때까지 담은 파일을 받을 수 있습니다. ZIP 다운로드 요청에 실패하면 해당 작업을 다시 내보낼 수 있습니다."]],
         ["ver1060", "CLIP 용지 불러오기", ["용지 칸에서 CLIP 파일을 선택하거나 끌어다 놓을 수 있습니다."]],
         ["ver1059", "복구한 작업 저장", ["이미지가 빠진 작업에서 ‘새 시트’를 실행취소하면 저장 경고도 돌아옵니다."]],
         ["ver1058", "Camera", ["삭제한 촬영 메모가 다시 나타나지 않습니다. FIX 배율 메모도 옮기고 편집할 수 있습니다."]],
@@ -4122,6 +4125,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1063", "批量导出", ["达到 ZIP 容量上限时，仍可下载已打包的文件。如果 ZIP 下载请求失败，可以重新导出受影响的项目。"]],
         ["ver1060", "导入 CLIP 纸张", ["可以在纸张区域选择或拖入 CLIP 文件。"]],
         ["ver1059", "保存恢复的工作", ["如果恢复的工作缺少图像，撤销“新建摄影表”时也会恢复保存警告。"]],
         ["ver1058", "Camera", ["删除的摄影备注不会再次显示。FIX 缩放备注可移动和编辑。"]],
@@ -29416,7 +29420,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       if (session.resizeObserver) session.resizeObserver.disconnect();
       if (session.previewUrl) URL.revokeObjectURL(session.previewUrl);
       session.backdrop.remove(); unmountAppDialog(session.backdrop);
-      session.archive = null; session.snapshot = null; session.jobs = []; session.sources = [];
+      session.snapshot = null; session.jobs = []; session.sources = [];
 
     }
 
@@ -29909,8 +29913,9 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       if (!jobs.length) return;
       session.plannedFiles = jobs.reduce(function(total,job){ return total + job.files.length; },0);
       session.running = true; state.isExporting = true;
-      session.archive = { parts:[],central:[],size:0,count:0 };
-      const target = { handle:null,rootHandle:session.handle,download:async function(blob,name){ await appendBatchArchiveFile(session.archive,blob,name); } };
+      const archive = { parts:[],central:[],size:0,centralSize:0 };
+      const pending = new Map();
+      const target = { handle:null,rootHandle:session.handle,download:(blob,name) => appendBatchArchiveFile(archive,blob,name) };
       target.prepareHandle = async function(handle){
         target.rootHandle = handle; session.handle = handle;
         try { return await createBatchOutputDirectory(handle,session); }
@@ -29933,30 +29938,31 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         updateExportReviewSummary(session);
         for (const job of jobs) {
           if (session.cancelled) break;
-          let writing = false;
+          let writing = false, page = 0;
           try {
             const snapshot = getExportReviewJobSnapshot(session,job);
             if (snapshot.model.totalPages !== job.files.length) throw taggedExportError(exportUiText('batchChanged'),'page-count-changed');
             job.status = 'running'; job.done = 0; updateExportReviewSummary(session);
-            for (let page = 0; page < job.files.length && !session.cancelled; page++) {
+            for (; page < job.files.length && !session.cancelled; page++) {
               const blob = await renderExportPageBlobWithRetry(snapshot,page,{ path:'batch', cancelled:function(){ return session.cancelled; } });
               if (session.cancelled) break;
               writing = true;
               const mode = await saveExportBlob(blob,job.files[page],target);
               writing = false;
-              if (mode === 'folder') session.folderCount++; else session.archiveCount++;
-              job.done++; session.done++; session.disconnected = !!target.disconnected;
+              if (mode === 'folder') { session.folderCount++; job.done++; }
+              else pending.set(job,(pending.get(job) || 0) + 1);
+              session.done++; session.disconnected = !!target.disconnected;
               job.layerNameWarning = unplacedLayerNameTagMessage(snapshot.unplacedLayerNames);
               session.handle = target.handle ? target.rootHandle : null;
               updateExportReviewSummary(session); await wait(0);
             }
-            job.status = job.done === job.files.length ? 'done' : 'stopped';
-            if (job.status === 'stopped' && job.done) job.error = exportUiText('batchPartial',{ count:job.done });
+            if (page < job.files.length) job.status = 'stopped';
+            else if (!pending.has(job)) job.status = 'done';
           } catch (err) {
             if (err.name === 'AbortError') { session.cancelled = true; job.status = 'stopped'; }
             else {
-              job.status = 'error'; job.error = (job.done ? exportUiText('batchPartial',{ count:job.done }) + ' · ' : '') + sheetErrorText(err);
-              reportExportFailure(err,{ stage:writing ? 'save' : 'render', path:'batch', pages:job.files.length, done:job.done || 0, format:job.format || '' });
+              job.status = 'error'; job.error = sheetErrorText(err);
+              reportExportFailure(err,{ stage:writing ? 'save' : 'render', path:'batch', pages:job.files.length, done:page, format:job.format || '' });
             }
             if (writing && err.batchZipLimit) break;
           }
@@ -29967,11 +29973,23 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         else { const job = jobs.find(function(item){ return item.status === 'ready'; }); if (job) { job.status = 'error'; job.error = err.message || String(err); } }
       } finally {
         try {
-          const partial = session.cancelled || session.jobs.some(function(job){ return job.included && job.status === 'error'; });
-          if (session.archive.count) await downloadBlob(finishBatchArchive(session.archive),session.runName + (partial ? '_partial' : '') + '.zip');
-        } catch (err) { session.archiveError = exportUiText('batchArchiveFailed',{ error:err.message || err }); session.archiveCount = 0; }
-        session.archive = null; session.running = false; session.finished = true;
-        session.jobs.forEach(function(job){ if (job.included && job.status === 'ready') job.status = 'stopped'; });
+          if (archive.central.length) {
+            const partial = session.cancelled || jobs.some(function(job){ return job.status === 'error'; });
+            await downloadBlob(finishBatchArchive(archive),session.runName + (partial ? '_partial' : '') + '.zip');
+            session.archiveCount = archive.central.length;
+          }
+        } catch (err) { session.archiveError = exportUiText('batchArchiveFailed',{ error:err.message || err }); }
+        for (const job of jobs) {
+          if (!session.archiveError && pending.has(job)) job.done += pending.get(job);
+          if (job.status === 'running') {
+            job.status = session.archiveError ? 'error' : 'done';
+            if (session.archiveError) job.error = session.archiveError;
+          }
+          if (job.status === 'ready') job.status = 'stopped';
+          if (job.done && job.status !== 'done') job.error = [exportUiText('batchPartial',{ count:job.done }),job.error].filter(Boolean).join(' · ');
+        }
+        session.done = session.folderCount + session.archiveCount;
+        session.running = false; session.finished = true;
         state.isExporting = false; updatePreviewControls(state.totalPages); updateExportReviewSummary(session);
         session.backdrop.querySelector('[data-preflight-cancel]').focus({ preventScroll:true });
       }
@@ -29983,9 +30001,13 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return crc >>> 0;
     });
 
+    const ZIP_LOCAL_HEADER_SIZE = 30, ZIP_CENTRAL_HEADER_SIZE = 46, ZIP_END_SIZE = 22;
+
     async function appendBatchArchiveFile(archive, blob, name) {
       const filename = new TextEncoder().encode(name), size = blob.size;
-      if (archive.count >= 65535 || filename.length > 65535 || size > 0xffffffff || archive.size + size + filename.length + 30 > 0xffffffff) {
+      const nextSize = archive.size + ZIP_LOCAL_HEADER_SIZE + filename.length + size;
+      const nextCentralSize = archive.centralSize + ZIP_CENTRAL_HEADER_SIZE + filename.length;
+      if (archive.central.length >= 65535 || filename.length > 65535 || nextSize + nextCentralSize + ZIP_END_SIZE > 0xffffffff) {
         const limit = new Error(exportUiText('batchZipLimit')); limit.batchZipLimit = true; throw limit;
       }
       let crc = 0xffffffff;
@@ -29998,21 +30020,20 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         }
       } finally { reader.releaseLock(); }
       crc = (crc ^ 0xffffffff) >>> 0;
-      const local = new Uint8Array(30 + filename.length), view = new DataView(local.buffer);
+      const local = new Uint8Array(ZIP_LOCAL_HEADER_SIZE + filename.length), view = new DataView(local.buffer);
       view.setUint32(0,0x04034b50,true); view.setUint16(4,20,true); view.setUint16(6,0x800,true); view.setUint16(12,33,true); view.setUint32(14,crc,true);
-      view.setUint32(18,size,true); view.setUint32(22,size,true); view.setUint16(26,filename.length,true); local.set(filename,30);
-      const central = new Uint8Array(46 + filename.length), entry = new DataView(central.buffer);
+      view.setUint32(18,size,true); view.setUint32(22,size,true); view.setUint16(26,filename.length,true); local.set(filename,ZIP_LOCAL_HEADER_SIZE);
+      const central = new Uint8Array(ZIP_CENTRAL_HEADER_SIZE + filename.length), entry = new DataView(central.buffer);
       entry.setUint32(0,0x02014b50,true); entry.setUint16(4,20,true); entry.setUint16(6,20,true); entry.setUint16(8,0x800,true); entry.setUint16(14,33,true); entry.setUint32(16,crc,true);
-      entry.setUint32(20,size,true); entry.setUint32(24,size,true); entry.setUint16(28,filename.length,true); entry.setUint32(42,archive.size,true); central.set(filename,46);
-      archive.parts.push(local,blob); archive.central.push(central); archive.size += local.length + size; archive.count++;
+      entry.setUint32(20,size,true); entry.setUint32(24,size,true); entry.setUint16(28,filename.length,true); entry.setUint32(42,archive.size,true); central.set(filename,ZIP_CENTRAL_HEADER_SIZE);
+      archive.parts.push(local,blob); archive.central.push(central);
+      archive.size = nextSize; archive.centralSize = nextCentralSize;
     }
 
     function finishBatchArchive(archive) {
-      const centralSize = archive.central.reduce(function(total,entry){ return total + entry.length; },0);
-      if (archive.size + centralSize + 22 > 0xffffffff) throw new Error(exportUiText('batchZipLimit'));
-      const end = new Uint8Array(22), view = new DataView(end.buffer);
-      view.setUint32(0,0x06054b50,true); view.setUint16(8,archive.count,true); view.setUint16(10,archive.count,true);
-      view.setUint32(12,centralSize,true); view.setUint32(16,archive.size,true);
+      const end = new Uint8Array(ZIP_END_SIZE), view = new DataView(end.buffer);
+      view.setUint32(0,0x06054b50,true); view.setUint16(8,archive.central.length,true); view.setUint16(10,archive.central.length,true);
+      view.setUint32(12,archive.centralSize,true); view.setUint32(16,archive.size,true);
       return new Blob(archive.parts.concat(archive.central,[end]),{ type:'application/zip' });
     }
 
