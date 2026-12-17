@@ -1912,6 +1912,7 @@
           <div>
             <label for="cutNo" data-ui-text="cutNoLabel">Cut.no</label>
             <input id="cutNo" value="000" />
+            <input id="cutShared" type="hidden" value="" />
           </div>
           <div>
             <label for="seconds" data-ui-text="secondsLabel">Duration sec</label>
@@ -2267,7 +2268,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1063';
+    const APP_VERSION = '1064';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -2588,7 +2589,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       content:["columns","columnOrder","douga","overrides"],
       snapshot:["csv","csvGenerated","readability","columns","columnOrder","douga","overrides","paperImage","paperOutput","paperLayout","memo","pastedImages","documentRecovery","stages","workPreferences","renderContext"]
     };
-    const SHEET_HEADER_INPUTS = ['episode','title','cutNo','seconds','frames','author','page'];
+    const SHEET_HEADER_FIELDS = ['episode','title','cutNo','seconds','frames','author','page'];
+    const SHEET_HEADER_INPUTS = SHEET_HEADER_FIELDS.concat('cutShared');
     const SHEET_COMMAND_INPUTS = { timeline:'timelineCommandInput', dialog:'dialogManual', camera:'cameraManual' };
     const SHEET_MODE_INPUTS = ['exportFormatSelect'];
     const SHEET_WORK_INPUTS = SHEET_HEADER_INPUTS.concat(Object.values(SHEET_COMMAND_INPUTS), SHEET_MODE_INPUTS, ['languageSelect']);
@@ -3549,6 +3551,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1064", "Shared cuts", ["Sheets saved from MoArt projects with several cuts list the shared cut numbers in the Cut.no box and circle the sheet's own cut."]],
         ["ver1063", "Batch export", ["If a ZIP reaches its size limit, you can still download the files that fit. If the ZIP download request fails, you can export the affected projects again."]],
         ["ver1060", "Import CLIP paper", ["The paper picker and paper drop area now accept CLIP files."]],
         ["ver1059", "Saving recovered work", ["Undoing New Sheet restores the save warning if the recovered work is missing images."]],
@@ -3741,6 +3744,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1064", "兼用カット", ["複数カットを持つMoArtの原画から保存したシートは、Cut.no欄に兼用するカット番号を並べ、そのシートのカットを丸で囲みます。"]],
         ["ver1063", "一括書き出し", ["ZIPの容量上限に達しても、収まったファイルはダウンロードできます。ZIPのダウンロード要求に失敗した場合は、対象の作業をもう一度書き出せます。"]],
         ["ver1060", "CLIPファイルの用紙を読み込み", ["用紙欄でCLIPファイルを選択またはドロップできます。"]],
         ["ver1059", "復元した作業の保存", ["画像が省かれた作業で「新規シート」を取り消すと、保存時の警告も復元されます。"]],
@@ -3933,6 +3937,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1064", "겸용 컷", ["컷이 여러 개인 MoArt 원화에서 저장한 시트는 Cut.no 칸에 겸용하는 컷 번호를 나열하고 그 시트의 컷에 동그라미를 칩니다."]],
         ["ver1063", "일괄 내보내기", ["ZIP 용량 한도에 이르면 그때까지 담은 파일을 받을 수 있습니다. ZIP 다운로드 요청에 실패하면 해당 작업을 다시 내보낼 수 있습니다."]],
         ["ver1060", "CLIP 용지 불러오기", ["용지 칸에서 CLIP 파일을 선택하거나 끌어다 놓을 수 있습니다."]],
         ["ver1059", "복구한 작업 저장", ["이미지가 빠진 작업에서 ‘새 시트’를 실행취소하면 저장 경고도 돌아옵니다."]],
@@ -4125,6 +4130,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1064", "兼用镜头", ["从包含多个镜头的 MoArt 原画保存的摄影表，会在 Cut.no 栏列出兼用的镜头编号，并圈出该表所属的镜头。"]],
         ["ver1063", "批量导出", ["达到 ZIP 容量上限时，仍可下载已打包的文件。如果 ZIP 下载请求失败，可以重新导出受影响的项目。"]],
         ["ver1060", "导入 CLIP 纸张", ["可以在纸张区域选择或拖入 CLIP 文件。"]],
         ["ver1059", "保存恢复的工作", ["如果恢复的工作缺少图像，撤销“新建摄影表”时也会恢复保存警告。"]],
@@ -6703,6 +6709,27 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const node = text(tx, box.y + box.h / 2, value, size, textAnchor, weight, fill, editConfig);
       addHeaderInlineEditHit(field, box, editConfig, size, textAnchor, weight);
       return node;
+    }
+
+    function renderSharedCutNumbers(cuts, current, box, editConfig) {
+      const columns = Math.ceil(cuts.length / 4), rows = Math.ceil(cuts.length / columns);
+      const top = box.y + 8, bottom = box.y + box.h;
+      const lineH = Math.min(27, (bottom - top) / rows), listH = lineH * rows, y0 = (top + bottom - listH) / 2;
+      const widthOf = function(no, size) {
+        return Array.from(no).reduce(function(w, ch){ return w + (/[\u3000-\u30ff\u3400-\u9fff\uff01-\uff60]/.test(ch) ? size : size * 0.6); }, 0);
+      };
+      let size = Math.min(24, lineH * 0.8);
+      const widest = function(){ return Math.max.apply(null, cuts.map(function(no){ return widthOf(no, size); })); };
+      const room = box.w - 14;
+      if ((widest() + size * 1.5) * columns > room) size *= room / ((widest() + size * 1.5) * columns);
+      const columnW = widest() + size * 1.5, left = box.x + (box.w - columnW * columns) / 2, mid = y0 + listH / 2;
+      cuts.forEach(function(no, index){
+        const cx = left + columnW * (Math.floor(index / rows) + 0.5), cy = y0 + lineH * (index % rows + 0.5);
+        text(cx, cy, no, size, 'middle', '700', '#111');
+        if (no === current) appendSvgNode(el('ellipse', { cx:cx, cy:cy, rx:widthOf(no, size) / 2 + size * 0.42, ry:Math.min(lineH / 2, size * 0.68), fill:'none', stroke:'#111', 'stroke-width':1.5 }));
+      });
+      appendSvgNode(el('path', { d:'M' + (left - 3) + ' ' + y0 + ' Q' + (left - 13) + ' ' + mid + ' ' + (left - 3) + ' ' + (y0 + listH), fill:'none', stroke:'#111', 'stroke-width':1.5, 'stroke-linecap':'round' }));
+      addHeaderInlineEditHit('cutNo', box, editConfig, 22, 'middle', '700');
     }
 
     function addPositionEditBox(key, baseRect, label, options) {
@@ -19173,7 +19200,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         author:getHeaderFieldBaseRect('author', x4 + 10, editY, wName - 20, editH),
         page:getHeaderFieldBaseRect('page', x5 + 10, editY, wPage - 20, editH)
       };
-      const headerKeys = SHEET_HEADER_INPUTS;
+      const headerKeys = SHEET_HEADER_FIELDS;
       const useAdjustedHeader = headerKeys.some(function(key){ return !!(state.layoutBoxes && Object.prototype.hasOwnProperty.call(state.layoutBoxes, 'header-' + key)); });
       const paperBoxes = useAdjustedHeader ? headerKeys.map(function(key){ return { key:key, box:getHeaderFieldRect(key, boxes[key]) }; }) : [];
       withDrawLayer('paper', function(){
@@ -19213,7 +19240,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         if (state.showHeaderOutput) {
           headerText('episode', hx + wEp / 2, hy + 68, ep, 24, 'middle', '700', '#111', { get:function(){ return getSheetInputValue('episode'); }, set:function(v){ setRememberedHeaderValue('episode', v); } }, boxes.episode);
           if (generatedDisplay.title) headerText('title', x1 + wTitle / 2, hy + 68, titleValue, 24, 'middle', '700', '#111', { get:function(){ return getSheetInputValue('title'); }, set:function(v){ setRememberedHeaderValue('title', v); } }, boxes.title);
-          headerText('cutNo', x2 + wCut / 2, hy + 68, cutNo, 22, 'middle', '700', '#111', { get:function(){ return getSheetInputValue('cutNo'); }, set:function(v){ document.getElementById('cutNo').value = v; } }, boxes.cutNo);
+          const cutEdit = { get:function(){ return getSheetInputValue('cutNo'); }, set:function(v){ document.getElementById('cutNo').value = v; } };
+          const sharedCuts = getSheetInputValue('cutShared').split(',').map(function(no){ return no.trim(); }).filter(Boolean);
+          if (sharedCuts.length > 1) renderSharedCutNumbers(sharedCuts, String(cutNo).trim(), getHeaderFieldRect('cutNo', boxes.cutNo), cutEdit);
+          else headerText('cutNo', x2 + wCut / 2, hy + 68, cutNo, 22, 'middle', '700', '#111', cutEdit, boxes.cutNo);
           const secondsEdit = { durationStepper:'seconds', get:function(){ return getSheetInputValue('seconds'); }, set:function(v){ document.getElementById('seconds').value = v; normalizeDurationInputs(); } };
           const framesEdit = { durationStepper:'frames', get:function(){ return getSheetInputValue('frames'); }, set:function(v){ document.getElementById('frames').value = v; normalizeDurationInputs(); } };
           const secBox = getHeaderFieldRect('seconds', boxes.seconds);
@@ -20575,7 +20605,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       let topLimit = 24;
       let bottomLimit = PAGE_H - 80;
 
-      const headerKeys = ['episode', 'title', 'cutNo', 'seconds', 'frames', 'author', 'page'].map(function(field){ return 'header-' + field; });
+      const headerKeys = SHEET_HEADER_FIELDS.map(function(field){ return 'header-' + field; });
       headerKeys.forEach(function(key){
         const box = getTextMemoConstraintLayoutRect(key);
         if (box) topLimit = Math.max(topLimit, Number(box.y || 0) + Number(box.h || 0) + safeGap);
@@ -22696,7 +22726,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     function getSheetInputNode(id) {
       if (!activeSheetSnapshot) return document.getElementById(id);
       const inputs = activeSheetSnapshot.inputs;
-      if (!Object.prototype.hasOwnProperty.call(inputs, id)) throw new Error('Missing document input: ' + id);
+      if (!Object.prototype.hasOwnProperty.call(inputs, id)) {
+        if (id !== 'cutShared') throw new Error('Missing document input: ' + id);
+        inputs[id] = '';
+      }
       return { id:id, get value(){ return inputs[id] || ''; }, set value(value){ inputs[id] = String(value == null ? '' : value); } };
     }
 
@@ -23077,7 +23110,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function applyContentInputs(snap) {
-      applySheetInputs(snap.header || {}, SHEET_HEADER_INPUTS);
+      applySheetInputs(Object.assign({ cutShared:'' }, snap.header), SHEET_HEADER_INPUTS);
       Object.keys(SHEET_COMMAND_INPUTS).forEach(function(key){
         if (snap[key] === undefined) return;
         if (key === 'timeline') setCommandTextValue('text', snap[key]);
