@@ -2268,7 +2268,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1064';
+    const APP_VERSION = '1065';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -18727,7 +18727,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     function drawingCountFileText(counts, format) {
       const doc = uiTexts[state.lang] || uiTexts.en;
-      const header = [getSheetInputValue('title'),getSheetInputValue('episode'),getSheetInputValue('cutNo')];
+      const header = getSheetIdentityValues();
       const value = function(n){ return n === null ? doc.drawingCountPending : String(n); };
       if (format === 'txt') return [header.filter(Boolean).join(' / ')].concat(counts.rows.map(function(row){ return row.name + ': ' + value(row.total); }),[doc.drawingCountTotal + ': ' + value(counts.total)]).join('\r\n');
       const quote = function(v){ const raw=String(v == null ? '' : v); return '"' + (/^[=+@\-\t\r\n]/.test(raw) ? "'" : '') + raw.replaceAll('"','""') + '"'; };
@@ -18759,7 +18759,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const button=document.createElement('button');button.type='button';button.className='toolbar-btn';
         button.textContent=format==='csv'?doc.drawingCountCsv:doc.drawingCountText;
         button.addEventListener('click',function(){
-          const base=sanitizeFilenameBase([getSheetInputValue('title'),getSheetInputValue('episode'),getSheetInputValue('cutNo')].filter(Boolean).join('_')) || 'sheet';
+          const base=sanitizeFilenameBase(getSheetIdentityValues().filter(Boolean).join('_')) || 'sheet';
           const blob=new Blob([drawingCountFileText(counts,format)],{type:format==='csv'?'text/csv;charset=utf-8':'text/plain;charset=utf-8'});
           downloadBlob(blob,base+'_counts.'+format);
         });
@@ -19271,7 +19271,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           if (pageDiagonal) drawPageNumbersAcrossDiagonal(getHeaderFieldRect('page', boxes.page), pageDiagonal, page, pageEdit);
           else headerText('page', x5 + wPage / 2, hy + 68, page, 22, 'middle', '700', '#111', pageEdit, boxes.page);
         }
-        Object.keys(boxes).forEach(function(field){ addPositionEditBox('header-' + field, boxes[field], getUiText(({title:'titleLabel',episode:'episodeLabel',cutNo:'cutNoLabel',seconds:'secondsLabel',frames:'framesLabel',author:'authorLabel',page:'pageLabel'})[field] || 'headerCardTitle')); });
+        Object.keys(boxes).forEach(function(field){ addPositionEditBox('header-' + field, boxes[field], getUiText(field + 'Label')); });
       });
       renderDrawingCount(drawingCounts,useAdjustedHeader ? paperBoxes.map(function(item){return item.box;}) : [{x:hx,y:hy,w:hw,h:hh}]);
     }
@@ -24558,8 +24558,11 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     function makeFilenameBase(pageNumber) {
       const numbering = String((pageNumber !== undefined && pageNumber !== null) ? pageNumber : 1).padStart(2, '0');
-      const parts = ['sheet', getSheetInputValue('title'), getSheetInputValue('episode'), getSheetInputValue('cutNo'), numbering];
-      return parts.join('_').replace(/[^a-zA-Z0-9._-]+/g, '_').replace(/_+/g, '_').replace(/^_+|_+$/g, '');
+      return sanitizeFilenameBase(['sheet'].concat(getSheetIdentityValues(), numbering).join('_'));
+    }
+
+    function getSheetIdentityValues() {
+      return ['title', 'episode', 'cutNo'].map(getSheetInputValue);
     }
 
     function sanitizeFilenameBase(value) {
