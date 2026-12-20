@@ -2244,7 +2244,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1067';
+    const APP_VERSION = '1068';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -5034,6 +5034,29 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       focusAppDialog(dialog,options.initialFocus);
     }
 
+    function confirmAppDialog(options) {
+      return new Promise(function(resolve){
+        const backdrop = document.createElement('div');
+        backdrop.className = 'app-dialog-backdrop' + (options.backdropClass ? ' ' + options.backdropClass : '');
+        const box = document.createElement('div'); box.className = 'app-dialog';
+        box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+        box.setAttribute('aria-label', options.label || options.message);
+        const message = document.createElement('p'); message.className = 'app-dialog-body'; message.textContent = options.message;
+        const actions = document.createElement('footer'); actions.className = 'app-dialog-actions';
+        function finish(value) { unmountAppDialog(backdrop); backdrop.remove(); resolve(value); }
+        function addButton(label, className, value) {
+          const button = document.createElement('button'); button.type = 'button'; button.className = className; button.textContent = label;
+          button.addEventListener('click', function(){ finish(value); });
+          actions.appendChild(button);
+          return button;
+        }
+        const cancel = addButton(options.cancelLabel, 'toolbar-btn', false);
+        const proceed = addButton(options.proceedLabel, options.plainProceed ? 'toolbar-btn' : 'toolbar-btn primary', true);
+        box.append(message, actions); backdrop.appendChild(box); document.body.appendChild(backdrop);
+        mountAppDialog(backdrop, { onRequestClose:function(){ finish(false); }, initialFocus:options.focusProceed ? proceed : cancel });
+      });
+    }
+
     function unmountAppDialog(backdrop) {
       const index = appDialogStack.findIndex(function(dialog){ return dialog.backdrop === backdrop; });
       if (index < 0) return;
@@ -5991,6 +6014,15 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return (entries || []).map(function(entry){ return entry.index; });
     }
 
+    function trimTrailingBlankLines(entries) {
+      while (entries.length && !entries[entries.length - 1].text.trim()) entries.pop();
+    }
+
+    function writeManualLines(textarea, entries) {
+      textarea.value = indexedLinesText(entries);
+      remapCameraPreviewStyles(textarea, indexedLinesSurvivors(entries));
+    }
+
     function keepCsvNonSampleLines(raw) {
       const defaultSamples = new Set([DEFAULT_DIALOG_SAMPLE_LINE, DEFAULT_CAMERA_SAMPLE_LINE].join('\n').split('\n').filter(Boolean));
       return toIndexedLines(raw).filter(function(entry){
@@ -6014,7 +6046,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         if (sourceToken && !nextSources.has(sourceToken)) return false;
         return true;
       });
-      while (out.length && !out[out.length - 1].text.trim()) out.pop();
+      trimTrailingBlankLines(out);
       const generated = (nextGeneratedLines || []).filter(Boolean);
       if (generated.length) {
         const existingKeys = new Set();
@@ -6074,9 +6106,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const sourceToken = splitManualSourceSuffix(entry.text).sourceToken;
         return !(sourceToken && targets.has(sourceToken));
       });
-      while (out.length && !out[out.length - 1].text.trim()) out.pop();
-      textarea.value = indexedLinesText(out);
-      remapCameraPreviewStyles(textarea, indexedLinesSurvivors(out));
+      trimTrailingBlankLines(out);
+      writeManualLines(textarea, out);
     }
 
     function makeTimelineBlockLine(fromFrame, toFrame, label, textValue, endLabel, sourceToken) {
@@ -6114,12 +6145,24 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return suffix ? (base ? base + ' (' + suffix + ')' : '(' + suffix + ')') : base;
     }
 
+    function getManualTextarea(blockType) {
+      return document.getElementById(blockType === 'camera' ? 'cameraManual' : 'dialogManual');
+    }
+
     function getManualBlockParsedLine(blockType, lineIndex) {
-      const textarea = document.getElementById(blockType === 'camera' ? 'cameraManual' : 'dialogManual');
-      if (!textarea) return null;
-      const lines = String(textarea.value || '').replace(/\r/g, '').split('\n');
-      if (lineIndex < 0 || lineIndex >= lines.length) return null;
-      return parseManualBlockLine(lines[lineIndex], lineIndex);
+      const textarea = getManualTextarea(blockType);
+      const line = textarea && toIndexedLines(textarea.value)[lineIndex];
+      return line ? parseManualBlockLine(line.text, lineIndex) : null;
+    }
+
+    function updateManualBlockLine(blockType, lineIndex, changes) {
+      const parsed = getManualBlockParsedLine(blockType, lineIndex);
+      if (!parsed) return;
+      const next = Object.assign(parsed, changes);
+      const textarea = getManualTextarea(blockType);
+      const lines = toIndexedLines(textarea.value);
+      lines[lineIndex].text = makeTimelineBlockLine(next.from, next.to, next.label, next.text, next.endLabel, next.sourceToken);
+      textarea.value = indexedLinesText(lines);
     }
 
     function getDialogSpeakerBaseLabel(lineIndex, fallbackLabel) {
@@ -6144,20 +6187,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       if (!parsed) return;
       const current = splitDialogSpeakerSuffix(parsed.label);
       updateManualBlockField('dialog', lineIndex, 'label', joinDialogSpeakerSuffix(current.base, nextSuffix));
-    }
-
-    function updateManualBlockLine(blockType, lineIndex, nextFrom, nextTo, options) {
-      const textarea = document.getElementById(blockType === 'camera' ? 'cameraManual' : 'dialogManual');
-      if (!textarea) return;
-      const lines = String(textarea.value || '').replace(/\r/g, '').split('\n');
-      if (lineIndex < 0 || lineIndex >= lines.length) return;
-      const parsed = parseManualBlockLine(lines[lineIndex], lineIndex);
-      if (!parsed) return;
-      const from = Math.max(1, Math.round(nextFrom || parsed.from));
-      const to = Math.max(from, Math.round(nextTo || parsed.to));
-      lines[lineIndex] = makeTimelineBlockLine(from, to, parsed.label, parsed.text, parsed.endLabel, parsed.sourceToken);
-      textarea.value = lines.join('\n');
-      if (!options || options.render !== false) render();
     }
 
     function findCommandLineIndexByUid(lines, uid) {
@@ -6280,17 +6309,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function updateManualBlockField(blockType, lineIndex, fieldName, nextValue) {
-      const textarea = document.getElementById(blockType === 'camera' ? 'cameraManual' : 'dialogManual');
-      if (!textarea) return;
-      const lines = String(textarea.value || '').replace(/\r/g, '').split('\n');
-      if (lineIndex < 0 || lineIndex >= lines.length) return;
-      const parsed = parseManualBlockLine(lines[lineIndex], lineIndex);
-      if (!parsed) return;
-      const label = fieldName === 'label' ? nextValue : parsed.label;
-      const textValue = fieldName === 'text' ? nextValue : parsed.text;
-      const endLabel = fieldName === 'endLabel' ? nextValue : parsed.endLabel;
-      lines[lineIndex] = makeTimelineBlockLine(parsed.from, parsed.to, label, textValue, endLabel, parsed.sourceToken);
-      textarea.value = lines.join('\n');
+      updateManualBlockLine(blockType, lineIndex, { [fieldName]:nextValue });
     }
 
     function applyDurationFromCsvRows(rows, fresh) {
@@ -13625,7 +13644,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const additions = (nextLines || []).map(function(lineText){ return String(lineText || '').trim(); }).filter(Boolean);
       if (!additions.length) return;
       const out = keepCsvNonSampleLines(textarea.value);
-      while (out.length && !out[out.length - 1].text.trim()) out.pop();
+      trimTrailingBlankLines(out);
       const existing = new Set(out.map(function(entry){ return entry.text.trim(); }).filter(Boolean));
       const existingSources = collectManualSourceTokens(indexedLinesText(out));
       const fresh = additions.filter(function(lineText){
@@ -13635,8 +13654,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       if (!fresh.length) return;
       if (out.length) out.push({ text:'', index:-1 });
       fresh.forEach(function(lineText){ out.push({ text:lineText, index:-1 }); });
-      textarea.value = indexedLinesText(out);
-      remapCameraPreviewStyles(textarea, indexedLinesSurvivors(out));
+      writeManualLines(textarea, out);
     }
 
     function removeManualLines(textarea, targetLines) {
@@ -13647,9 +13665,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const clean = entry.text.trim();
         return !clean || !targets.has(clean);
       });
-      while (out.length && !out[out.length - 1].text.trim()) out.pop();
-      textarea.value = indexedLinesText(out);
-      remapCameraPreviewStyles(textarea, indexedLinesSurvivors(out));
+      trimTrailingBlankLines(out);
+      writeManualLines(textarea, out);
     }
 
     function textCommandLineToManualLines(lineText, role, sourceToken, finalDialogFrame) {
@@ -13736,7 +13753,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     function removeTextCommandGeneratedManualLines(lineIndex, cleanLine, role, sourceToken) {
       const normalizedRole = normalizeTextCommandRole(role);
       if (normalizedRole !== 'dialog' && normalizedRole !== 'camera') return;
-      const target = document.getElementById(normalizedRole === 'camera' ? 'cameraManual' : 'dialogManual');
+      const target = getManualTextarea(normalizedRole);
       const resolvedSourceToken = sourceToken || getCommandSourceTokenForLine(String(getCommandTextValue('text') || '').replace(/\r/g, '').split('\n'), lineIndex);
       if (resolvedSourceToken) removeManualLinesBySource(target, resolvedSourceToken);
       const recalculated = textCommandLineToManualLines(cleanLine, normalizedRole, resolvedSourceToken);
@@ -13748,7 +13765,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       if (normalizedRole !== 'dialog' && normalizedRole !== 'camera') return;
       const resolvedSourceToken = sourceToken || getCommandSourceTokenForLine(String(getCommandTextValue('text') || '').replace(/\r/g, '').split('\n'), lineIndex);
       removeTextCommandGeneratedManualLines(lineIndex, cleanLine, normalizedRole, resolvedSourceToken);
-      const target = document.getElementById(normalizedRole === 'camera' ? 'cameraManual' : 'dialogManual');
+      const target = getManualTextarea(normalizedRole);
       const generated = textCommandLineToManualLines(cleanLine, normalizedRole, resolvedSourceToken);
       appendUniqueManualLines(target, generated);
     }
@@ -17591,7 +17608,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function rebuildManualBlockText(blockType, blocks) {
-      const textarea = document.getElementById(blockType === 'camera' ? 'cameraManual' : 'dialogManual');
+      const textarea = getManualTextarea(blockType);
       if (!textarea) return;
       const parsedByLine = new Map((blocks || []).map(function(seg){ return [seg.lineIndex, seg]; }));
       const sourceLines = String(textarea.value || '').replace(/\r/g, '').split('\n');
@@ -17606,12 +17623,11 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           index:index
         });
       });
-      textarea.value = indexedLinesText(out);
-      remapCameraPreviewStyles(textarea, indexedLinesSurvivors(out));
+      writeManualLines(textarea, out);
     }
 
     function applyShakuToManualBlocks(blockType, fromFrame, frameCount, mode) {
-      const textarea = document.getElementById(blockType === 'camera' ? 'cameraManual' : 'dialogManual');
+      const textarea = getManualTextarea(blockType);
       if (!textarea) return;
       const blocks = parseManualBlocks(textarea.value);
       const toFrame = fromFrame + frameCount - 1;
@@ -19846,26 +19862,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
             if (absFrame > seg.from) {
               if (shouldDrawSegmentHoldLine && !dotMark && !wavyMark && !crossMark && !isPreviewEndFrame) renderCellContinuationLine((x1 + x2) / 2, y1 + 1.5, y2 - 1.5, seg.kind === 'cross' ? (isExplicitCrossSeg ? '#111' : RED) : '#111', seg.kind === 'cross' ? 1.4 : 1, seg.kind === 'cross');
               if ((params.interactive && seg.kind !== 'cross') || (params.interactive && isExplicitCrossSeg && !dotMark && !crossMark)) {
-                const attrs = { x:x1, y:y1, width:x2 - x1, height:y2 - y1, fill:'transparent', stroke:'transparent' };
-                if (seg.kind === 'cross') attrs['pointer-events'] = 'all';
-                const hit = el('rect', attrs);
-                hit.style.cursor = 'pointer';
-                markCellFrameHit(hit);
-                prepareTouchDragHit(hit);
-                hit.setAttribute('title', getUiText('toggleDotText'));
-                attachCellLongPressDrag(hit, entry, absFrame, { minFrame:params.startFrame, maxFrame:params.startFrame + params.frameCount - 1 }, { block:templateBlock, colIndex:colIndex });
-                attachContextAction(hit, function(contextEvent){ openCellFrameTextEditor(hit, entry, absFrame, '', contextEvent, false); });
-                hit.addEventListener('click', function(event){
-                  if (event.shiftKey) {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    if (event.stopImmediatePropagation) event.stopImmediatePropagation();
-                    openCellFrameTextEditor(hit, entry, absFrame, '', event, false);
-                    return;
-                  }
-                  handleDotClick(event, entry, absFrame, baseLayer);
-                });
-                appendSvgNode(hit);
+                addDotToggleHit(entry, baseLayer, absFrame, { x:x1, y:y1, width:x2 - x1, height:y2 - y1 }, { minFrame:params.startFrame, maxFrame:params.startFrame + params.frameCount - 1 }, { block:templateBlock, colIndex:colIndex });
               }
             } else {
               const key = params.pageIndex + '-' + absFrame + '-' + entry.uid;
@@ -19937,24 +19934,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
               }
             }
             if (params.interactive) {
-              const dotHit = el('rect', { x:x1, y:y1, width:x2 - x1, height:y2 - y1, fill:'transparent', stroke:'transparent', 'pointer-events':'all' });
-              dotHit.style.cursor = 'pointer';
-              markCellFrameHit(dotHit);
-              prepareTouchDragHit(dotHit);
-              dotHit.setAttribute('title', getUiText('toggleDotText'));
-              attachCellLongPressDrag(dotHit, entry, absFrame, { minFrame:params.startFrame, maxFrame:params.startFrame + params.frameCount - 1 }, { tokenDragCursor:true, block:templateBlock, colIndex:colIndex });
-              attachContextAction(dotHit, function(contextEvent){ openCellFrameTextEditor(dotHit, entry, absFrame, '', contextEvent, false); });
-              dotHit.addEventListener('click', function(event){
-                if (event.shiftKey) {
-                  event.preventDefault();
-                  event.stopPropagation();
-                  if (event.stopImmediatePropagation) event.stopImmediatePropagation();
-                  openCellFrameTextEditor(dotHit, entry, absFrame, '', event, false);
-                  return;
-                }
-                handleDotClick(event, entry, absFrame, baseLayer);
-              });
-              appendSvgNode(dotHit);
+              addDotToggleHit(entry, baseLayer, absFrame, { x:x1, y:y1, width:x2 - x1, height:y2 - y1 }, { minFrame:params.startFrame, maxFrame:params.startFrame + params.frameCount - 1 }, { tokenDragCursor:true, block:templateBlock, colIndex:colIndex });
             }
           }
           if (wavyMark) {
@@ -20094,28 +20074,29 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return next;
     }
 
-    function addRepeatContinuationDotHit(entry, baseLayer, frame, bounds, block, columnIndex, geometry) {
-      if (!entry || !baseLayer || currentSvgTarget !== svg || state.memoMode || state.positionMode || state.textMemoEditMode || state.shakuMode) return;
-      const rowTop = getOutputRowEdge(geometry, frame - block.start);
-      const rowH = getOutputRowEdge(geometry, frame + 1 - block.start) - rowTop;
-      const hit = el('rect', { x:bounds.x1, y:rowTop, width:bounds.x2 - bounds.x1, height:rowH, fill:'transparent', stroke:'transparent', 'pointer-events':'all' });
+    function addDotToggleHit(entry, baseLayer, frame, rect, dragRange, dragOptions) {
+      const hit = el('rect', Object.assign({}, rect, { fill:'transparent', stroke:'transparent', 'pointer-events':'all' }));
       hit.style.cursor = 'pointer';
       markCellFrameHit(hit);
       prepareTouchDragHit(hit);
       hit.setAttribute('title', getUiText('toggleDotText'));
-      attachCellLongPressDrag(hit, entry, frame, { minFrame:block.start, maxFrame:block.end }, { block:block, colIndex:columnIndex });
+      attachCellLongPressDrag(hit, entry, frame, dragRange, dragOptions);
       attachContextAction(hit, function(contextEvent){ openCellFrameTextEditor(hit, entry, frame, '', contextEvent, false); });
       hit.addEventListener('click', function(event){
-        if (event.shiftKey) {
-          event.preventDefault();
-          event.stopPropagation();
-          if (event.stopImmediatePropagation) event.stopImmediatePropagation();
-          openCellFrameTextEditor(hit, entry, frame, '', event, false);
-          return;
-        }
-        handleDotClick(event, entry, frame, baseLayer);
+        if (!event.shiftKey) { handleDotClick(event, entry, frame, baseLayer); return; }
+        event.preventDefault();
+        event.stopPropagation();
+        if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+        openCellFrameTextEditor(hit, entry, frame, '', event, false);
       });
       appendSvgNode(hit);
+    }
+
+    function addRepeatContinuationDotHit(entry, baseLayer, frame, bounds, block, columnIndex, geometry) {
+      if (!entry || !baseLayer || currentSvgTarget !== svg || state.memoMode || state.positionMode || state.textMemoEditMode || state.shakuMode) return;
+      const rowTop = getOutputRowEdge(geometry, frame - block.start);
+      const rowH = getOutputRowEdge(geometry, frame + 1 - block.start) - rowTop;
+      addDotToggleHit(entry, baseLayer, frame, { x:bounds.x1, y:rowTop, width:bounds.x2 - bounds.x1, height:rowH }, { minFrame:block.start, maxFrame:block.end }, { block:block, colIndex:columnIndex });
     }
 
     function renderRepeatContinuations(block, layout, durationFrame, explicitDurationFrame, interactive) {
@@ -21354,37 +21335,31 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return { seg:best, frame:frame };
     }
 
-    function getTimelineManualTextarea(laneKind) {
-      return document.getElementById(laneKind === 'camera' ? 'cameraManual' : 'dialogManual');
-    }
-
     function afterTimelineManualEdit(laneKind) {
       if (laneKind === 'camera') updateCameraDirectiveCompleter();
       render();
     }
 
     function deleteTimelineManualLine(laneKind, lineIndex) {
-      const textarea = getTimelineManualTextarea(laneKind);
+      const textarea = getManualTextarea(laneKind);
       if (!textarea) return;
       const out = toIndexedLines(textarea.value).filter(function(entry){ return entry.index !== lineIndex; });
-      while (out.length && !out[out.length - 1].text.trim()) out.pop();
-      textarea.value = indexedLinesText(out);
-      remapCameraPreviewStyles(textarea, indexedLinesSurvivors(out));
+      trimTrailingBlankLines(out);
+      writeManualLines(textarea, out);
       afterTimelineManualEdit(laneKind);
     }
 
     function addTimelineManualLine(laneKind, frame, event) {
-      const textarea = getTimelineManualTextarea(laneKind);
+      const textarea = getManualTextarea(laneKind);
       if (!textarea) return;
       const total = getDurationFrameCount();
       const from = Math.max(1, Math.round(frame) || 1);
       const to = total > 0 ? Math.max(from, Math.min(total, from + FIXED_FPS - 1)) : from + FIXED_FPS - 1;
       const out = toIndexedLines(textarea.value);
-      while (out.length && !out[out.length - 1].text.trim()) out.pop();
+      trimTrailingBlankLines(out);
       out.push({ text:makeTimelineBlockLine(from, to, '', '', ''), index:-1 });
       const lineIndex = out.length - 1;
-      textarea.value = indexedLinesText(out);
-      remapCameraPreviewStyles(textarea, indexedLinesSurvivors(out));
+      writeManualLines(textarea, out);
       afterTimelineManualEdit(laneKind);
       openInlineTextEditor(getTimelineMenuEditAnchor(event), {
         get:function(){ return ''; },
@@ -21408,7 +21383,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         );
       } else if (seg) {
         if (!getCameraSpecialShapeInfo(seg)) {
-          const grouped = getGroupedCameraLineIndexSet(getTimelineManualTextarea('camera').value).has(seg.id);
+          const grouped = getGroupedCameraLineIndexSet(getManualTextarea('camera').value).has(seg.id);
           const current = grouped ? '-' : (getCameraPreviewStyleForLineIndex(seg.id) || '▲');
           ['▲', '-'].forEach(function(style){
             if (grouped && style === '▲') return;
@@ -22544,7 +22519,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       let originalTo = null;
       let originalDurationFrames = null;
       if (blockType !== 'duration') {
-        const textarea = document.getElementById(blockType === 'camera' ? 'cameraManual' : 'dialogManual');
+        const textarea = getManualTextarea(blockType);
         const lines = textarea ? String(textarea.value || '').replace(/\r/g, '').split('\n') : [];
         const parsed = parseManualBlockLine(lines[blockId], blockId);
         if (parsed) {
@@ -22639,7 +22614,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         try { target.releasePointerCapture(event.pointerId); } catch (err) {}
       }
       if (drag && drag.blockType && drag.blockType !== 'duration' && drag.pendingFrom && drag.pendingTo) {
-        updateManualBlockLine(drag.blockType, drag.blockId, drag.pendingFrom, drag.pendingTo, { render:false });
+        const from = Math.max(1, Math.round(drag.pendingFrom));
+        updateManualBlockLine(drag.blockType, drag.blockId, { from:from, to:Math.max(from, Math.round(drag.pendingTo)) });
         requestRender();
       } else if (drag && drag.blockType === 'duration') {
         requestRender();
@@ -24987,26 +24963,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function confirmClipPaperChoice(messageKey, actionKey, values) {
-      return new Promise(function(resolve){
-        const backdrop = document.createElement('div'); backdrop.className = 'app-dialog-backdrop clip-paper-warning';
-        const box = document.createElement('div'); box.className = 'app-dialog';
-        box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
-        box.setAttribute('aria-label', clipSheetText(messageKey, values));
-        const message = document.createElement('p'); message.className = 'app-dialog-body';
-        message.textContent = clipSheetText(messageKey, values); box.appendChild(message);
-        let settled = false;
-        function finish(value) {
-          if (settled) return; settled = true;
-          unmountAppDialog(backdrop); backdrop.remove(); resolve(value);
-        }
-        const actions = document.createElement('footer'); actions.className = 'app-dialog-actions';
-        const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'toolbar-btn';
-        cancel.textContent = clipSheetText('cancel'); cancel.addEventListener('click', function(){ finish(false); });
-        const proceed = document.createElement('button'); proceed.type = 'button'; proceed.className = 'toolbar-btn primary';
-        proceed.textContent = clipSheetText(actionKey); proceed.addEventListener('click', function(){ finish(true); });
-        actions.append(cancel, proceed); box.appendChild(actions); backdrop.appendChild(box); document.body.appendChild(backdrop);
-        mountAppDialog(backdrop, { onRequestClose:function(){ finish(false); }, initialFocus:cancel });
-      });
+      return confirmAppDialog({ backdropClass:'clip-paper-warning', message:clipSheetText(messageKey, values),
+        cancelLabel:clipSheetText('cancel'), proceedLabel:clipSheetText(actionKey) });
     }
 
     function decodePackBitsRow(bytes, offset, expected) {
@@ -26537,28 +26495,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function confirmSaveWithOmittedImages() {
-      return new Promise(function(resolve){
-        const backdrop = document.createElement('div');
-        backdrop.className = 'app-dialog-backdrop export-recovery-backdrop';
-        const box = document.createElement('div'); box.className = 'app-dialog';
-        box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true');
-        box.setAttribute('aria-label',exportUiText('saveOmittedImagesWarn'));
-        const message = document.createElement('p'); message.className = 'app-dialog-body';
-        message.textContent = exportUiText('saveOmittedImagesWarn'); box.appendChild(message);
-        let settled = false;
-        function finish(value) {
-          if (settled) return; settled = true;
-          backdrop.remove(); unmountAppDialog(backdrop); resolve(value);
-        }
-        const actions = document.createElement('div'); actions.className = 'app-dialog-actions';
-        const cancel = document.createElement('button'); cancel.type = 'button'; cancel.textContent = ioText('cancel');
-        cancel.addEventListener('click',function(){ finish(false); });
-        const proceed = document.createElement('button'); proceed.type = 'button'; proceed.textContent = exportUiText('saveOmittedImagesProceed');
-        proceed.addEventListener('click',function(){ finish(true); });
-        actions.append(cancel,proceed);
-        box.appendChild(actions); backdrop.appendChild(box); document.body.appendChild(backdrop);
-        mountAppDialog(backdrop,{ onRequestClose:function(){ finish(false); },initialFocus:cancel });
-      });
+      return confirmAppDialog({ backdropClass:'export-recovery-backdrop', message:exportUiText('saveOmittedImagesWarn'),
+        cancelLabel:ioText('cancel'), proceedLabel:exportUiText('saveOmittedImagesProceed'), plainProceed:true });
     }
 
     async function saveCurrentSettings() {
@@ -27489,21 +27427,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function confirmXdtsImport() {
-      return new Promise(function(resolve) {
-        const backdrop = document.createElement('div'); backdrop.className = 'app-dialog-backdrop';
-        const box = document.createElement('section'); box.className = 'app-dialog';
-        box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
-        box.setAttribute('aria-label', 'XDTS');
-        const message = document.createElement('p'); message.className = 'app-dialog-body'; message.textContent = ioText('directImportRecommended');
-        const actions = document.createElement('footer'); actions.className = 'app-dialog-actions';
-        function finish(value) { unmountAppDialog(backdrop); backdrop.remove(); resolve(value); }
-        const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'toolbar-btn'; cancel.textContent = csvImportText('cancel');
-        const apply = document.createElement('button'); apply.type = 'button'; apply.className = 'toolbar-btn primary'; apply.textContent = csvImportText('apply');
-        cancel.addEventListener('click', function() { finish(false); });
-        apply.addEventListener('click', function() { finish(true); });
-        actions.append(cancel, apply); box.append(message, actions); backdrop.appendChild(box); document.body.appendChild(backdrop);
-        mountAppDialog(backdrop, {onRequestClose:function() { finish(false); }, initialFocus:apply});
-      });
+      return confirmAppDialog({ label:'XDTS', message:ioText('directImportRecommended'),
+        cancelLabel:csvImportText('cancel'), proceedLabel:csvImportText('apply'), focusProceed:true });
     }
 
     function loadDroppedXdtsFile(file) {
