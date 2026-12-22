@@ -591,7 +591,6 @@
     }
     .manual-tvp-dl:hover { filter: brightness(1.08); }
 
-    #shortcutSummaryHint { display: none; }
     .shortcut-content {
       font-size:var(--ui-fs-body);
       line-height: 1.5;
@@ -1673,7 +1672,8 @@
       font-weight: 600;
       color: var(--text);
       background: transparent;
-      white-space: nowrap;
+      white-space: normal;
+      overflow-wrap: anywhere;
       line-height: 1.35;
     }
 
@@ -1834,7 +1834,7 @@
     <div id="sidebarResizeHandle" class="panel-resize-handle" data-panel="sidebar" role="separator" aria-orientation="vertical" aria-label="Resize sidebar" data-ui-title="resizeSidebar"></div>
     <aside class="sidebar">
       <div class="topbar">
-        <h1 id="appTitle" class="title" role="button" tabindex="0" aria-haspopup="dialog" title="Update History" data-ui-title="updateHistory">Auto Sheet <span id="appVersionChip" class="ver-chip" aria-hidden="true"></span></h1>
+        <h1 id="appTitle" class="title" role="button" tabindex="0" aria-haspopup="dialog" data-ui-title="updateHistory">Auto Sheet <span id="appVersionChip" class="ver-chip" aria-hidden="true"></span></h1>
         <div class="lang-wrap">
           <svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7.5"/><path d="M4.5 12h15M12 4.5c2.7 2.7 2.7 12.3 0 15-2.7-2.7-2.7-12.3 0-15Z"/></svg>
           <label for="languageSelect" data-ui-text="languageLabel">Language</label>
@@ -1973,14 +1973,14 @@
         <div class="stage-bar"><span class="stage-bar-title"><svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="M4 12.5 12 16l8-3.5"/><path d="M4 17 12 20.5 20 17"/></svg><span data-ui-text="stageHeading">Stage</span></span><div id="stageSlotRow" class="stage-slot-row" role="group" aria-label="Stage" data-ui-title="stageHeading"></div></div>
         <div id="previewFileDropHint" class="file-drop-hint"><span class="file-drop-hint-full"></span><span class="file-drop-hint-short"></span></div>
         <div class="toolbar-actions">
-          <div class="paper-toolbar-group" aria-label="Paper settings">
+          <div class="paper-toolbar-group" role="group">
             <button id="paperToolbarTitle" class="toolbar-btn paper-toolbar-title" type="button" aria-controls="paperPanel" aria-expanded="false"><svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4.5" width="16" height="15" rx="1.5"/><circle cx="9" cy="9.5" r="1.5"/><path d="m4.5 17 4.5-4.5 3.5 3.5 2.5-2.5 4.5 4.5"/></svg><span>用紙</span></button>
             <button id="paperToolbarClearBtn" class="toolbar-btn paper-toolbar-btn" type="button">クリア</button>
           </div>
           <div class="page-nav">
-            <button id="prevPageBtn" class="toolbar-btn icon-only" type="button" aria-label="Previous page"><svg class="ic-svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg></button>
+            <button id="prevPageBtn" class="toolbar-btn icon-only" type="button"><svg class="ic-svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg></button>
             <div id="pageIndicator" class="page-indicator">1 / 1</div>
-            <button id="nextPageBtn" class="toolbar-btn icon-only" type="button" aria-label="Next page"><svg class="ic-svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" style="transform:scaleX(-1)"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg></button>
+            <button id="nextPageBtn" class="toolbar-btn icon-only" type="button"><svg class="ic-svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" style="transform:scaleX(-1)"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg></button>
           </div>
           <div class="export-actions">
             <select id="exportFormatSelect" class="export-select" aria-label="Export image format" data-ui-title="outputFormat">
@@ -2125,7 +2125,6 @@
       <div class="app-dialog-body app-settings-body">
         <div id="manualContent" class="manual-content" role="tabpanel" data-settings-panel="manual"></div>
         <div class="shortcut-content" role="tabpanel" data-settings-panel="shortcut" hidden>
-          <div id="shortcutSummaryHint" class="hint"></div>
           <div class="shortcut-list">
             <div class="shortcut-row">
               <div class="shortcut-label"><span data-shortcut-label="brushCycle">Pen / Color Cycle</span><span class="shortcut-desc" data-shortcut-desc="brushCycle">Activate the pen · Press again to cycle colors</span></div>
@@ -2196,7 +2195,7 @@
     <div class="app-dialog update-log-panel">
       <div class="app-dialog-header">
         <div>
-          <h2 id="updateLogTitle" class="update-log-title">Update History</h2>
+          <h2 id="updateLogTitle" class="update-log-title" data-ui-text="updateHistory">Update history</h2>
         </div>
         <button id="updateLogCloseBtn" class="update-log-close" type="button" aria-label="Close" data-ui-title="drawingCountClose"><svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button>
       </div>
@@ -2244,7 +2243,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1068';
+    const APP_VERSION = '1069';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -2284,7 +2283,6 @@
     const appTitleEl = document.getElementById('appTitle');
     const updateLogModalEl = document.getElementById('updateLogModal');
     const appSettingsModalEl = document.getElementById('appSettingsModal');
-    const updateLogTitleEl = document.getElementById('updateLogTitle');
     const updateLogContentEl = document.getElementById('updateLogContent');
     const updateLogCloseBtn = document.getElementById('updateLogCloseBtn');
     const textCommandColumnPickerEl = document.getElementById('textCommandColumnPicker');
@@ -2368,7 +2366,6 @@
     const shortcutSuggestedBtn = document.getElementById('shortcutSuggestedBtn');
     const shortcutClearAllBtn = document.getElementById('shortcutClearAllBtn');
     const shortcutSummaryTitleEl = document.getElementById('shortcutSummaryTitle');
-    const shortcutSummaryHintEl = document.getElementById('shortcutSummaryHint');
     const shortcutLabelEls = Array.from(document.querySelectorAll('[data-shortcut-label]'));
     const shortcutDescEls = Array.from(document.querySelectorAll('[data-shortcut-desc]'));
     const MEMO_PEN_SIZES = [1, 2, 3, 4, 5];
@@ -2711,101 +2708,71 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       en: {
         sheetInputHelp: "A: 1 n n dot n n 2 → one cel column per line\nn → holds the drawing\ndot → inbetween mark\nx → empty cel\n_ → blank\nrep → repeat (repeat · リピート)\n~ → wavy line (〜)",
         dialogHelp: "0+01 | 1+00 | → time range only\n0+01 | 1+00 | speaker | dialogue → include dialogue",
-        cameraHelp: "Display style: ▲ / - / FI / FO / OL\n▲ key as a triangle\n- key as a dash",
-        csvError: msg => `CSV read failed: ${msg}`,
+        cameraHelp:"▲ / - / FI / FO / OL\n▲ triangle / - dash\n3+ linked instructions → dash only for key marks. Match the end frame and label to the next start.",
         csvUnsupported: "Not a CLIP STUDIO / TVPaint CSV",
         invalidRepeat: (col, frame) => `Column ${col}, frame ${frame}: there is no drawing before this point to repeat.`,
-        exportPreflightTitle: 'Include in the export?',
         exportPreflightFilenameLabel: 'Filename',
-        exportPreflightFilenameHint: "The last number increases by 1 per page; page 1 keeps this name",
-        exportPreflightConfirm: 'Export',
-        exportPreflightCancel: 'Cancel'
+        exportPreflightFilenameHint:"Page 1 keeps the name. Later pages increment the last number or add _02, _03, … if there is none.",
       },
       ja: {
         sheetInputHelp: "A: 1 n n dot n n 2 → 1行に1列\nn → 同じ絵を継続\ndot → 中割記号\nx → 空セル\n_ → 空欄\nrep → リピート（repeat も可）\n~ → 波線（〜 も可）",
         dialogHelp: "0+01 | 1+00 | → 時間範囲のみ\n0+01 | 1+00 | 話者 | セリフ → セリフも入力",
-        cameraHelp: "表示形式：▲ / - / FI / FO / OL\n▲ キーを三角で\n- キーを横線で",
-        csvError: msg => `CSV読込失敗: ${msg}`,
+        cameraHelp:"▲ / - / FI / FO / OL\n▲ 三角 / - 横線\n終点と次の始点のコマとラベルが一致する指示が3つ以上続くと、キーは横線のみ。",
         csvUnsupported: "CLIP STUDIO / TVPaintのCSVではありません",
         invalidRepeat: (col, frame) => `${col}欄 ${frame}コマ目：リピートの前に繰り返す絵がありません。`,
-        exportPreflightTitle: '書き出しに含める内容',
         exportPreflightFilenameLabel: 'ファイル名',
-        exportPreflightFilenameHint: "末尾の数字はページごとに+1（1ページ目は変更なし）",
-        exportPreflightConfirm: '書き出し',
-        exportPreflightCancel: 'キャンセル'
+        exportPreflightFilenameHint:"1ページ目はそのまま。2ページ目から最後の数字を1ずつ増やし、数字がなければ _02、_03…を付けます。",
       },
       ko: {
         sheetInputHelp: "A: 1 n n dot n n 2 → 한 줄에 셀 한 열\nn → 같은 그림 유지\ndot → 동화 기호\nx → 빈 셀\n_ → 빈칸\nrep → 반복(repeat · リピート도 됨)\n~ → 물결선(〜도 됨)",
         dialogHelp: "0+01 | 1+00 | → 시간 범위만\n0+01 | 1+00 | 화자 | 대사 → 대사도 함께 입력",
-        cameraHelp: "표시 방식 선택: ▲ / - / FI / FO / OL\n▲ 키를 삼각형으로\n- 키를 가로선으로",
-        csvError: msg => `CSV 읽기 실패: ${msg}`,
+        cameraHelp:"▲ / - / FI / FO / OL\n▲ 삼각형 / - 가로선\n끝과 다음 시작의 코마와 라벨이 일치하는 지시가 3개 이상 이어지면 키는 가로선으로 표시합니다.",
         csvUnsupported: "CLIP STUDIO / TVPaint CSV가 아닙니다",
         invalidRepeat: (col, frame) => `${col}칸 ${frame}코마: 반복하기 전에 반복할 그림이 없습니다.`,
-        exportPreflightTitle: '출력에 포함할 항목',
         exportPreflightFilenameLabel: '파일명',
-        exportPreflightFilenameHint: "마지막 숫자는 페이지마다 +1 (1페이지는 그대로)",
-        exportPreflightConfirm: '내보내기',
-        exportPreflightCancel: '취소'
+        exportPreflightFilenameHint:"첫 장은 그대로 두고 다음 장부터 마지막 숫자를 1씩 늘립니다. 숫자가 없으면 _02, _03…을 붙입니다.",
       },
       zh: {
         sheetInputHelp: "A: 1 n n dot n n 2 → 每行一层\nn → 保持同一画稿\ndot → 中间画标记\nx → 空画面\n_ → 空白\nrep → 重复（也可 repeat · リピート）\n~ → 波浪线（也可 〜）",
         dialogHelp: "0+01 | 1+00 | → 仅时间范围\n0+01 | 1+00 | 说话人 | 台词 → 同时输入台词",
-        cameraHelp: "显示样式：▲ / - / FI / FO / OL\n▲ 关键帧画三角\n- 关键帧画横线",
-        csvError: msg => `CSV 读取失败: ${msg}`,
+        cameraHelp:"▲ / - / FI / FO / OL\n▲ 三角形 / - 横线\n前后指示的结束帧和起始帧及标签一致，连续3条以上时关键帧用横线表示。",
         csvUnsupported: "不是CLIP STUDIO / TVPaint CSV",
         invalidRepeat: (col, frame) => `第 ${col} 栏第 ${frame} 格：此处之前没有可重复的画面。`,
-        exportPreflightTitle: '导出时包含的内容',
         exportPreflightFilenameLabel: '文件名',
-        exportPreflightFilenameHint: "末尾数字每页加1（第1页不变）",
-        exportPreflightConfirm: '导出',
-        exportPreflightCancel: '取消'
+        exportPreflightFilenameHint:"第1页保留原名。从第2页起，最后一组数字逐页加1，没有数字则追加 _02、_03…。",
       }
     };
 
-    const UPDATE_LOG_DOCS = {
-      en: {
-        title: 'Update History',
-      },
-      ja: {
-        title: '更新履歴',
-      },
-      ko: {
-        title: '업데이트 내역',
-      },
-      zh: {
-        title: '更新记录',
-      }
-    };
     const uiTexts = {
       en: {
-        resizeSidebar:"Resize sidebar", resizeRightPanel:"Resize dialogue/camera panel", updateHistory:"Update history", feedbackTarget:"Feedback submission", memoColors:"Pen colors", colorBlack:"Black", colorRed:"Red", colorBlue:"Blue", colorGreen:"Green", colorYellow:"Yellow", previewZoom:"Preview zoom", zoomReset:"Reset zoom", zoomOut:"Zoom out", zoomIn:"Zoom in", memoOverlay:"Pen memo", editHeaderText:"Click to edit header", durationStepper:"Duration", speakerSuffix:"Speaker suffix", editSpeakerSuffix:"Click: name · suffix", editSpeakerText:"Click: name · suffix", editSheetText:"Edit sheet text", clickEdit:"Click to edit", editCelLabel:"Click to edit cel name", editTextMark:"Click: edit · Shift-click / long-press: mark", editMarkMove:"Click: edit · Shift-click / long-press: mark · Drag: move", toggleDotText:"Click: toggle inbetween mark · Shift-click / long-press: text", cameraLine:"Camera instruction", leftSide:"Left", rightSide:"Right", mainSide:"Whole sheet", drawingColumns:"Drawing columns", boldText:"Bold", boxedText:"Border", textMemoLabel:"Text memo", shortcutLabel:"Shortcut", supportDonate:"Support", mouthRole0:"Closed", mouthRole1:"Half open", mouthRole2:"Open", mouthRole3:"Teeth", mouthRole4:"O shape", mouthRole5:"U shape", mouthRole6:"Other",
+        resizeSidebar:"Resize sidebar", resizeRightPanel:"Resize dialogue/camera panel", updateHistory:"Update history", feedbackTarget:"Feedback submission", memoColors:"Pen colors", colorBlack:"Black", colorRed:"Red", colorBlue:"Blue", colorGreen:"Green", colorYellow:"Yellow", previewZoom:"Preview zoom", zoomReset:"Reset zoom", zoomOut:"Zoom out", zoomIn:"Zoom in", memoOverlay:"Pen memo", editHeaderText:"Click to edit header", durationStepper:"Duration", speakerSuffix:"Speaker suffix", editSpeakerText:"Click: name · suffix", editSheetText:"Edit sheet text", clickEdit:"Click to edit", editMove:"Click to edit · Drag to move", editMarkMove:"Click: edit · Shift-click / long-press: mark · Drag: move", toggleDotText:"Click: toggle inbetween mark · Shift-click / long-press: text", cameraLine:"Camera instruction", leftSide:"Left", rightSide:"Right", cameraOverlap:"Camera instructions overlap", sharedCutHint:"Cut.no · Separate cuts with commas. Click a different number to circle it.", drawingColumns:"Drawing columns", boldText:"Bold", boxedText:"Border", textMemoLabel:"Text memo", shortcutLabel:"Shortcut", supportDonate:"Support", mouthRole0:"Closed", mouthRole1:"Half open", mouthRole2:"Open", mouthRole3:"Teeth", mouthRole4:"O shape", mouthRole5:"U shape", mouthRole6:"Other",
         languageLabel:'Language', headerCardTitle:'Header', episodeLabel:'Ep.no', titleLabel:'Title', cutNoLabel:'Cut.no', secondsLabel:"Duration (sec)", framesLabel:"Duration (frames)", authorLabel:'name', pageLabel:'Page',
         drawingCountTitle:"Drawing count", drawingCountChip:"{n} drawings", drawingCountCell:"Cel", drawingCountNumbered:"Numbered entries", drawingCountInbetweens:"Inbetweens", drawingCountTotal:"Total", drawingCountPending:"Check required", drawingCountDisplay:"Display", drawingCountOff:"Off", drawingCountBottom:"Header bottom right", drawingCountTop:"Header top right", drawingCountCsv:"Save CSV", drawingCountText:"Save text", drawingCountClose:"Close", drawingCountHint:"Reused and repeated drawings count once · Check provisional timing", drawingCountWork:"Work", drawingCountEpisode:"Episode", drawingCountCut:"Cut", cutFolderTitle:"Cut folder check", cutFolderOpened:"Opened sheet", cutFolderNone:"none", cutFolderReading:"Reading folder…", cutFolderPartial:"Only the first 5,000 files were read.", cutFolderPaperOnly:"Only a paper image was opened, so cel numbers were not compared.", cutFolderNoSheet:"No sheet file was found, so cel numbers were not compared.", cutFolderSheetCount:"sheet", cutFolderFileCount:"files", cutFolderSheetOnly:"On the sheet, no file", cutFolderFileOnly:"File only, not on the sheet", cutFolderGaps:"Missing file numbers", cutFolderUnresolved:"Cel file without a number", cutFolderUnmapped:"Names not on the sheet", cutFolderPlates:"BG / BOOK", cutFolderReferences:"References and guides", cutFolderOther:"Other files", cutFolderCopy:"Copy", cutFolderChoose:"Choose the sheet file", cutFolderCancel:"Cancel", cutFolderOneOnly:"Drop one cut folder at a time.",
-        originalCellTitle:'Sheet Input', appSettingsTitle:'Settings', serifuModeBtn:'Lip-sync sheet', serifuModeTitle:'Lip-sync sheet: drag to select a range, right-click the range for the sheet', cellPlacementTitle:'Cel placement', cellPlacement_letter:'Match letters', cellPlacement_source:'File order', cellPlacement_alpha:'A to Z', sheetToolsTitle:'Edit tools', shakuEditBtn:'Length Edit', shakuEditHint:'Drag a blue line', celTransferBtn:'Cel transfer', celTransferTitle:'Cel transfer: drag from the sending cel to the receiving cel. Right-click an arrow to change or delete it', celTransferHint:'Drag from the sending cel to the receiving cel', celTransferWhole:'Clear: move everything (adds ×)', celTransferPart:'Keep: split off a part', celTransferDelete:'Delete', 'celTransferNo_same-column':'Pick a different cel', 'celTransferNo_unknown-column':'Pick a cel column', 'celTransferNo_ambiguous-column':'Two cels share this name', 'celTransferNo_frame-out-of-range':'Not on the first frame', 'celTransferNo_nothing-to-send':'Nothing to send just before', 'celTransferNo_target-not-drawing':'Point at an inbetween mark or a number', 'celTransferNo_no-following-drawing':'No drawing after this mark', 'celTransferNo_duplicate-directive':'This cel already sends at this frame', 'celTransferNo_sender-inbetween':'The frame before is an inbetween mark', 'celTransferNo_sender-continues':'This cel keeps moving here, so only a part can go', shakuCutBtn:'Cut', shakuStretchBtn:'Extend', shakuFlashCut:'Cut applied', shakuFlashStretch:'Extend applied', dougaSheetCreate:"Fill drawing columns", dougaSheetRefresh:"Refill drawing columns", dougaSheetTitle:"Generate read-only drawing columns from drawing numbers and inbetween marks", cellTextScaleLabel:"Text", cellTextScaleTitle:"Sheet text size",
+        originalCellTitle:'Sheet Input', appSettingsTitle:'Settings', serifuModeBtn:'Lip-sync sheet', serifuModeTitle:"Click dialogue or drag across cels. Right-click the selection and choose Lip-sync sheet.", cellPlacementTitle:'Cel placement', cellPlacement_letter:'Match letters', cellPlacement_source:'File order', cellPlacement_alpha:'A to Z', sheetToolsTitle:'Edit tools', shakuEditBtn:'Length Edit', shakuEditHint:'Drag a blue line', celTransferBtn:'Cel transfer', celTransferTitle:'Cel transfer: drag from the sending cel to the receiving cel. Right-click an arrow to change or delete it', celTransferHint:'Drag from the sending cel to the receiving cel', celTransferWhole:'Clear: move everything (adds ×)', celTransferPart:'Keep: split off a part', celTransferDelete:'Delete', 'celTransferNo_same-column':'Pick a different cel', 'celTransferNo_unknown-column':'Pick a cel column', 'celTransferNo_ambiguous-column':'Two cels share this name', 'celTransferNo_frame-out-of-range':'Not on the first frame', 'celTransferNo_nothing-to-send':'Nothing to send just before', 'celTransferNo_target-not-drawing':'Point at an inbetween mark or a number', 'celTransferNo_no-following-drawing':'No drawing after this mark', 'celTransferNo_duplicate-directive':'This cel already sends at this frame', 'celTransferNo_sender-inbetween':'The frame before is an inbetween mark', 'celTransferNo_sender-continues':'This cel keeps moving here, so only a part can go', shakuCutBtn:'Cut', shakuStretchBtn:'Extend', shakuFlashCut:'Cut applied', shakuFlashStretch:'Extend applied', dougaSheetCreate:"Fill drawing columns", dougaSheetRefresh:"Refill drawing columns", dougaSheetTitle:"Generate read-only drawing columns from drawing numbers and inbetween marks", cellTextScaleLabel:"Text", cellTextScaleTitle:"Sheet text size",
         dialogBlocksTitle:"Dialogue area", dialogFormatLabel:"Start | End | Speaker | Dialogue", cameraBlocksTitle:'Camera area', cameraFormatLabel:"Start | End | Label | Instruction | Label", examplesTitle:'How to write',
         panelClose:'Close', libraryDisconnect:'Disconnect folder and clear the list', sheetPreviewTitle:'Sheet Preview', chooseExportDirBtn:"Output folder", downloadAllBtn:"Export", memoModeBtn:'Memo', cameraToMemoBtn:'Add to memo area', memoPenLabel:'Pen', memoEraserLabel:'Eraser', memoRightClickNoticeL1:'Right-click / hold the memo area', memoRightClickNoticeL2:'for a text box', unifiedCurrentWork:"Current project", unifiedSelection:"{count} projects selected", unifiedExcluded:"Excluded from export", unifiedStopped:"{count} stopped", unifiedExportAction:"Export {count} projects · {pages} pages", unifiedWorkList:"Projects to export", unifiedSelectAll:"Select all", unifiedAllOptions:"Apply to all export targets", unifiedSavedDefaults:"Unchanged options keep each project’s saved settings.", unifiedMixed:"Mixed", unifiedResetOptions:"Restore saved settings", stageHeading:'Stage', stageAddSlotLabel:'Add a stage', stageCustomOption:'Custom…', stageRenameBtn:'Rename', stageDeleteBtn:'Delete', stageDeleteLastHint:'Cannot delete the last remaining stage', hideNonCellCommandsLabel:'Hide non-Cel commands', hideRightPanelBtn:"Hide dialogue/camera", showRightPanelBtn:"Show dialogue/camera", settingsExportBtn:"Save project", settingsFileBtn:"Open project", settingsImportBtn:"Project folder", settingsRefreshBtn:'Reload', textMemoApplyBtn:'Apply', textMemoMenuAdd:'Add text box', textMemoMenuDelete:'Delete text box', textMemoMenuEditMode:"Move/resize text boxes", textMemoMenuEditDone:"Finish editing", textMemoMenuAutoArrange:'Auto arrange text boxes', textMemoMenuBigger:"Larger text", textMemoMenuSmaller:"Smaller text", memoLineLabel:"Straight line (Shift)", laneMenuNewDialog:"New dialogue here", laneMenuNewCamera:"New camera direction here", laneMenuSpeaker:"Edit speaker", laneMenuDialogText:"Edit line", laneMenuCameraText:"Edit direction", laneMenuStartLabel:"Edit start name", laneMenuEndLabel:"Edit end name", laneMenuTriangle:"▲ Triangle", laneMenuDash:"- Dash", laneMenuDelete:"Delete", speakerNameEdit:"Name", textMemoInitialHint:"Right-click or long-press to add or edit a text box", clearSheetDataBtn:'New sheet', hideSidebarBtn:'Hide UI', showSidebarBtn:'Show UI', feedbackHeading:'Feedback', feedbackFormLink:"Feedback form", feedbackPlaceholder:'Bug report or request', feedbackHint:"Include the issue and steps to reproduce. App version and browser details are attached automatically.", feedbackSendBtn:'Send', feedbackEmpty:'Write a message first.', feedbackSending:'Sending...', feedbackRequested:"Submission requested. This text stays here until receipt is confirmed.", feedbackFailed:"Could not send. Use the feedback form.", workPickerCurrent:"Currently opened", workPickerOpened:"Opened project: {name}", workPickerNoMatch:"No matching project files.", workPickerSearch:"Search filename or folder", outputPixels:"{width} × {height} px", lastOutputFile:"Last file", firstOutputFile:"First file", psdLayers:"PSD layers: Memo / Text Output (sheet content, including pasted images) / Template / Paper Image / Background", reviewCaption:"Output preview", reviewRetry:"Retry preview", layerNamesUnplaced:"BOOK tags not placed: {names}", reviewFailed:"Preview failed: {error}", reviewLoading:"Preparing preview…", showOutputSettings:"Show output settings", focusPreview:"Expand preview", fitWidth:"Fit width", fitPage:"Fit page", reviewNext:"Next page", reviewPrev:"Previous page", reviewPage:"Page {page} / {count}", outputAction:"Export {count} page(s)", outputSize:"Image size", outputLocation:"Output location", outputFormat:"File format", outputCellLabel:"Cel names", outputDuration:"Seconds “+”", outputHeader:"Header", outputTemplate:"Built-in form", outputContents:"Include in the output", backToEdit:"Back to editing", reviewTitle:"Review and export", globalRedo:"Redo (Ctrl/Cmd+Shift+Z / Ctrl/Cmd+Y)", globalUndo:"Undo (Ctrl/Cmd+Z)", sheetHistory:"History", outputReview:"Review output", libraryTitle:"Project library", libraryAdd:"Add JSON", librarySelect:"Select all", libraryClear:"Clear", librarySelected:"{count} selected", librarySelectFile:"Select for export: {name}", libraryOpenFile:"Open: {name}", libraryEmpty:"No project files", libraryExport:"Export ({count})", noticeClose:"Dismiss notification", batchSavedFormat:"Saved file format", batchZip:"Download ZIP", batchReady:"{count} ready project files · {pages} pages · {failed} errors", batchRenamed:"{count} duplicate names numbered", batchPreparing:"Checking project {done}/{total}…", batchFinished:"Folder: {folder} files · ZIP download requested: {archive} files · Errors: {failed}", batchProgress:"Processed {done}/{total} files", batchStop:"Stop after this file", batchStopping:"Stopping…", batchPages:"pages", batchState_pending:"Checking", batchState_ready:"Ready", batchState_running:"Exporting", batchState_done:"Complete", batchState_error:"Error", batchState_stopped:"Stopped", batchMissingPaper:"The paper image or memo backup referenced by this JSON is unavailable. Open and save the project with its paper image included.", batchChanged:"Page count changed after preparation.", batchFolderCollision:"Could not create a new output folder.", batchPartial:"{count} files already processed", batchArchiveFailed:"ZIP download failed: {error}", batchZipLimit:"This ZIP exceeds the ZIP32 size or file-count limit. Export to a folder or select fewer project files.", batchRetryFailed:"Re-export {count} unfinished projects from page 1", outputStop:"Stop after this page", cacheImagesOmitted:"The browser copy has no images. Reload the project folder to restore them.", saveOmittedImagesWarn:"This browser copy has no images. Saving it omits paper and pasted images. Overwriting the original file will remove its images too. Reload the project folder first.", saveOmittedImagesProceed:"Save without images", psdSizeLimit:"This PSD page exceeds the format limit (2GB per file, 30000px per side). The paper image is {width} × {height} px — use a smaller paper image, or export as PNG or JPG.", batchCachedNoImages:"This browser copy has no images. Reload the project folder before exporting."
       },
       ja: {
-        resizeSidebar:"サイドバーの幅", resizeRightPanel:"セリフ・カメラ欄の幅", updateHistory:"更新履歴", feedbackTarget:"問い合わせ送信", memoColors:"ペンの色", colorBlack:"黒", colorRed:"赤", colorBlue:"青", colorGreen:"緑", colorYellow:"黄", previewZoom:"プレビュー倍率", zoomReset:"倍率を戻す", zoomOut:"縮小", zoomIn:"拡大", memoOverlay:"ペンメモ", editHeaderText:"クリックで見出しを編集", durationStepper:"尺", speakerSuffix:"話者名の接尾辞", editSpeakerSuffix:"クリック：名前・接尾辞", editSpeakerText:"クリック：名前・接尾辞", editSheetText:"シートの文字を編集", clickEdit:"クリックで編集", editCelLabel:"クリックでセル名を編集", editTextMark:"クリック：編集・Shift＋クリック・長押し：記号", editMarkMove:"クリック：編集・Shift＋クリック・長押し：記号・ドラッグ：移動", toggleDotText:"クリック：中割記号の切替・Shift＋クリック・長押し：文字", cameraLine:"撮影指示", leftSide:"左", rightSide:"右", mainSide:"全体", drawingColumns:"動画欄", boldText:"太字", boxedText:"囲み", textMemoLabel:"テキストメモ", shortcutLabel:"ショートカット", supportDonate:"応援する", mouthRole0:"閉じ口", mouthRole1:"中口", mouthRole2:"開き口", mouthRole3:"歯口", mouthRole4:"「お」の口", mouthRole5:"「う」の口", mouthRole6:"その他",
+        resizeSidebar:"サイドバーの幅", resizeRightPanel:"セリフ・カメラ欄の幅", updateHistory:"更新履歴", feedbackTarget:"問い合わせ送信", memoColors:"ペンの色", colorBlack:"黒", colorRed:"赤", colorBlue:"青", colorGreen:"緑", colorYellow:"黄", previewZoom:"プレビュー倍率", zoomReset:"倍率を戻す", zoomOut:"縮小", zoomIn:"拡大", memoOverlay:"ペンメモ", editHeaderText:"クリックで見出しを編集", durationStepper:"尺", speakerSuffix:"話者名の接尾辞", editSpeakerText:"クリック：名前・接尾辞", editSheetText:"シートの文字を編集", clickEdit:"クリックで編集", editMove:"クリックで編集・ドラッグで移動", editMarkMove:"クリック：編集・Shift＋クリック・長押し：記号・ドラッグ：移動", toggleDotText:"クリック：中割記号の切替・Shift＋クリック・長押し：文字", cameraLine:"撮影指示", leftSide:"左", rightSide:"右", cameraOverlap:"撮影指示が重なっています", sharedCutHint:"Cut.no はカンマ区切り。別の番号を押すと丸が移ります。", drawingColumns:"動画欄", boldText:"太字", boxedText:"囲み", textMemoLabel:"テキストメモ", shortcutLabel:"ショートカット", supportDonate:"応援する", mouthRole0:"閉じ口", mouthRole1:"中口", mouthRole2:"開き口", mouthRole3:"歯口", mouthRole4:"「お」の口", mouthRole5:"「う」の口", mouthRole6:"その他",
         languageLabel:'言語', headerCardTitle:'ヘッダー', episodeLabel:'話数', titleLabel:'タイトル', cutNoLabel:'カット番号', secondsLabel:"尺（秒）", framesLabel:"尺（コマ）", authorLabel:'名前', pageLabel:'ページ',
         drawingCountTitle:"動画枚数", drawingCountChip:"動画 {n}枚", drawingCountCell:"セル", drawingCountNumbered:"番号指定分", drawingCountInbetweens:"中割り", drawingCountTotal:"合計", drawingCountPending:"要確認", drawingCountDisplay:"表示", drawingCountOff:"非表示", drawingCountBottom:"ヘッダー右下", drawingCountTop:"ヘッダー右上", drawingCountCsv:"CSV保存", drawingCountText:"テキスト保存", drawingCountClose:"閉じる", drawingCountHint:"再使用・リピートは1枚として集計 · 仮配置は要確認", drawingCountWork:"作品", drawingCountEpisode:"話数", drawingCountCut:"カット", cutFolderTitle:"カットフォルダ照合", cutFolderOpened:"開いたシート", cutFolderNone:"なし", cutFolderReading:"フォルダを読み込み中…", cutFolderPartial:"先頭の5,000ファイルだけ読み込みました。", cutFolderPaperOnly:"用紙画像だけを開いたため、セル番号は照合していません。", cutFolderNoSheet:"シートファイルが見つからないため、セル番号は照合していません。", cutFolderSheetCount:"シート", cutFolderFileCount:"ファイル", cutFolderSheetOnly:"シートにあってファイルがない", cutFolderFileOnly:"ファイルだけでシートにない", cutFolderGaps:"ファイル番号の抜け", cutFolderUnresolved:"番号のないセルファイル", cutFolderUnmapped:"シートにない名前", cutFolderPlates:"BG・BOOK", cutFolderReferences:"参考・ガイド", cutFolderOther:"その他のファイル", cutFolderCopy:"コピー", cutFolderChoose:"シートファイルを選択", cutFolderCancel:"キャンセル", cutFolderOneOnly:"カットフォルダは1つずつドロップしてください。",
-        originalCellTitle:'シート入力', appSettingsTitle:'設定', serifuModeBtn:'セリフシート', serifuModeTitle:'セリフシート：ドラッグで範囲選択、範囲を右クリックでシート', cellPlacementTitle:'セルの並び', cellPlacement_letter:'列名どおり', cellPlacement_source:'ファイルの順', cellPlacement_alpha:'アルファベット順', sheetToolsTitle:'編集ツール', shakuEditBtn:"尺編集", shakuEditHint:'青い線をドラッグ', celTransferBtn:'セル移動', celTransferTitle:'セル移動：送るセルから受けるセルへドラッグ。矢印を右クリックで変更・削除', celTransferHint:'送るセルから受けるセルへドラッグ', celTransferWhole:'空ける：すべて移す（×を入れる）', celTransferPart:'そのまま：一部だけ分ける', celTransferDelete:'削除', 'celTransferNo_same-column':'別のセルを選んでください', 'celTransferNo_unknown-column':'セルの列を選んでください', 'celTransferNo_ambiguous-column':'同じ名前のセルが2つあります', 'celTransferNo_frame-out-of-range':'1コマ目には置けません', 'celTransferNo_nothing-to-send':'直前のコマに送る絵がありません', 'celTransferNo_target-not-drawing':'中割記号か番号を指してください', 'celTransferNo_no-following-drawing':'この記号の後に絵がありません', 'celTransferNo_duplicate-directive':'このセルは同じコマで転送済みです', 'celTransferNo_sender-inbetween':'直前のコマが中割記号のため送れません', 'celTransferNo_sender-continues':'このセルはここでも動くので、一部だけ分けられます', shakuCutBtn:'切る', shakuStretchBtn:'伸ばす', shakuFlashCut:'切る 反映', shakuFlashStretch:'伸ばす 反映', dougaSheetCreate:"動画欄を作成", dougaSheetRefresh:"動画欄を更新", dougaSheetTitle:"セル番号と中割記号から編集不可の動画欄を作成", cellTextScaleLabel:"文字", cellTextScaleTitle:"シートの文字サイズ",
+        originalCellTitle:'シート入力', appSettingsTitle:'設定', serifuModeBtn:'セリフシート', serifuModeTitle:"セリフを押すかセルをドラッグ。選択範囲を右クリックして「セリフシート」を選びます。", cellPlacementTitle:'セルの並び', cellPlacement_letter:'列名どおり', cellPlacement_source:'ファイルの順', cellPlacement_alpha:'アルファベット順', sheetToolsTitle:'編集ツール', shakuEditBtn:"尺編集", shakuEditHint:'青い線をドラッグ', celTransferBtn:'セル移動', celTransferTitle:'セル移動：送るセルから受けるセルへドラッグ。矢印を右クリックで変更・削除', celTransferHint:'送るセルから受けるセルへドラッグ', celTransferWhole:'空ける：すべて移す（×を入れる）', celTransferPart:'そのまま：一部だけ分ける', celTransferDelete:'削除', 'celTransferNo_same-column':'別のセルを選んでください', 'celTransferNo_unknown-column':'セルの列を選んでください', 'celTransferNo_ambiguous-column':'同じ名前のセルが2つあります', 'celTransferNo_frame-out-of-range':'1コマ目には置けません', 'celTransferNo_nothing-to-send':'直前のコマに送る絵がありません', 'celTransferNo_target-not-drawing':'中割記号か番号を指してください', 'celTransferNo_no-following-drawing':'この記号の後に絵がありません', 'celTransferNo_duplicate-directive':'このセルは同じコマで転送済みです', 'celTransferNo_sender-inbetween':'直前のコマが中割記号のため送れません', 'celTransferNo_sender-continues':'このセルはここでも動くので、一部だけ分けられます', shakuCutBtn:'切る', shakuStretchBtn:'伸ばす', shakuFlashCut:'切る 反映', shakuFlashStretch:'伸ばす 反映', dougaSheetCreate:"動画欄を作成", dougaSheetRefresh:"動画欄を更新", dougaSheetTitle:"セル番号と中割記号から編集不可の動画欄を作成", cellTextScaleLabel:"文字", cellTextScaleTitle:"シートの文字サイズ",
         dialogBlocksTitle:'セリフ欄', dialogFormatLabel:"開始 | 終了 | 話者 | セリフ", cameraBlocksTitle:'カメラ欄', cameraFormatLabel:"開始 | 終了 | 前ラベル | 指示 | 後ラベル", examplesTitle:'書き方',
         panelClose:'閉じる', libraryDisconnect:'フォルダの接続を解除して一覧を空にする', sheetPreviewTitle:'シートプレビュー', chooseExportDirBtn:"出力先", downloadAllBtn:"書き出し", memoModeBtn:'メモモード', cameraToMemoBtn:'メモ欄に反映', memoPenLabel:'ペン', memoEraserLabel:'消しゴム', memoRightClickNoticeL1:'メモ欄で右クリック・長押し', memoRightClickNoticeL2:'：テキスト枠の作成・編集', unifiedCurrentWork:"編集中の作業", unifiedSelection:"選択した作業 {count}件", unifiedExcluded:"書き出し対象外", unifiedStopped:"中止 {count}件", unifiedExportAction:"{count}件・全{pages}ページを書き出す", unifiedWorkList:"書き出す作業", unifiedSelectAll:"すべて選択", unifiedAllOptions:"すべての出力対象に適用", unifiedSavedDefaults:"変更しない項目は各作業の保存設定を使用します。", unifiedMixed:"混在", unifiedResetOptions:"保存設定に戻す", stageHeading:'段階', stageAddSlotLabel:'段階を追加', stageCustomOption:'直接入力…', stageRenameBtn:'名前を変える', stageDeleteBtn:'削除', stageDeleteLastHint:'最後の1段階は削除できません', hideNonCellCommandsLabel:'セル以外のコマンドを隠す', hideRightPanelBtn:'セリフ/カメラを隠す', showRightPanelBtn:'セリフ/カメラを表示', settingsExportBtn:"作業を保存", settingsFileBtn:"作業を開く", settingsImportBtn:"作業フォルダー", settingsRefreshBtn:'再読込', textMemoApplyBtn:'適用', textMemoMenuAdd:'テキスト枠を追加', textMemoMenuDelete:'テキスト枠を削除', textMemoMenuEditMode:"テキスト枠の移動・サイズ変更", textMemoMenuEditDone:"編集を終了", textMemoMenuAutoArrange:'テキスト枠を自動整列', textMemoMenuBigger:"文字を大きく", textMemoMenuSmaller:"文字を小さく", memoLineLabel:"直線（Shift）", laneMenuNewDialog:"ここにセリフを追加", laneMenuNewCamera:"ここにカメラ指示を追加", laneMenuSpeaker:"話者名を編集", laneMenuDialogText:"セリフを編集", laneMenuCameraText:"指示を編集", laneMenuStartLabel:"始点の名前を編集", laneMenuEndLabel:"終点の名前を編集", laneMenuTriangle:"▲ 三角", laneMenuDash:"- 横線", laneMenuDelete:"削除", speakerNameEdit:"名前", textMemoInitialHint:"右クリック・長押しでテキスト枠を追加・編集", clearSheetDataBtn:'新規シート', hideSidebarBtn:'UIを隠す', showSidebarBtn:'UIを表示', feedbackHeading:'報告', feedbackFormLink:"フォーム", feedbackPlaceholder:'不具合や要望を書く', feedbackHint:"症状と再現手順を入力してください。アプリの版とブラウザ情報は自動で添付されます。", feedbackSendBtn:'送信', feedbackEmpty:'内容を書いてください。', feedbackSending:'送信中...', feedbackRequested:'送信を依頼しました。受付が確認できるまで本文を残します。', feedbackFailed:"送信できません。フォームから送ってください。", workPickerCurrent:"現在開いている作業", workPickerOpened:"作業を開きました：{name}", workPickerNoMatch:"一致する作業ファイルがありません。", workPickerSearch:"ファイル名・フォルダーを検索", outputPixels:"{width} × {height} px", lastOutputFile:"最後のファイル", firstOutputFile:"最初のファイル", psdLayers:"PSDレイヤー：メモ / Text Output（シートの内容・貼り付けた画像を含む） / 用紙の罫線 / 用紙画像 / 背景", reviewCaption:"仕上がりプレビュー", reviewRetry:"再表示", layerNamesUnplaced:"配置できなかったBOOK名札：{names}", reviewFailed:"プレビューを表示できません：{error}", reviewLoading:"プレビューを準備中…", showOutputSettings:"出力設定を表示", focusPreview:"大きく確認", fitWidth:"幅に合わせる", fitPage:"ページ全体", reviewNext:"次のページ", reviewPrev:"前のページ", reviewPage:"{page} / {count}ページ", outputAction:"{count}ページを書き出す", outputSize:"画像サイズ", outputLocation:"出力先", outputFormat:"ファイル形式", outputCellLabel:"セル名", outputDuration:"秒数の「＋」", outputHeader:"ヘッダー", outputTemplate:"内蔵の様式", outputContents:"書き出す内容", backToEdit:"編集に戻る", reviewTitle:"仕上がりと書き出し", globalRedo:"やり直す (Ctrl/Cmd+Shift+Z / Ctrl/Cmd+Y)", globalUndo:"元に戻す (Ctrl/Cmd+Z)", sheetHistory:"履歴", outputReview:"仕上がりを確認", libraryTitle:"作業一覧", libraryAdd:"JSON追加", librarySelect:"すべて選択", libraryClear:"選択を解除", librarySelected:"{count}件選択", librarySelectFile:"書き出す作業：{name}", libraryOpenFile:"開く：{name}", libraryEmpty:"作業ファイルなし", libraryExport:"書き出す（{count}件）", noticeClose:"通知を閉じる", batchSavedFormat:"保存された形式", batchZip:"ZIPダウンロード", batchReady:"準備完了{count}件・{pages}ページ・エラー{failed}件", batchRenamed:"同名{count}ファイルに連番を追加", batchPreparing:"作業を確認中 {done}/{total}…", batchFinished:"フォルダー保存{folder}ファイル・ZIP依頼{archive}ファイル・エラー{failed}件", batchProgress:"処理 {done}/{total}ファイル", batchStop:"このファイルの後に中止", batchStopping:"中止しています…", batchPages:"ページ", batchState_pending:"確認中", batchState_ready:"準備完了", batchState_running:"出力中", batchState_done:"完了", batchState_error:"エラー", batchState_stopped:"中止", batchMissingPaper:"このJSONが参照する用紙画像・メモの保存データがありません。用紙画像を含めて作業を保存し直してください。", batchChanged:"準備後にページ数が変わりました。", batchFolderCollision:"新しい出力フォルダーを作成できませんでした。", batchPartial:"{count}ファイル処理済み", batchArchiveFailed:"ZIPダウンロード失敗：{error}", batchZipLimit:"ZIP32の容量またはファイル数の上限を超えます。フォルダーに出力するか対象を減らしてください。", batchRetryFailed:"終わらなかった{count}件を最初のページから書き出し直す", outputStop:"このページの後に中止", cacheImagesOmitted:"ブラウザーの保存データには画像がありません。作業フォルダーを読み込み直すと復元されます。", saveOmittedImagesWarn:"画像のないブラウザー保存データです。このまま保存すると用紙画像と貼り付けた画像が含まれません。元のファイルに上書きすると元の画像も失われます。先に作業フォルダーを読み込み直してください。", saveOmittedImagesProceed:"画像なしで保存", psdSizeLimit:"PSD は 1 枚で形式の上限（2GB・1 辺 30000px）を超えます。用紙画像は {width} × {height} px です — 解像度を下げるか、PNG・JPG で書き出してください。", batchCachedNoImages:"ブラウザーの保存データには画像がありません。作業フォルダーを読み込み直してから書き出してください。"
       },
       ko: {
-        resizeSidebar:"사이드바 너비", resizeRightPanel:"대사·카메라란 너비", updateHistory:"업데이트 기록", feedbackTarget:"문의 전송", memoColors:"펜 색상", colorBlack:"검정", colorRed:"빨강", colorBlue:"파랑", colorGreen:"초록", colorYellow:"노랑", previewZoom:"미리보기 배율", zoomReset:"배율 초기화", zoomOut:"축소", zoomIn:"확대", memoOverlay:"펜 메모", editHeaderText:"클릭하여 머리글 편집", durationStepper:"길이", speakerSuffix:"화자 접미사", editSpeakerSuffix:"클릭: 이름·접미사", editSpeakerText:"클릭: 이름·접미사", editSheetText:"시트 글자 편집", clickEdit:"클릭하여 편집", editCelLabel:"클릭하여 셀 이름 편집", editTextMark:"클릭: 편집 · Shift+클릭·길게 누르기: 기호", editMarkMove:"클릭: 편집 · Shift+클릭·길게 누르기: 기호 · 드래그: 이동", toggleDotText:"클릭: 동화 기호 켜기·끄기 · Shift+클릭·길게 누르기: 글자", cameraLine:"촬영 지시", leftSide:"왼쪽", rightSide:"오른쪽", mainSide:"전체", drawingColumns:"동화 칸", boldText:"굵게", boxedText:"테두리", textMemoLabel:"텍스트 메모", shortcutLabel:"단축키", supportDonate:"후원", mouthRole0:"닫힌 입", mouthRole1:"반쯤 열린 입", mouthRole2:"열린 입", mouthRole3:"이 보이는 입", mouthRole4:"오 모양", mouthRole5:"우 모양", mouthRole6:"기타",
+        resizeSidebar:"사이드바 너비", resizeRightPanel:"대사·카메라란 너비", updateHistory:"업데이트 기록", feedbackTarget:"문의 전송", memoColors:"펜 색상", colorBlack:"검정", colorRed:"빨강", colorBlue:"파랑", colorGreen:"초록", colorYellow:"노랑", previewZoom:"미리보기 배율", zoomReset:"배율 초기화", zoomOut:"축소", zoomIn:"확대", memoOverlay:"펜 메모", editHeaderText:"클릭하여 머리글 편집", durationStepper:"길이", speakerSuffix:"화자 접미사", editSpeakerText:"클릭: 이름·접미사", editSheetText:"시트 글자 편집", clickEdit:"클릭하여 편집", editMove:"클릭하여 편집 · 드래그로 이동", editMarkMove:"클릭: 편집 · Shift+클릭·길게 누르기: 기호 · 드래그: 이동", toggleDotText:"클릭: 동화 기호 켜기·끄기 · Shift+클릭·길게 누르기: 글자", cameraLine:"촬영 지시", leftSide:"왼쪽", rightSide:"오른쪽", cameraOverlap:"촬영 지시가 겹칩니다", sharedCutHint:"Cut.no에 컷 번호를 쉼표로 구분해 입력하세요. 다른 번호를 누르면 동그라미가 옮겨집니다.", drawingColumns:"동화 칸", boldText:"굵게", boxedText:"테두리", textMemoLabel:"텍스트 메모", shortcutLabel:"단축키", supportDonate:"후원", mouthRole0:"닫힌 입", mouthRole1:"반쯤 열린 입", mouthRole2:"열린 입", mouthRole3:"이 보이는 입", mouthRole4:"오 모양", mouthRole5:"우 모양", mouthRole6:"기타",
         languageLabel:'언어', headerCardTitle:'헤더', episodeLabel:'화수', titleLabel:'제목', cutNoLabel:'컷 번호', secondsLabel:"길이(초)", framesLabel:"길이(프레임)", authorLabel:'이름', pageLabel:'페이지',
         drawingCountTitle:"동화 매수", drawingCountChip:"동화 {n}매", drawingCountCell:"셀", drawingCountNumbered:"번호 지정", drawingCountInbetweens:"기호 지정", drawingCountTotal:"합계", drawingCountPending:"확인 필요", drawingCountDisplay:"표시", drawingCountOff:"표시 안 함", drawingCountBottom:"헤더 우하단", drawingCountTop:"헤더 우상단", drawingCountCsv:"CSV 저장", drawingCountText:"텍스트 저장", drawingCountClose:"닫기", drawingCountHint:"재사용·반복은 한 번만 집계 · 가배치 구간은 확인 필요", drawingCountWork:"작품", drawingCountEpisode:"화수", drawingCountCut:"컷", cutFolderTitle:"컷 폴더 대조", cutFolderOpened:"불러온 시트", cutFolderNone:"없음", cutFolderReading:"폴더를 읽는 중…", cutFolderPartial:"앞의 5,000개 파일만 읽었습니다.", cutFolderPaperOnly:"용지 이미지만 열어서 셀 번호는 대조하지 않았습니다.", cutFolderNoSheet:"시트 파일을 찾지 못해 셀 번호는 대조하지 않았습니다.", cutFolderSheetCount:"시트", cutFolderFileCount:"파일", cutFolderSheetOnly:"시트에 있고 파일 없음", cutFolderFileOnly:"파일만 있고 시트에 없음", cutFolderGaps:"빠진 파일 번호", cutFolderUnresolved:"번호 없는 셀 파일", cutFolderUnmapped:"시트에 없는 이름", cutFolderPlates:"BG·BOOK", cutFolderReferences:"참고·가이드", cutFolderOther:"기타 파일", cutFolderCopy:"복사", cutFolderChoose:"시트 파일 선택", cutFolderCancel:"취소", cutFolderOneOnly:"컷 폴더는 하나씩 놓아 주세요.",
-        originalCellTitle:'시트 입력', appSettingsTitle:'설정', serifuModeBtn:'대사 시트', serifuModeTitle:'대사 시트: 드래그로 범위 선택, 범위를 우클릭해 시트', cellPlacementTitle:'칸 배치', cellPlacement_letter:'이름 칸에 맞춤', cellPlacement_source:'파일 순서', cellPlacement_alpha:'알파벳순', sheetToolsTitle:'편집 도구', shakuEditBtn:"길이 편집", shakuEditHint:'파란 선을 드래그', celTransferBtn:'셀 이관', celTransferTitle:'셀 이관: 보내는 셀에서 받는 셀로 드래그. 화살표를 우클릭해 바꾸거나 지우기', celTransferHint:'보내는 셀에서 받는 셀로 드래그', celTransferWhole:'비움: 전부 넘김(× 넣음)', celTransferPart:'그대로: 일부만 떼어냄', celTransferDelete:'지우기', 'celTransferNo_same-column':'다른 셀을 고르세요', 'celTransferNo_unknown-column':'셀 열을 고르세요', 'celTransferNo_ambiguous-column':'같은 이름의 셀이 둘 있습니다', 'celTransferNo_frame-out-of-range':'첫 칸에는 둘 수 없습니다', 'celTransferNo_nothing-to-send':'직전 칸에 보낼 그림이 없습니다', 'celTransferNo_target-not-drawing':'동화 기호나 번호를 가리키세요', 'celTransferNo_no-following-drawing':'이 기호 뒤에 그림이 없습니다', 'celTransferNo_duplicate-directive':'이 셀은 같은 코마에 이미 이관 지시가 있습니다', 'celTransferNo_sender-inbetween':'직전 칸이 동화 기호라 넘길 수 없습니다', 'celTransferNo_sender-continues':'이 셀은 여기서도 움직여 일부만 떼어낼 수 있습니다', shakuCutBtn:'자르기', shakuStretchBtn:'늘리기', shakuFlashCut:'자르기 반영', shakuFlashStretch:'늘리기 반영', dougaSheetCreate:"동화란 채우기", dougaSheetRefresh:"동화란 다시 채우기", dougaSheetTitle:"그림 번호·동화 기호로 동화란을 채웁니다(읽기 전용)", cellTextScaleLabel:"글자", cellTextScaleTitle:"시트 글자 크기",
+        originalCellTitle:'시트 입력', appSettingsTitle:'설정', serifuModeBtn:'대사 시트', serifuModeTitle:"대사를 누르거나 셀 칸을 끌어 범위를 선택한 뒤 우클릭해 「대사 시트」를 고르세요.", cellPlacementTitle:'칸 배치', cellPlacement_letter:'이름 칸에 맞춤', cellPlacement_source:'파일 순서', cellPlacement_alpha:'알파벳순', sheetToolsTitle:'편집 도구', shakuEditBtn:"길이 편집", shakuEditHint:'파란 선을 드래그', celTransferBtn:'셀 이관', celTransferTitle:'셀 이관: 보내는 셀에서 받는 셀로 드래그. 화살표를 우클릭해 바꾸거나 지우기', celTransferHint:'보내는 셀에서 받는 셀로 드래그', celTransferWhole:'비움: 전부 넘김(× 넣음)', celTransferPart:'그대로: 일부만 떼어냄', celTransferDelete:'지우기', 'celTransferNo_same-column':'다른 셀을 고르세요', 'celTransferNo_unknown-column':'셀 열을 고르세요', 'celTransferNo_ambiguous-column':'같은 이름의 셀이 둘 있습니다', 'celTransferNo_frame-out-of-range':'첫 칸에는 둘 수 없습니다', 'celTransferNo_nothing-to-send':'직전 칸에 보낼 그림이 없습니다', 'celTransferNo_target-not-drawing':'동화 기호나 번호를 가리키세요', 'celTransferNo_no-following-drawing':'이 기호 뒤에 그림이 없습니다', 'celTransferNo_duplicate-directive':'이 셀은 같은 코마에 이미 이관 지시가 있습니다', 'celTransferNo_sender-inbetween':'직전 칸이 동화 기호라 넘길 수 없습니다', 'celTransferNo_sender-continues':'이 셀은 여기서도 움직여 일부만 떼어낼 수 있습니다', shakuCutBtn:'자르기', shakuStretchBtn:'늘리기', shakuFlashCut:'자르기 반영', shakuFlashStretch:'늘리기 반영', dougaSheetCreate:"동화란 채우기", dougaSheetRefresh:"동화란 다시 채우기", dougaSheetTitle:"그림 번호·동화 기호로 동화란을 채웁니다(읽기 전용)", cellTextScaleLabel:"글자", cellTextScaleTitle:"시트 글자 크기",
         dialogBlocksTitle:'대사란', dialogFormatLabel:"시작 | 끝 | 화자 | 대사", cameraBlocksTitle:'카메라란', cameraFormatLabel:"시작 | 끝 | 앞 라벨 | 지시 | 뒤 라벨", examplesTitle:'쓰는 법',
         panelClose:'닫기', libraryDisconnect:'폴더 연결 해제(목록 비우기)', sheetPreviewTitle:"시트 미리보기", chooseExportDirBtn:"출력 위치", downloadAllBtn:"출력", memoModeBtn:'메모 모드', cameraToMemoBtn:'메모란에 반영', memoPenLabel:'펜', memoEraserLabel:'지우개', memoRightClickNoticeL1:'메모란 우클릭·길게 누르기', memoRightClickNoticeL2:'텍스트 박스 생성·편집', unifiedCurrentWork:"현재 편집 작업", unifiedSelection:"선택한 작업 {count}개", unifiedExcluded:"출력 제외", unifiedStopped:"중지 {count}개", unifiedExportAction:"작업 {count}개 · 총 {pages}페이지 내보내기", unifiedWorkList:"출력할 작업", unifiedSelectAll:"전체 선택", unifiedAllOptions:"모든 출력 대상에 적용", unifiedSavedDefaults:"변경하지 않은 항목은 각 작업의 저장 설정을 유지합니다.", unifiedMixed:"혼합", unifiedResetOptions:"저장 설정으로 되돌리기", stageHeading:'단계', stageAddSlotLabel:'단계 추가', stageCustomOption:"직접 입력…", stageRenameBtn:'이름 변경', stageDeleteBtn:'삭제', stageDeleteLastHint:'마지막 단계는 삭제할 수 없습니다', hideNonCellCommandsLabel:"셀 외 명령 숨기기", hideRightPanelBtn:'대사/카메라 숨기기', showRightPanelBtn:'대사/카메라 보이기', settingsExportBtn:"작업 저장", settingsFileBtn:"작업 열기", settingsImportBtn:"작업 폴더", settingsRefreshBtn:'다시 불러오기', textMemoApplyBtn:'적용', textMemoMenuAdd:'텍스트 박스 추가', textMemoMenuDelete:'텍스트 박스 삭제', textMemoMenuEditMode:"텍스트 박스 이동·크기 조절", textMemoMenuEditDone:"편집 끝내기", textMemoMenuAutoArrange:'텍스트 박스 자동 정렬', textMemoMenuBigger:"글자 크게", textMemoMenuSmaller:"글자 작게", memoLineLabel:"직선 (Shift)", laneMenuNewDialog:"여기에 대사 추가", laneMenuNewCamera:"여기에 카메라 지시 추가", laneMenuSpeaker:"화자명 편집", laneMenuDialogText:"대사 편집", laneMenuCameraText:"지시 편집", laneMenuStartLabel:"시작 이름 편집", laneMenuEndLabel:"끝 이름 편집", laneMenuTriangle:"▲ 삼각형", laneMenuDash:"- 가로선", laneMenuDelete:"삭제", speakerNameEdit:"이름", textMemoInitialHint:"우클릭·길게 누르기: 텍스트 박스 추가·편집", clearSheetDataBtn:'새 시트', hideSidebarBtn:'UI 숨기기', showSidebarBtn:'UI 펼치기', feedbackHeading:'문의', feedbackFormLink:"문의 양식", feedbackPlaceholder:'버그 내용이나 개선 요청', feedbackHint:"증상과 재현 순서를 적어 주세요. 앱 버전·브라우저 정보는 자동 첨부됩니다.", feedbackSendBtn:'보내기', feedbackEmpty:'내용을 먼저 입력하세요.', feedbackSending:'전송 중...', feedbackRequested:'전송을 요청했습니다. 접수 확인 전까지 원문을 남깁니다.', feedbackFailed:"전송하지 못했습니다. 문의 양식을 이용하세요.", workPickerCurrent:"현재 열린 작업", workPickerOpened:"작업을 열었습니다: {name}", workPickerNoMatch:"일치하는 작업 파일이 없습니다.", workPickerSearch:"파일명 또는 폴더 검색", outputPixels:"{width} × {height} px", lastOutputFile:"마지막 파일", firstOutputFile:"첫 파일", psdLayers:"PSD 레이어: 메모 / Text Output(시트 내용 · 붙여 넣은 이미지 포함) / 용지 틀 / 용지 이미지 / 배경", reviewCaption:"출력 미리보기", reviewRetry:"다시 표시", layerNamesUnplaced:"배치하지 못한 BOOK 이름표 {names}", reviewFailed:"미리보기를 표시하지 못했습니다: {error}", reviewLoading:"미리보기 준비 중…", showOutputSettings:"출력 설정 보기", focusPreview:"크게 확인", fitWidth:"폭에 맞춤", fitPage:"페이지 전체", reviewNext:"다음 페이지", reviewPrev:"이전 페이지", reviewPage:"{page} / {count}페이지", outputAction:"{count}페이지 내보내기", outputSize:"이미지 크기", outputLocation:"출력 위치", outputFormat:"파일 형식", outputCellLabel:"셀 이름", outputDuration:"초수 ＋", outputHeader:"헤더", outputTemplate:"내장 양식", outputContents:"출력에 포함할 내용", backToEdit:"편집으로 돌아가기", reviewTitle:"출력 확인", globalRedo:"다시 실행 (Ctrl/Cmd+Shift+Z / Ctrl/Cmd+Y)", globalUndo:"실행 취소 (Ctrl/Cmd+Z)", sheetHistory:"편집 이력", outputReview:"출력 확인", libraryTitle:"작업 목록", libraryAdd:"JSON 추가", librarySelect:"모두 선택", libraryClear:"선택 해제", librarySelected:"{count}개 선택", librarySelectFile:"출력 대상으로 선택: {name}", libraryOpenFile:"열기: {name}", libraryEmpty:"작업 없음", libraryExport:"출력 ({count}개)", noticeClose:"안내 닫기", batchSavedFormat:"저장된 형식", batchZip:"ZIP 다운로드", batchReady:"준비된 작업 {count}개 · {pages}페이지 · 오류 {failed}개", batchRenamed:"동일한 파일명 {count}개에 번호 추가", batchPreparing:"작업 확인 중 {done}/{total}…", batchFinished:"폴더 저장 {folder}파일 · ZIP 다운로드 요청 {archive}파일 · 오류 {failed}개", batchProgress:"처리 {done}/{total}파일", batchStop:"현재 파일 후 중지", batchStopping:"중지 중…", batchPages:"페이지", batchState_pending:"확인 중", batchState_ready:"준비 완료", batchState_running:"출력 중", batchState_done:"완료", batchState_error:"오류", batchState_stopped:"중지", batchMissingPaper:"이 JSON이 참조하는 용지 이미지·메모를 찾을 수 없습니다. 용지 이미지를 포함해 작업을 다시 저장하세요.", batchChanged:"준비 후 페이지 수가 달라졌습니다.", batchFolderCollision:"새 출력 폴더를 만들지 못했습니다.", batchPartial:"{count}파일 처리 완료", batchArchiveFailed:"ZIP 다운로드 실패: {error}", batchZipLimit:"ZIP32의 용량 또는 파일 수 한도를 넘습니다. 폴더로 출력하거나 작업을 나눠 선택하세요.", batchRetryFailed:"미완료 작업 {count}개를 1페이지부터 다시 내보내기", outputStop:"현재 페이지 후 중지", cacheImagesOmitted:"브라우저 저장본에 이미지가 없습니다. 작업 폴더를 다시 읽으면 복원됩니다.", saveOmittedImagesWarn:"이미지 없는 브라우저 저장본입니다. 지금 저장하면 용지 이미지와 붙여 넣은 이미지가 빠집니다. 원본 파일에 덮어쓰면 원본 이미지도 사라집니다. 먼저 작업 폴더를 다시 읽어 주세요.", saveOmittedImagesProceed:"그림 없이 저장", psdSizeLimit:"PSD 한 장이 형식의 한도(파일 2GB · 한 변 30000px)를 넘습니다. 용지 이미지가 {width} × {height} px 입니다 — 해상도를 낮추거나 PNG·JPG로 출력하세요.", batchCachedNoImages:"브라우저 저장본에 이미지가 없습니다. 작업 폴더를 다시 읽은 뒤 출력하세요."
       },
       zh: {
-        resizeSidebar:"侧栏宽度", resizeRightPanel:"对白・摄影栏宽度", updateHistory:"更新记录", feedbackTarget:"发送反馈", memoColors:"画笔颜色", colorBlack:"黑色", colorRed:"红色", colorBlue:"蓝色", colorGreen:"绿色", colorYellow:"黄色", previewZoom:"预览缩放", zoomReset:"重置缩放", zoomOut:"缩小", zoomIn:"放大", memoOverlay:"手绘备注", editHeaderText:"点击编辑表头", durationStepper:"时长", speakerSuffix:"说话人后缀", editSpeakerSuffix:"点击：名称・后缀", editSpeakerText:"点击：名称・后缀", editSheetText:"编辑摄影表文字", clickEdit:"点击编辑", editCelLabel:"点击编辑图层名称", editTextMark:"点击：编辑・Shift+点击/长按：符号", editMarkMove:"点击：编辑・Shift+点击/长按：符号・拖动：移动", toggleDotText:"点击：切换中间画标记・Shift+点击/长按：文字", cameraLine:"摄影指示", leftSide:"左", rightSide:"右", mainSide:"全表", drawingColumns:"动画栏", boldText:"粗体", boxedText:"边框", textMemoLabel:"文本备注", shortcutLabel:"快捷键", supportDonate:"支持", mouthRole0:"闭口", mouthRole1:"半开口", mouthRole2:"开口", mouthRole3:"露齿", mouthRole4:"O口型", mouthRole5:"U口型", mouthRole6:"其他",
+        resizeSidebar:"侧栏宽度", resizeRightPanel:"对白・摄影栏宽度", updateHistory:"更新记录", feedbackTarget:"发送反馈", memoColors:"画笔颜色", colorBlack:"黑色", colorRed:"红色", colorBlue:"蓝色", colorGreen:"绿色", colorYellow:"黄色", previewZoom:"预览缩放", zoomReset:"重置缩放", zoomOut:"缩小", zoomIn:"放大", memoOverlay:"手绘备注", editHeaderText:"点击编辑表头", durationStepper:"时长", speakerSuffix:"说话人后缀", editSpeakerText:"点击：名称・后缀", editSheetText:"编辑摄影表文字", clickEdit:"点击编辑", editMove:"点击编辑，拖动移动", editMarkMove:"点击：编辑・Shift+点击/长按：符号・拖动：移动", toggleDotText:"点击：切换中间画标记・Shift+点击/长按：文字", cameraLine:"摄影指示", leftSide:"左", rightSide:"右", cameraOverlap:"摄影指示重叠", sharedCutHint:"Cut.no 用逗号分隔镜头号。点击其他编号可移动圆圈。", drawingColumns:"动画栏", boldText:"粗体", boxedText:"边框", textMemoLabel:"文本备注", shortcutLabel:"快捷键", supportDonate:"支持", mouthRole0:"闭口", mouthRole1:"半开口", mouthRole2:"开口", mouthRole3:"露齿", mouthRole4:"O口型", mouthRole5:"U口型", mouthRole6:"其他",
         languageLabel:'语言', headerCardTitle:'表头', episodeLabel:'集数', titleLabel:'标题', cutNoLabel:'镜头编号', secondsLabel:"时长（秒）", framesLabel:"时长（帧）", authorLabel:'姓名', pageLabel:'页码',
         drawingCountTitle:"动画张数", drawingCountChip:"动画 {n}张", drawingCountCell:"图层", drawingCountNumbered:"编号指定", drawingCountInbetweens:"中间画", drawingCountTotal:"合计", drawingCountPending:"需确认", drawingCountDisplay:"显示", drawingCountOff:"不显示", drawingCountBottom:"表头右下", drawingCountTop:"表头右上", drawingCountCsv:"保存CSV", drawingCountText:"保存文本", drawingCountClose:"关闭", drawingCountHint:"重复使用和循环只计一次 · 临时排布需确认", drawingCountWork:"作品", drawingCountEpisode:"集数", drawingCountCut:"镜头", cutFolderTitle:"镜头文件夹核对", cutFolderOpened:"已打开的摄影表", cutFolderNone:"无", cutFolderReading:"正在读取文件夹…", cutFolderPartial:"只读取了前 5,000 个文件。", cutFolderPaperOnly:"只打开了纸张图像，因此未核对画稿编号。", cutFolderNoSheet:"未找到摄影表文件，因此未核对画稿编号。", cutFolderSheetCount:"摄影表", cutFolderFileCount:"文件", cutFolderSheetOnly:"摄影表有、文件没有", cutFolderFileOnly:"只有文件、摄影表没有", cutFolderGaps:"缺失的文件编号", cutFolderUnresolved:"没有编号的画稿文件", cutFolderUnmapped:"摄影表中没有的名称", cutFolderPlates:"BG・BOOK", cutFolderReferences:"参考・指南", cutFolderOther:"其他文件", cutFolderCopy:"复制", cutFolderChoose:"选择摄影表文件", cutFolderCancel:"取消", cutFolderOneOnly:"请一次只拖入一个镜头文件夹。",
-        originalCellTitle:'表格输入', appSettingsTitle:'设置', serifuModeBtn:'口型表', serifuModeTitle:'口型表：拖动选择范围，右键点击范围打开口型表', cellPlacementTitle:'列排列', cellPlacement_letter:'按列名对齐', cellPlacement_source:'文件顺序', cellPlacement_alpha:'按字母排序', sheetToolsTitle:'编辑工具', shakuEditBtn:'时长编辑', shakuEditHint:'拖动蓝线', celTransferBtn:'图层转移', celTransferTitle:'图层转移：从转出图层拖到接收图层。右键点击箭头可更改或删除', celTransferHint:'从转出图层拖到接收图层', celTransferWhole:'清空：全部转移（加入×）', celTransferPart:'保留：只分出一部分', celTransferDelete:'删除', 'celTransferNo_same-column':'请选择其他图层', 'celTransferNo_unknown-column':'请选择图层列', 'celTransferNo_ambiguous-column':'有两个同名图层', 'celTransferNo_frame-out-of-range':'不能放在第一格', 'celTransferNo_nothing-to-send':'前一格没有可转出的画', 'celTransferNo_target-not-drawing':'请指向中间画标记或编号', 'celTransferNo_no-following-drawing':'此标记之后没有画', 'celTransferNo_duplicate-directive':'此图层在同一格已有转移指示', 'celTransferNo_sender-inbetween':'前一格是中间画标记，无法转出', 'celTransferNo_sender-continues':'该图层在此仍在动，只能分出一部分', shakuCutBtn:'切除', shakuStretchBtn:'延长', shakuFlashCut:'切除已应用', shakuFlashStretch:'延长已应用', dougaSheetCreate:'填充动画栏', dougaSheetRefresh:'重新填充动画栏', dougaSheetTitle:"根据画稿编号和中间画标记生成只读动画栏", cellTextScaleLabel:"文字", cellTextScaleTitle:"表格文字大小",
+        originalCellTitle:'表格输入', appSettingsTitle:'设置', serifuModeBtn:'口型表', serifuModeTitle:"点击对白或拖选图层格子，右键点击选区并选择「口型表」。", cellPlacementTitle:'列排列', cellPlacement_letter:'按列名对齐', cellPlacement_source:'文件顺序', cellPlacement_alpha:'按字母排序', sheetToolsTitle:'编辑工具', shakuEditBtn:'时长编辑', shakuEditHint:'拖动蓝线', celTransferBtn:'图层转移', celTransferTitle:'图层转移：从转出图层拖到接收图层。右键点击箭头可更改或删除', celTransferHint:'从转出图层拖到接收图层', celTransferWhole:'清空：全部转移（加入×）', celTransferPart:'保留：只分出一部分', celTransferDelete:'删除', 'celTransferNo_same-column':'请选择其他图层', 'celTransferNo_unknown-column':'请选择图层列', 'celTransferNo_ambiguous-column':'有两个同名图层', 'celTransferNo_frame-out-of-range':'不能放在第一格', 'celTransferNo_nothing-to-send':'前一格没有可转出的画', 'celTransferNo_target-not-drawing':'请指向中间画标记或编号', 'celTransferNo_no-following-drawing':'此标记之后没有画', 'celTransferNo_duplicate-directive':'此图层在同一格已有转移指示', 'celTransferNo_sender-inbetween':'前一格是中间画标记，无法转出', 'celTransferNo_sender-continues':'该图层在此仍在动，只能分出一部分', shakuCutBtn:'切除', shakuStretchBtn:'延长', shakuFlashCut:'切除已应用', shakuFlashStretch:'延长已应用', dougaSheetCreate:'填充动画栏', dougaSheetRefresh:'重新填充动画栏', dougaSheetTitle:"根据画稿编号和中间画标记生成只读动画栏", cellTextScaleLabel:"文字", cellTextScaleTitle:"表格文字大小",
         dialogBlocksTitle:'对白栏', dialogFormatLabel:"开始 | 结束 | 说话人 | 台词", cameraBlocksTitle:'摄影栏', cameraFormatLabel:"开始 | 结束 | 前标签 | 指示 | 后标签", examplesTitle:'写法',
         panelClose:'关闭', libraryDisconnect:'断开文件夹并清空列表', sheetPreviewTitle:"摄影表预览", chooseExportDirBtn:"输出位置", downloadAllBtn:"导出", memoModeBtn:'备注模式', cameraToMemoBtn:'写入备注栏', memoPenLabel:'笔', memoEraserLabel:'橡皮', memoRightClickNoticeL1:'在备注栏右键或长按', memoRightClickNoticeL2:'创建/编辑文本框', unifiedCurrentWork:"当前项目", unifiedSelection:"已选{count}个项目", unifiedExcluded:"不导出", unifiedStopped:"已停止{count}个", unifiedExportAction:"导出{count}个项目・共{pages}页", unifiedWorkList:"要导出的项目", unifiedSelectAll:"全选", unifiedAllOptions:"应用到全部导出项目", unifiedSavedDefaults:"未更改的选项保留各项目的保存设置。", unifiedMixed:"混合", unifiedResetOptions:"恢复保存设置", stageHeading:'阶段', stageAddSlotLabel:'添加阶段', stageCustomOption:'自定义…', stageRenameBtn:'重命名', stageDeleteBtn:'删除', stageDeleteLastHint:'无法删除最后一个阶段', hideNonCellCommandsLabel:"隐藏非图层指令", hideRightPanelBtn:'隐藏对白/摄影', showRightPanelBtn:'显示对白/摄影', settingsExportBtn:"保存项目", settingsFileBtn:"打开项目", settingsImportBtn:"项目文件夹", settingsRefreshBtn:'重新读取', textMemoApplyBtn:'应用', textMemoMenuAdd:'添加文本框', textMemoMenuDelete:'删除文本框', textMemoMenuEditMode:"移动/缩放文本框", textMemoMenuEditDone:"完成编辑", textMemoMenuAutoArrange:'自动排列文本框', textMemoMenuBigger:"文字放大", textMemoMenuSmaller:"文字缩小", memoLineLabel:"直线（Shift）", laneMenuNewDialog:"在此添加对白", laneMenuNewCamera:"在此添加摄影指示", laneMenuSpeaker:"编辑说话人", laneMenuDialogText:"编辑对白", laneMenuCameraText:"编辑指示", laneMenuStartLabel:"编辑起点名称", laneMenuEndLabel:"编辑终点名称", laneMenuTriangle:"▲ 三角", laneMenuDash:"- 横线", laneMenuDelete:"删除", speakerNameEdit:"名称", textMemoInitialHint:"右键或长按添加或编辑文本框", clearSheetDataBtn:'新建表格', hideSidebarBtn:'隐藏 UI', showSidebarBtn:'显示 UI', feedbackHeading:'反馈', feedbackFormLink:"反馈表单", feedbackPlaceholder:'错误报告或改进建议', feedbackHint:"请填写问题和复现步骤。应用版本和浏览器信息会自动附加。", feedbackSendBtn:'发送', feedbackEmpty:'请先输入内容。', feedbackSending:'发送中...', feedbackRequested:'已请求发送。确认收件前保留原文。', feedbackFailed:"发送失败。请使用反馈表单。", workPickerCurrent:"当前打开的项目", workPickerOpened:"已打开项目：{name}", workPickerNoMatch:"没有匹配的项目文件。", workPickerSearch:"搜索文件名或文件夹", outputPixels:"{width} × {height} px", lastOutputFile:"最后一个文件", firstOutputFile:"第一个文件", psdLayers:"PSD图层：备注 / Text Output（摄影表内容，含粘贴的图像） / 纸张格线 / 纸张图像 / 背景", reviewCaption:"输出预览", reviewRetry:"重新显示", layerNamesUnplaced:"未能放置的 BOOK 名签：{names}", reviewFailed:"无法显示预览：{error}", reviewLoading:"正在准备预览…", showOutputSettings:"显示导出设置", focusPreview:"放大查看", fitWidth:"适合宽度", fitPage:"适合整页", reviewNext:"下一页", reviewPrev:"上一页", reviewPage:"第{page} / {count}页", outputAction:"导出{count}页", outputSize:"图像尺寸", outputLocation:"输出位置", outputFormat:"文件格式", outputCellLabel:"图层名称", outputDuration:"秒数＋号", outputHeader:"表头", outputTemplate:"内置版式", outputContents:"导出内容", backToEdit:"返回编辑", reviewTitle:"预览并导出", globalRedo:"重做 (Ctrl/Cmd+Shift+Z / Ctrl/Cmd+Y)", globalUndo:"撤销 (Ctrl/Cmd+Z)", sheetHistory:"历史", outputReview:"输出预览", libraryTitle:"项目列表", libraryAdd:"添加JSON", librarySelect:"全选", libraryClear:"清除选择", librarySelected:"已选{count}项", librarySelectFile:"选择导出：{name}", libraryOpenFile:"打开：{name}", libraryEmpty:"暂无项目文件", libraryExport:"导出（{count}项）", noticeClose:"关闭通知", batchSavedFormat:"保存的格式", batchZip:"下载ZIP", batchReady:"已准备{count}个项目・{pages}页・{failed}个错误", batchRenamed:"已为{count}个同名文件添加编号", batchPreparing:"正在检查 {done}/{total}…", batchFinished:"文件夹{folder}个文件・已请求ZIP下载{archive}个文件・错误{failed}个", batchProgress:"已处理{done}/{total}个文件", batchStop:"当前文件后停止", batchStopping:"正在停止…", batchPages:"页", batchState_pending:"检查中", batchState_ready:"就绪", batchState_running:"导出中", batchState_done:"完成", batchState_error:"错误", batchState_stopped:"已停止", batchMissingPaper:"找不到此JSON引用的纸张图像或备注。请包含纸张图像重新保存项目。", batchChanged:"准备后页数发生变化。", batchFolderCollision:"无法创建新的导出文件夹。", batchPartial:"已处理{count}个文件", batchArchiveFailed:"ZIP下载失败：{error}", batchZipLimit:"超过ZIP32的大小或文件数限制。请导出到文件夹或减少所选项目。", batchRetryFailed:"从第一页重新导出未完成的{count}个项目", outputStop:"当前页后停止", cacheImagesOmitted:"浏览器缓存中没有图像。重新读取项目文件夹即可恢复。", saveOmittedImagesWarn:"此浏览器缓存不含图像。保存时将不包含纸张图像和粘贴图像；覆盖原文件会丢失原有图像。请先重新读取项目文件夹。", saveOmittedImagesProceed:"不含图像保存", psdSizeLimit:"单张 PSD 超过格式上限（每个文件 2GB・单边 30000px）。纸张图像为 {width} × {height} px — 请降低分辨率，或导出为 PNG、JPG。", batchCachedNoImages:"浏览器缓存中没有图像。请重新读取项目文件夹后再导出。"
       }
@@ -2826,13 +2793,16 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return value.replace(/Ctrl\/Cmd\+Shift\+/g, '⌘⇧').split('Ctrl/Cmd+').join('⌘');
     }
 
+    function renderUiLabels(root) {
+      root.querySelectorAll('[data-ui-text]').forEach(function(node){
+        node.textContent = getUiText(node.dataset.uiText);
+      });
+    }
+
     function renderUiTexts() {
       const doc = uiTexts[state.lang] || uiTexts.en;
       document.documentElement.lang = state.lang || 'en';
-      document.querySelectorAll('[data-ui-text]').forEach(function(node){
-        const key = node.getAttribute('data-ui-text');
-        if (doc[key] !== undefined) node.textContent = doc[key];
-      });
+      renderUiLabels(document);
       refreshSheetStageUI();
       document.querySelectorAll('[data-ui-title]').forEach(function(node){
         const key = node.getAttribute('data-ui-title');
@@ -3524,6 +3494,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1069", "Tips and help", ["Clarified where to drop CLIP files, what XDTS replaces, and how to select shared cuts and lip-sync ranges."]],
         ["ver1066", "Shared cuts", ["Type cut numbers separated by commas in the Cut.no box, such as 321,336,377, to list shared cuts. Click a number in the list to move the circle to it."]],
         ["ver1064", "Shared cuts", ["Sheets saved from MoArt projects with several cuts list the shared cut numbers in the Cut.no box and circle the sheet's own cut."]],
         ["ver1063", "Batch export", ["If a ZIP reaches its size limit, you can still download the files that fit. If the ZIP download request fails, you can export the affected projects again."]],
@@ -3718,6 +3689,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1069", "操作ガイド", ["CLIPのドロップ先、XDTSで置き換わる内容、兼用カットとセリフシートの範囲選択を案内します。"]],
         ["ver1066", "兼用カット", ["Cut.no欄に「321,336,377」のようにカンマで区切って入力すると、兼用するカット番号として並びます。並んだ番号をクリックすると丸がその番号に移ります。"]],
         ["ver1064", "兼用カット", ["複数カットを持つMoArtの原画から保存したシートは、Cut.no欄に兼用するカット番号を並べ、そのシートのカットを丸で囲みます。"]],
         ["ver1063", "一括書き出し", ["ZIPの容量上限に達しても、収まったファイルはダウンロードできます。ZIPのダウンロード要求に失敗した場合は、対象の作業をもう一度書き出せます。"]],
@@ -3912,6 +3884,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1069", "조작 안내", ["CLIP을 놓을 위치와 XDTS로 바뀌는 항목, 겸용 컷과 대사 시트 범위 선택 방법을 안내합니다."]],
         ["ver1066", "겸용 컷", ["Cut.no 칸에 「321,336,377」처럼 쉼표로 나눠 적으면 겸용하는 컷 번호로 나열됩니다. 나열된 번호를 누르면 동그라미가 그 번호로 옮겨 갑니다."]],
         ["ver1064", "겸용 컷", ["컷이 여러 개인 MoArt 원화에서 저장한 시트는 Cut.no 칸에 겸용하는 컷 번호를 나열하고 그 시트의 컷에 동그라미를 칩니다."]],
         ["ver1063", "일괄 내보내기", ["ZIP 용량 한도에 이르면 그때까지 담은 파일을 받을 수 있습니다. ZIP 다운로드 요청에 실패하면 해당 작업을 다시 내보낼 수 있습니다."]],
@@ -4106,6 +4079,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1069", "操作提示", ["说明了 CLIP 拖放位置、XDTS 替换内容、兼用镜头及口型表范围的选择方法。"]],
         ["ver1066", "兼用镜头", ["在 Cut.no 栏输入用逗号分隔的编号（如 321,336,377），即可列出兼用的镜头编号。点击列表中的编号，圆圈会移到该编号。"]],
         ["ver1064", "兼用镜头", ["从包含多个镜头的 MoArt 原画保存的摄影表，会在 Cut.no 栏列出兼用的镜头编号，并圈出该表所属的镜头。"]],
         ["ver1063", "批量导出", ["达到 ZIP 容量上限时，仍可下载已打包的文件。如果 ZIP 下载请求失败，可以重新导出受影响的项目。"]],
@@ -4936,7 +4910,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     };
 
     const visibleUpdateLogDocs = {};
-    Object.keys(UPDATE_LOG_DOCS).forEach(function(lang){
+    Object.keys(updateLogRecentDocs).forEach(function(lang){
       const recentEntries = updateLogRecentDocs[lang] || updateLogRecentDocs.en;
       const past = updateLogPastSummaryDocs[lang] || updateLogPastSummaryDocs.en;
       const titleOnly = updateLogTitleOnlyDocs[lang] || updateLogTitleOnlyDocs.en;
@@ -4946,22 +4920,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           + makeUpdateLogTitleOnly(titleOnly.title, titleOnly.items || [])
           + makeUpdateLogSummary(past.title, past.items || []);
     });
-    function getUpdateLogDoc() {
-      return UPDATE_LOG_DOCS[state.lang] || UPDATE_LOG_DOCS.en;
-    }
-
     function renderUpdateLog() {
-      const doc = getUpdateLogDoc();
-      if (updateLogTitleEl) updateLogTitleEl.textContent = doc.title || 'Update History';
-      if (updateLogContentEl) updateLogContentEl.innerHTML = visibleUpdateLogDocs[state.lang] || visibleUpdateLogDocs.en || '';
-      if (appTitleEl) {
-        appTitleEl.setAttribute('title', doc.title || 'Update History');
-        appTitleEl.setAttribute('aria-label', doc.title || 'Update History');
-      }
-      if (updateLogCloseBtn) {
-        const closeLabel = state.lang === 'ja' ? '\u9589\u3058\u308b' : state.lang === 'ko' ? '\ub2eb\uae30' : state.lang === 'zh' ? '\u5173\u95ed' : 'Close';
-        updateLogCloseBtn.setAttribute('aria-label', closeLabel);
-      }
+      updateLogContentEl.innerHTML = visibleUpdateLogDocs[state.lang] || visibleUpdateLogDocs.en;
     }
 
     const appDialogStack = [];
@@ -5104,10 +5064,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
              dropDialog:"Close the open dialog before importing",
              dropUnsupported:"Unsupported file type",
              title:"Drag and drop to import",
-             body:"Drop CSV, TVPP, CLIP files or paper images anywhere in the window. The file type is detected automatically; choose timelines and cels when prompted.",
-             note:"CSV / XDTS / TVPP / CLIP · Paper: JPG / PNG / PSD",
-             hintShort:"Drop files anywhere",
-             hint:"CSV / TVPP / CLIP / paper images: drop anywhere",
+             body:"Drop a .clip on Paper to import its image, or on the sheet preview to read cel timing. Choose timelines and cels when prompted.",
+             note:"Sheet: CSV / XDTS / TVPP / CLIP · Project: JSON",
+             hintShort:"Drop files here",
+             hint:"Drop a sheet, project or paper image here",
              close:"Got it",
              never:"Do not show again" },
         ja:{ dropReady:"ここにドロップして読み込み",
@@ -5116,10 +5076,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
              dropDialog:"開いているウィンドウを閉じてからドロップしてください",
              dropUnsupported:"このファイル形式には対応していません",
              title:"ドラッグ＆ドロップで読み込み",
-             body:"CSV・TVPP・CLIPも用紙画像も、画面のどこにでもドロップするだけ。種類を自動で判別します。選択画面が出たら、読み込むタイムラインとセルを選んでください。",
-             note:"CSV / XDTS / TVPP / CLIP・用紙：JPG / PNG / PSD",
-             hintShort:"ファイルを画面どこでもドロップ",
-             hint:"CSV・TVPP・CLIP・用紙画像を画面のどこにでもドロップ",
+             body:"用紙欄に .clip をドロップすると用紙画像、シートのプレビューにドロップするとセルのタイミングを読み込みます。選択画面ではタイムラインとセルを選びます。",
+             note:"シート：CSV / XDTS / TVPP / CLIP・作業：JSON",
+             hintShort:"ここにドロップ",
+             hint:"シート・作業JSON・用紙画像をここにドロップ",
              close:"わかりました",
              never:"今後表示しない" },
         ko:{ dropReady:"여기에 놓으면 불러옵니다",
@@ -5128,10 +5088,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
              dropDialog:"열린 창을 닫은 뒤 놓아 주세요",
              dropUnsupported:"지원하지 않는 파일 형식입니다",
              title:"드래그 앤 드롭으로 불러오기",
-             body:"CSV·TVPP·CLIP 파일도 용지 이미지도 화면 어디에나 놓으면 종류를 자동으로 알아봅니다. 선택 창이 나오면 가져올 타임라인과 셀을 고르세요.",
-             note:"CSV / XDTS / TVPP / CLIP · 용지: JPG / PNG / PSD",
-             hintShort:"파일을 화면 어디에나 드롭",
-             hint:"CSV·TVPP·CLIP·용지 이미지를 화면 어디에나 드롭",
+             body:".clip을 용지 칸에 놓으면 용지 이미지로, 시트 미리보기에 놓으면 셀 배치로 읽습니다. 선택 창이 뜨면 타임라인과 셀을 고르세요.",
+             note:"시트 CSV / XDTS / TVPP / CLIP · 작업 JSON",
+             hintShort:"여기에 파일 놓기",
+             hint:"시트·작업 JSON·용지 이미지를 여기에 놓기",
              close:"알겠습니다",
              never:"다시 보지 않기" },
         zh:{ dropReady:"放到这里即可导入",
@@ -5140,15 +5100,19 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
              dropDialog:"请先关闭打开的对话框再拖放",
              dropUnsupported:"不支持此文件格式",
              title:"拖放即可导入",
-             body:"将 CSV、TVPP、CLIP 文件或纸张图像拖到窗口任意位置，即可自动识别类型。如果出现选择窗口，请选择要导入的时间轴和图层。",
-             note:"CSV / XDTS / TVPP / CLIP · 纸张：JPG / PNG / PSD",
-             hintShort:"文件可拖到窗口任意位置",
-             hint:"CSV、TVPP、CLIP 或纸张图像：拖到窗口任意位置",
+             body:"将 .clip 拖到纸张栏可导入纸张图像，拖到摄影表预览区可读取图层时间信息。出现选择窗口时请选择时间轴和图层。",
+             note:"摄影表：CSV / XDTS / TVPP / CLIP · 项目：JSON",
+             hintShort:"拖放文件到此处",
+             hint:"将摄影表、项目 JSON 或纸张图像拖到此处",
              close:"知道了",
              never:"不再显示" }
       };
       const doc = docs[state.lang] || docs.en;
       return doc[key] || docs.en[key] || key;
+    }
+
+    function dropFormatHint() {
+      return clipIntroText('note') + ' · ' + paperDropHint();
     }
 
     function openClipIntroNotice() {
@@ -5168,7 +5132,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       body.textContent = clipIntroText('body');
       const note = document.createElement('p');
       note.className = 'clip-intro-note';
-      note.textContent = clipIntroText('note');
+      note.textContent = dropFormatHint();
 
       const actions = document.createElement('div');
       actions.className = 'app-dialog-actions';
@@ -5251,56 +5215,56 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         title:"Quick Guide", dataTitle:"Data",
         data:"<ul><li>Sheets and images are processed in the browser. Save a project as an editable <code>_settei.json</code> file.</li><li>Usage reporting sends feature use, app version, language, browser and device details, region, city, time zone, errors and paper-layout measurements. If the paper template is not identified, its filename is also sent.</li><li>Sending feedback or opening its form sends your message, app version and browser details to Google Forms. Google Analytics and Ko-fi also connect to external services.</li></ul>",
         cats:[
-          { key:"basic", label:"Basics", html:"<div class=\"manual-step\"><span class=\"manual-step-no\">1</span>Import</div><ul><li><strong>Open project</strong> opens <code>.clip / .tvpp / .csv / .xdts</code> or a saved project JSON. Sheet files can also be dropped anywhere in the window.</li><li>To type: one cel column per line, <code>A: 1 n n dot n n 2</code>. Symbols are under <strong>How to write</strong> below Sheet Input.</li></ul><div class=\"manual-step\"><span class=\"manual-step-no\">2</span>Edit</div><ul><li>Click text in the preview to edit it. Cel names, the dialogue and camera areas and the memo area have a right-click menu (long-press on touch).</li></ul><div class=\"manual-step\"><span class=\"manual-step-no\">3</span>Export & save</div><ul><li><strong>Export</strong> makes PNG / JPG / PSD; <strong>Save project</strong> makes a JSON you can reopen and edit.</li></ul>" },
+          { key:"basic", label:"Basics", html:"<div class=\"manual-step\"><span class=\"manual-step-no\">1</span>Import</div><ul><li><strong>Open project</strong> opens <code>.clip / .tvpp / .csv / .xdts</code> or a saved project JSON.</li><li>To type: one cel column per line, <code>A: 1 n n dot n n 2</code>. Symbols are under <strong>How to write</strong> below Sheet Input.</li></ul><div class=\"manual-step\"><span class=\"manual-step-no\">2</span>Edit</div><ul><li>Click text in the preview to edit it. Cel names, the dialogue and camera areas and the memo area have a right-click menu (long-press on touch).</li></ul><div class=\"manual-step\"><span class=\"manual-step-no\">3</span>Export & save</div><ul><li><strong>Export</strong> makes PNG / JPG / PSD; <strong>Save project</strong> makes a JSON you can reopen and edit.</li></ul>" },
           { key:"input", label:"Sheet Input", html:"<ul><li><strong>Cel / BOOK settings</strong> also opens from a right-click on a cel name in the preview.</li><li><strong>Fill drawing columns</strong> builds read-only drawing columns from drawing numbers and inbetween marks. After editing cels, use <strong>Refill drawing columns</strong>.</li><li><strong>Restore original</strong> in the CLIP / TVPaint import window returns changed drawing names and numbers to the file’s values.</li></ul><details class=\"manual-tvp\"><summary>TVPaint panel (optional)</summary><p>Paste the <strong>AutoSheet TXT</strong> result into Sheet Input.</p><ul><li><strong>Instance Numbering</strong> — Renumber drawings in the current layer</li><li><strong>Type Name of All Instance</strong> — Edit drawing names together</li><li><strong>Toggle Image Mark</strong> — Toggle an inbetween mark (<code>dot</code>)</li><li><strong>AutoSheet TXT</strong> — Export the Mark In/Out range as text</li></ul><a class=\"manual-tvp-dl\" href=\"AutoSheet.tvpx\" download=\"AutoSheet.tvpx\"><svg class=\"ic-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 4v10m0 0 4-4m-4 4-4-4M5 18.5h14\"/></svg>Download the TVPaint panel (.tvpx)</a></details>" },
-          { key:"preview", label:"Preview", html:"<ul><li>Drag a cel cell to move the drawing; drag a cel name to reorder columns.</li><li>With <strong>Cel transfer</strong> on, drag from the sending cel to the receiving cel\u2019s inbetween mark or number. Right-click an arrow to switch between moving all and splitting off a part, or to delete it.</li><li>Right-click the dialogue or camera area to add or delete lines, edit speaker, instruction or labels, and switch camera keys between ▲ and a dash. Drag a span’s end to change its length.</li><li><strong>Stage</strong> + copies the current content into a new stage. Right-click a stage name to rename or delete it (the last stage cannot be deleted).</li><li>Touch: two-finger tap undoes; tap twice quickly to redo.</li></ul>" },
+          { key:"preview", label:"Preview", html:"<ul><li data-ui-text=\"sharedCutHint\"></li><li>Drag a cel cell to move the drawing; drag a cel name to reorder columns.</li><li>With <strong>Cel transfer</strong> on, drag from the sending cel to the receiving cel\u2019s inbetween mark or number. Right-click an arrow to switch between moving all and splitting off a part, or to delete it.</li><li>Right-click the dialogue or camera area to add or delete lines, edit speaker, instruction or labels, and switch camera keys between ▲ and a dash. Drag a span’s end to change its length.</li><li><strong>Stage</strong> + copies the current content into a new stage. Right-click a stage name to rename or delete it (the last stage cannot be deleted).</li><li>Touch: two-finger tap undoes; tap twice quickly to redo.</li></ul>" },
           { key:"memo", label:"Memo", html:"<ul><li>Tap the pen or eraser in use again, or long-press it, for size. In the pen window <strong>Straight line (Shift)</strong> draws straight lines; holding Shift flips that setting while you draw.</li></ul>" },
           { key:"memoArea", label:"Memo area", html:"<ul><li>Right-click the memo area and choose <strong>Add text box</strong>.</li><li><strong>Add to memo area</strong> in the camera area writes camera instructions into the memo area as text.</li></ul>" },
-          { key:"paper", label:"Paper", html:"<ul><li>Choose JPG / PNG / PSD / .clip in <strong>Paper</strong>. JPG / PNG / PSD dropped anywhere in the window are read as paper (.clip is read as a sheet).</li><li><strong>Auto Align</strong> fits the cells; <strong>Position</strong> adjusts them by hand; <strong>Reset</strong> returns cell positions to the default layout.</li><li>Without paper the built-in form is used.</li></ul>" },
+          { key:"paper", label:"Paper", html:"<ul><li data-clip-drop></li><li><strong>Auto Align</strong> fits the cells; <strong>Position</strong> adjusts them by hand; <strong>Reset</strong> returns cell positions to the default layout.</li><li>Without paper the built-in form is used.</li></ul>" },
           { key:"output", label:"Export & projects", html:"<ul><li>Choose a folder in <strong>Output folder</strong> to save there (supported browsers only); × returns to normal downloads.</li><li><strong>Project library</strong>: projects gathered with <strong>Project folder</strong> or <strong>Add JSON</strong> open by clicking the filename; checked ones export together. Reload rescans the folder; × beside the folder name disconnects it and empties the list (files are untouched).</li></ul>" },
-          { key:"serifu", label:"Lip-sync sheet", html:"<ul><li>Turn on <strong>Lip-sync sheet</strong> and click a dialogue line to select its range; right-click it to open the settings at once. You can also drag over cel cells to select a range and right-click it.</li><li>It places cel numbers to match mouth shapes. Applying changes the drawing entries in the range.</li></ul>" },
+          { key:"serifu", label:"Lip-sync sheet", html:"<ul><li data-ui-text=\"serifuModeTitle\"></li><li>On touchscreens, press and hold instead of right-clicking.</li><li>It places cel numbers to match mouth shapes. Applying changes the drawing entries in the range.</li></ul>" },
         ]
       },
       ja: {
         title:"使い方", dataTitle:"データ",
         data:"<ul><li>シートと画像はブラウザーで処理。編集用データは<code>_settei.json</code>に保存。</li><li>利用状況として機能の使用、アプリの版・言語、ブラウザー・端末情報、地域・市区町村・時間帯、エラー、用紙の罫線情報を送信。用紙の種類を特定できない場合はファイル名も送信。</li><li>問い合わせの送信やフォームを開く操作では、入力文・アプリの版・ブラウザー情報をGoogle Formsへ送信。Google AnalyticsとKo-fiも外部サービスに接続。</li></ul>",
         cats:[
-          { key:"basic", label:"基本", html:"<div class=\"manual-step\"><span class=\"manual-step-no\">1</span>読み込み</div><ul><li><strong>作業を開く</strong>で<code>.clip / .tvpp / .csv / .xdts</code>か保存した作業JSONを開く。シートファイルは画面のどこにでもドロップできる。</li><li>直接書くときは1行に1列：<code>A: 1 n n dot n n 2</code>。記号はシート入力の下の<strong>書き方</strong>。</li></ul><div class=\"manual-step\"><span class=\"manual-step-no\">2</span>編集</div><ul><li>プレビューの文字を押して編集。セル名・セリフ欄・カメラ欄・メモ欄は右クリック（タッチは長押し）でメニュー。</li></ul><div class=\"manual-step\"><span class=\"manual-step-no\">3</span>書き出し・保存</div><ul><li><strong>書き出し</strong>はPNG / JPG / PSD、<strong>作業を保存</strong>は開き直して編集できるJSON。</li></ul>" },
+          { key:"basic", label:"基本", html:"<div class=\"manual-step\"><span class=\"manual-step-no\">1</span>読み込み</div><ul><li><strong>作業を開く</strong>で<code>.clip / .tvpp / .csv / .xdts</code>か保存した作業JSONを開く。</li><li>直接書くときは1行に1列：<code>A: 1 n n dot n n 2</code>。記号はシート入力の下の<strong>書き方</strong>。</li></ul><div class=\"manual-step\"><span class=\"manual-step-no\">2</span>編集</div><ul><li>プレビューの文字を押して編集。セル名・セリフ欄・カメラ欄・メモ欄は右クリック（タッチは長押し）でメニュー。</li></ul><div class=\"manual-step\"><span class=\"manual-step-no\">3</span>書き出し・保存</div><ul><li><strong>書き出し</strong>はPNG / JPG / PSD、<strong>作業を保存</strong>は開き直して編集できるJSON。</li></ul>" },
           { key:"input", label:"シート入力", html:"<ul><li><strong>セル・BOOK設定</strong>はプレビューのセル名を右クリックしても開く。</li><li><strong>動画欄を作成</strong>は絵番号・中割記号から読み取り専用の動画欄を作る。セルを直したら<strong>動画欄を更新</strong>。</li><li>CLIP・TVPaint読み込み窓の<strong>元に戻す</strong>は、変えた絵の名前・番号をファイルの元の値に戻す。</li></ul><details class=\"manual-tvp\"><summary>TVPaintパネル（任意）</summary><p><strong>AutoSheet TXT</strong>の結果をシート入力に貼り付け。</p><ul><li><strong>Instance Numbering</strong> — 現在のレイヤーの絵に番号を振り直す</li><li><strong>Type Name of All Instance</strong> — 絵の名前をまとめて編集</li><li><strong>Toggle Image Mark</strong> — 中割記号（<code>dot</code>）を切り替え</li><li><strong>AutoSheet TXT</strong> — Mark In/Outの範囲をテキストに書き出す</li></ul><a class=\"manual-tvp-dl\" href=\"AutoSheet.tvpx\" download=\"AutoSheet.tvpx\"><svg class=\"ic-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 4v10m0 0 4-4m-4 4-4-4M5 18.5h14\"/></svg>TVPaint用パネルをダウンロード（.tvpx）</a></details>" },
-          { key:"preview", label:"プレビュー", html:"<ul><li>セルの枠をドラッグすると絵の位置、セル名をドラッグすると列の順番が変わる。</li><li><strong>セル移動</strong>をオンにして、送るセルから受けるセルの中割記号か番号へドラッグ。矢印を右クリック：すべて移す・一部だけ分けるの切り替え、削除。</li><li>セリフ欄・カメラ欄を右クリック：行の追加・削除、話者・指示・前後ラベルの編集、カメラの▲／横線。区間の端をドラッグすると長さが変わる。</li><li><strong>段階</strong>の＋は今の内容を複製して新しい段階を作る。段階名を右クリックで名前変更・削除（最後の段階は消せない）。</li><li>タッチ：2本指タップで元に戻す、素早く2回タップでやり直し。</li></ul>" },
+          { key:"preview", label:"プレビュー", html:"<ul><li data-ui-text=\"sharedCutHint\"></li><li>セルの枠をドラッグすると絵の位置、セル名をドラッグすると列の順番が変わる。</li><li><strong>セル移動</strong>をオンにして、送るセルから受けるセルの中割記号か番号へドラッグ。矢印を右クリック：すべて移す・一部だけ分けるの切り替え、削除。</li><li>セリフ欄・カメラ欄を右クリック：行の追加・削除、話者・指示・前後ラベルの編集、カメラの▲／横線。区間の端をドラッグすると長さが変わる。</li><li><strong>段階</strong>の＋は今の内容を複製して新しい段階を作る。段階名を右クリックで名前変更・削除（最後の段階は消せない）。</li><li>タッチ：2本指タップで元に戻す、素早く2回タップでやり直し。</li></ul>" },
           { key:"memo", label:"メモモード", html:"<ul><li>使用中のペン・消しゴムをもう一度押すか長押しすると太さ・サイズの窓が開く。ペン窓の<strong>直線（Shift）</strong>で直線、Shiftは押している間この設定を反転する。</li></ul>" },
           { key:"memoArea", label:"メモ欄", html:"<ul><li>メモ欄を右クリックして<strong>テキスト枠を追加</strong>。</li><li>カメラ欄の<strong>メモ欄に反映</strong>はカメラ指示をメモ欄に文字で入れる。</li></ul>" },
-          { key:"paper", label:"用紙", html:"<ul><li><strong>用紙</strong>でJPG / PNG / PSD / .clipを選ぶ。JPG / PNG / PSDは画面のどこにドロップしても用紙として読む（.clipはシートとして読む）。</li><li><strong>自動整列</strong>で枠を合わせ、<strong>位置編集</strong>で手直し。<strong>初期化</strong>は枠の位置を既定の配置に戻す。</li><li>用紙を入れなければ内蔵の様式を使う。</li></ul>" },
+          { key:"paper", label:"用紙", html:"<ul><li data-clip-drop></li><li><strong>自動整列</strong>で枠を合わせ、<strong>位置編集</strong>で手直し。<strong>初期化</strong>は枠の位置を既定の配置に戻す。</li><li>用紙を入れなければ内蔵の様式を使う。</li></ul>" },
           { key:"output", label:"書き出し・作業", html:"<ul><li><strong>出力先</strong>でフォルダーを選ぶとそこに保存（対応ブラウザーのみ）。×で既定のダウンロードに戻る。</li><li><strong>作業一覧</strong>：<strong>作業フォルダー</strong>か<strong>JSON追加</strong>で集めた作業はファイル名を押して開き、チェックするとまとめて書き出す。再読込でフォルダーを読み直し、フォルダー名の横の×で接続を解除して一覧を空にする（ファイルはそのまま）。</li></ul>" },
-          { key:"serifu", label:"セリフシート", html:"<ul><li><strong>セリフシート</strong>をオンにしてセリフ欄を押すとそのセリフの範囲を選び、右クリックですぐ設定が開く。セルの枠をドラッグして範囲を選んでから右クリックしてもよい。</li><li>口の形に合わせてセル番号を並べる。適用すると範囲内の絵の指定が変わる。</li></ul>" },
+          { key:"serifu", label:"セリフシート", html:"<ul><li data-ui-text=\"serifuModeTitle\"></li><li>タッチ操作では右クリックの代わりに長押しします。</li><li>口の形に合わせてセル番号を並べる。適用すると範囲内の絵の指定が変わる。</li></ul>" },
         ]
       },
       ko: {
         title:"사용법", dataTitle:"데이터",
         data:"<ul><li>시트와 이미지는 브라우저에서 처리합니다. 편집용 작업은 <code>_settei.json</code>으로 저장합니다.</li><li>사용 기능, 앱 버전·언어, 브라우저·기기 정보, 지역·도시·시간대, 오류, 용지 괘선 정보를 사용 통계로 보냅니다. 용지 종류를 판별하지 못하면 파일명도 보냅니다.</li><li>문의 전송이나 문의 양식을 열 때는 입력한 글·앱 버전·브라우저 정보를 Google Forms로 보냅니다. Google Analytics와 Ko-fi도 외부 서비스에 연결합니다.</li></ul>",
         cats:[
-          { key:"basic", label:"기본", html:"<div class=\"manual-step\"><span class=\"manual-step-no\">1</span>불러오기</div><ul><li><strong>작업 열기</strong>로 <code>.clip / .tvpp / .csv / .xdts</code>나 저장한 작업 JSON을 엽니다. 시트 파일은 화면 어디에나 놓아도 됩니다.</li><li>직접 쓸 때는 한 줄에 셀 한 열: <code>A: 1 n n dot n n 2</code>. 기호는 시트 입력 아래 <strong>쓰는 법</strong>.</li></ul><div class=\"manual-step\"><span class=\"manual-step-no\">2</span>편집</div><ul><li>미리보기의 글자를 눌러 편집합니다. 셀 이름·대사란·카메라란·메모란은 우클릭(터치는 길게 누르기)하면 메뉴가 뜹니다.</li></ul><div class=\"manual-step\"><span class=\"manual-step-no\">3</span>출력·저장</div><ul><li><strong>출력</strong>은 PNG / JPG / PSD, <strong>작업 저장</strong>은 다시 열어 편집할 JSON입니다.</li></ul>" },
+          { key:"basic", label:"기본", html:"<div class=\"manual-step\"><span class=\"manual-step-no\">1</span>불러오기</div><ul><li><strong>작업 열기</strong>로 <code>.clip / .tvpp / .csv / .xdts</code>나 저장한 작업 JSON을 엽니다.</li><li>직접 쓸 때는 한 줄에 셀 한 열: <code>A: 1 n n dot n n 2</code>. 기호는 시트 입력 아래 <strong>쓰는 법</strong>.</li></ul><div class=\"manual-step\"><span class=\"manual-step-no\">2</span>편집</div><ul><li>미리보기의 글자를 눌러 편집합니다. 셀 이름·대사란·카메라란·메모란은 우클릭(터치는 길게 누르기)하면 메뉴가 뜹니다.</li></ul><div class=\"manual-step\"><span class=\"manual-step-no\">3</span>출력·저장</div><ul><li><strong>출력</strong>은 PNG / JPG / PSD, <strong>작업 저장</strong>은 다시 열어 편집할 JSON입니다.</li></ul>" },
           { key:"input", label:"시트 입력", html:"<ul><li><strong>셀 · BOOK 설정</strong>은 미리보기의 셀 이름을 우클릭해도 열립니다.</li><li><strong>동화란 채우기</strong>는 그림 번호·동화 기호로 읽기 전용 동화란을 만듭니다. 셀을 고친 뒤에는 <strong>동화란 다시 채우기</strong>.</li><li>CLIP·TVPaint 가져오기 창의 <strong>원본 복원</strong>은 바꾼 그림 이름·번호를 파일의 원래 값으로 돌립니다.</li></ul><details class=\"manual-tvp\"><summary>TVPaint 패널(선택)</summary><p><strong>AutoSheet TXT</strong> 결과를 시트 입력에 붙여 넣기</p><ul><li><strong>Instance Numbering</strong> — 현재 레이어의 그림에 번호 다시 매기기</li><li><strong>Type Name of All Instance</strong> — 그림 이름 한꺼번에 편집</li><li><strong>Toggle Image Mark</strong> — 동화 기호(<code>dot</code>) 켜기·끄기</li><li><strong>AutoSheet TXT</strong> — Mark In/Out 범위를 텍스트로 내보내기</li></ul><a class=\"manual-tvp-dl\" href=\"AutoSheet.tvpx\" download=\"AutoSheet.tvpx\"><svg class=\"ic-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 4v10m0 0 4-4m-4 4-4-4M5 18.5h14\"/></svg>TVPaint용 패널 다운로드 (.tvpx)</a></details>" },
-          { key:"preview", label:"미리보기", html:"<ul><li>셀 칸을 끌면 그림 위치를, 셀 이름을 끌면 열 순서를 바꿉니다.</li><li><strong>셀 이관</strong>을 켜고 보내는 셀에서 받는 셀의 동화 기호나 번호로 끕니다. 화살표를 우클릭: 전부 넘김·일부만 떼어냄 전환, 지우기.</li><li>대사란·카메라란을 우클릭: 줄 추가·삭제, 화자·지시·앞뒤 이름 편집, 카메라 ▲/가로선. 구간 끝을 끌면 길이가 바뀝니다.</li><li><strong>단계</strong>의 ＋는 현재 내용을 복사해 새 단계를 만듭니다. 단계 이름을 우클릭하면 이름 변경·삭제(마지막 단계는 지울 수 없음).</li><li>터치: 두 손가락 탭으로 되돌리고, 빠르게 두 번 탭하면 다시 실행합니다.</li></ul>" },
+          { key:"preview", label:"미리보기", html:"<ul><li data-ui-text=\"sharedCutHint\"></li><li>셀 칸을 끌면 그림 위치를, 셀 이름을 끌면 열 순서를 바꿉니다.</li><li><strong>셀 이관</strong>을 켜고 보내는 셀에서 받는 셀의 동화 기호나 번호로 끕니다. 화살표를 우클릭: 전부 넘김·일부만 떼어냄 전환, 지우기.</li><li>대사란·카메라란을 우클릭: 줄 추가·삭제, 화자·지시·앞뒤 이름 편집, 카메라 ▲/가로선. 구간 끝을 끌면 길이가 바뀝니다.</li><li><strong>단계</strong>의 ＋는 현재 내용을 복사해 새 단계를 만듭니다. 단계 이름을 우클릭하면 이름 변경·삭제(마지막 단계는 지울 수 없음).</li><li>터치: 두 손가락 탭으로 되돌리고, 빠르게 두 번 탭하면 다시 실행합니다.</li></ul>" },
           { key:"memo", label:"메모 모드", html:"<ul><li>쓰고 있는 펜·지우개를 다시 누르거나 길게 누르면 굵기·크기 창이 열립니다. 펜 창의 <strong>직선 (Shift)</strong>을 켜면 직선, Shift는 누르는 동안 이 설정을 반대로 바꿉니다.</li></ul>" },
           { key:"memoArea", label:"메모란", html:"<ul><li>메모란을 우클릭해 <strong>텍스트 박스 추가</strong>.</li><li>카메라란의 <strong>메모란에 반영</strong>은 카메라 지시를 메모란에 글로 넣습니다.</li></ul>" },
-          { key:"paper", label:"용지", html:"<ul><li><strong>용지</strong>에서 JPG / PNG / PSD / .clip을 고릅니다. JPG / PNG / PSD는 화면 어디에 놓아도 용지로 읽습니다(.clip은 시트로 읽음).</li><li><strong>자동 정렬</strong>로 칸을 맞추고 <strong>위치 편집</strong>으로 직접 조정합니다. <strong>초기화</strong>는 칸 위치를 기본 배치로 돌립니다.</li><li>용지를 넣지 않으면 내장 양식을 씁니다.</li></ul>" },
+          { key:"paper", label:"용지", html:"<ul><li data-clip-drop></li><li><strong>자동 정렬</strong>로 칸을 맞추고 <strong>위치 편집</strong>으로 직접 조정합니다. <strong>초기화</strong>는 칸 위치를 기본 배치로 돌립니다.</li><li>용지를 넣지 않으면 내장 양식을 씁니다.</li></ul>" },
           { key:"output", label:"출력·작업", html:"<ul><li><strong>출력 위치</strong>에서 폴더를 고르면 그곳에 저장합니다(지원 브라우저만). ×는 기본 다운로드로 돌립니다.</li><li><strong>작업 목록</strong>: <strong>작업 폴더</strong>나 <strong>JSON 추가</strong>로 모은 작업은 파일명을 눌러 열고, 체크하면 함께 출력합니다. 새로고침은 폴더를 다시 읽고, 폴더 이름 옆 ×는 연결을 끊고 목록을 비웁니다(파일은 그대로).</li></ul>" },
-          { key:"serifu", label:"대사 시트", html:"<ul><li><strong>대사 시트</strong>를 켜고 대사란을 누르면 그 대사의 범위가 선택되고, 우클릭하면 바로 설정이 열립니다. 셀 칸을 끌어 범위를 고른 뒤 우클릭해도 됩니다.</li><li>입 모양에 맞춰 셀 번호를 배치합니다. 적용하면 범위 안의 그림 지정이 바뀝니다.</li></ul>" },
+          { key:"serifu", label:"대사 시트", html:"<ul><li data-ui-text=\"serifuModeTitle\"></li><li>터치 화면에서는 우클릭 대신 길게 누르세요.</li><li>입 모양에 맞춰 셀 번호를 배치합니다. 적용하면 범위 안의 그림 지정이 바뀝니다.</li></ul>" },
         ]
       },
       zh: {
         title:"使用说明", dataTitle:"数据",
         data:"<ul><li>摄影表和图像在浏览器中处理。可编辑的数据保存为<code>_settei.json</code>。</li><li>使用统计会发送所用功能、应用版本、语言、浏览器与设备信息、地区、城市、时区、错误及纸张格线信息。无法识别纸张类型时，也会发送文件名。</li><li>发送反馈或打开反馈表单时，会向Google Forms发送输入内容、应用版本和浏览器信息。Google Analytics和Ko-fi也会连接外部服务。</li></ul>",
         cats:[
-          { key:"basic", label:"基本", html:"<div class=\"manual-step\"><span class=\"manual-step-no\">1</span>导入</div><ul><li>用<strong>打开项目</strong>打开<code>.clip / .tvpp / .csv / .xdts</code>或保存的项目JSON。摄影表文件也可以拖到窗口任意位置。</li><li>直接输入时每行一层：<code>A: 1 n n dot n n 2</code>。符号见表格输入下方的<strong>写法</strong>。</li></ul><div class=\"manual-step\"><span class=\"manual-step-no\">2</span>编辑</div><ul><li>点击预览中的文字即可编辑。图层名、对白栏、摄影栏和备注栏可右键（触屏长按）打开菜单。</li></ul><div class=\"manual-step\"><span class=\"manual-step-no\">3</span>导出与保存</div><ul><li><strong>导出</strong>生成PNG / JPG / PSD，<strong>保存项目</strong>生成可再次打开编辑的JSON。</li></ul>" },
+          { key:"basic", label:"基本", html:"<div class=\"manual-step\"><span class=\"manual-step-no\">1</span>导入</div><ul><li>用<strong>打开项目</strong>打开<code>.clip / .tvpp / .csv / .xdts</code>或保存的项目JSON。</li><li>直接输入时每行一层：<code>A: 1 n n dot n n 2</code>。符号见表格输入下方的<strong>写法</strong>。</li></ul><div class=\"manual-step\"><span class=\"manual-step-no\">2</span>编辑</div><ul><li>点击预览中的文字即可编辑。图层名、对白栏、摄影栏和备注栏可右键（触屏长按）打开菜单。</li></ul><div class=\"manual-step\"><span class=\"manual-step-no\">3</span>导出与保存</div><ul><li><strong>导出</strong>生成PNG / JPG / PSD，<strong>保存项目</strong>生成可再次打开编辑的JSON。</li></ul>" },
           { key:"input", label:"表格输入", html:"<ul><li>在预览中右键图层名也能打开<strong>图层 / BOOK 设置</strong>。</li><li><strong>填充动画栏</strong>根据画稿编号和中间画标记生成只读的动画栏。修改图层后用<strong>重新填充动画栏</strong>。</li><li>CLIP·TVPaint导入窗口中的<strong>恢复原始</strong>会把改过的画稿名称和编号恢复为文件原值。</li></ul><details class=\"manual-tvp\"><summary>TVPaint面板（可选）</summary><p>将<strong>AutoSheet TXT</strong>的结果粘贴到表格输入。</p><ul><li><strong>Instance Numbering</strong> — 为当前图层的画稿重新编号</li><li><strong>Type Name of All Instance</strong> — 批量编辑画稿名称</li><li><strong>Toggle Image Mark</strong> — 切换中间画标记（<code>dot</code>）</li><li><strong>AutoSheet TXT</strong> — 将Mark In/Out范围导出为文本</li></ul><a class=\"manual-tvp-dl\" href=\"AutoSheet.tvpx\" download=\"AutoSheet.tvpx\"><svg class=\"ic-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 4v10m0 0 4-4m-4 4-4-4M5 18.5h14\"/></svg>下载 TVPaint 面板（.tvpx）</a></details>" },
-          { key:"preview", label:"预览", html:"<ul><li>拖动图层格子可移动画稿位置，拖动图层名可调整列顺序。</li><li>打开<strong>图层转移</strong>后，从转出图层拖到接收图层的中间画标记或编号。右键点击箭头：切换全部转移／只分出一部分，或删除。</li><li>右键对白栏或摄影栏：添加、删除行，编辑说话人、指示和前后标签，切换摄影机关键帧▲/横线。拖动区间末端可改变长度。</li><li><strong>阶段</strong>的＋会复制当前内容新建阶段。右键阶段名可改名或删除（最后一个阶段不能删除）。</li><li>触屏：双指轻点撤销，快速连点两次重做。</li></ul>" },
+          { key:"preview", label:"预览", html:"<ul><li data-ui-text=\"sharedCutHint\"></li><li>拖动图层格子可移动画稿位置，拖动图层名可调整列顺序。</li><li>打开<strong>图层转移</strong>后，从转出图层拖到接收图层的中间画标记或编号。右键点击箭头：切换全部转移／只分出一部分，或删除。</li><li>右键对白栏或摄影栏：添加、删除行，编辑说话人、指示和前后标签，切换摄影机关键帧▲/横线。拖动区间末端可改变长度。</li><li><strong>阶段</strong>的＋会复制当前内容新建阶段。右键阶段名可改名或删除（最后一个阶段不能删除）。</li><li>触屏：双指轻点撤销，快速连点两次重做。</li></ul>" },
           { key:"memo", label:"备注模式", html:"<ul><li>再按一次正在使用的笔或橡皮（或长按）可打开粗细窗口。笔窗口中的<strong>直线（Shift）</strong>画直线，按住Shift时会反转此设置。</li></ul>" },
           { key:"memoArea", label:"备注栏", html:"<ul><li>右键备注栏，选择<strong>添加文本框</strong>。</li><li>摄影栏的<strong>写入备注栏</strong>会把摄影机指示以文字写入备注栏。</li></ul>" },
-          { key:"paper", label:"纸张", html:"<ul><li>在<strong>纸张</strong>中选择JPG / PNG / PSD / .clip。JPG / PNG / PSD拖到窗口任意位置也会作为纸张读取（.clip作为表格读取）。</li><li><strong>自动对齐</strong>对齐格子，<strong>位置</strong>手动调整，<strong>重置</strong>把格子位置恢复为默认布局。</li><li>不放纸张时使用内置版式。</li></ul>" },
+          { key:"paper", label:"纸张", html:"<ul><li data-clip-drop></li><li><strong>自动对齐</strong>对齐格子，<strong>位置</strong>手动调整，<strong>重置</strong>把格子位置恢复为默认布局。</li><li>不放纸张时使用内置版式。</li></ul>" },
           { key:"output", label:"导出·项目", html:"<ul><li>在<strong>输出位置</strong>选择文件夹后保存到该处（仅支持的浏览器），×恢复为默认下载。</li><li><strong>项目列表</strong>：通过<strong>项目文件夹</strong>或<strong>添加JSON</strong>收集的项目，点击文件名打开，勾选后可一起导出。刷新会重新读取文件夹，文件夹名旁的×会断开并清空列表（文件不受影响）。</li></ul>" },
-          { key:"serifu", label:"口型表", html:"<ul><li>打开<strong>口型表</strong>后点击对白栏即选中该台词范围，右键直接打开设置。也可以拖过图层格子选择范围后右键。</li><li>按口型排列图画稿编号。应用后范围内的画稿指定会改变。</li></ul>" },
+          { key:"serifu", label:"口型表", html:"<ul><li data-ui-text=\"serifuModeTitle\"></li><li>触屏上可长按代替右键点击。</li><li>按口型排列画稿编号。应用后范围内的画稿指定会改变。</li></ul>" },
         ]
       },
     };
@@ -5329,7 +5293,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         cellColumns:'Key columns',
         inbetweenColumns:"Drawing columns",
         inbetweenColumnsHint:'0 = Same as key columns / -1 = Key columns − 1',
-        cellColumnsHint:'',
         psdMeta:function(memoCount){ return memoCount ? 'PSD paper loaded; separated memo layers: ' + memoCount : 'PSD layers composited to one raster paper layer'; },
         clipMeta:function(w, h){ return 'CLIP full-size composite ' + w + '×' + h + ' rasterized to ' + PAGE_W + '×' + PAGE_H; },
         rasterMeta:function(w, h){ return w + '×' + h + ' rasterized to ' + PAGE_W + '×' + PAGE_H; }
@@ -5357,7 +5320,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         cellColumns:'原画の欄数',
         inbetweenColumns:'動画の欄数',
         inbetweenColumnsHint:'0 = 原画の欄数と同じ / -1 = 原画の欄数 − 1',
-        cellColumnsHint:'',
         psdMeta:function(memoCount){ return memoCount ? 'PSD用紙を読込。分離メモレイヤー: ' + memoCount : 'PSDレイヤーを1枚の用紙ラスターレイヤーに合成'; },
         clipMeta:function(w, h){ return 'CLIPの原寸合成画像 ' + w + '×' + h + ' を ' + PAGE_W + '×' + PAGE_H + ' にラスタライズ'; },
         rasterMeta:function(w, h){ return w + '×' + h + ' を ' + PAGE_W + '×' + PAGE_H + ' にラスタライズ'; }
@@ -5385,7 +5347,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         cellColumns:'원화 칸 수',
         inbetweenColumns:'동화 칸 수',
         inbetweenColumnsHint:'0 = 원화 칸 수와 같음 / -1 = 원화 칸 수 − 1',
-        cellColumnsHint:'',
         psdMeta:function(memoCount){ return memoCount ? 'PSD 용지 로드. 분리된 메모 레이어: ' + memoCount : 'PSD 레이어를 한 장의 용지 래스터 레이어로 합성'; },
         clipMeta:function(w, h){ return 'CLIP 원본 크기 합성 이미지 ' + w + '×' + h + '를 ' + PAGE_W + '×' + PAGE_H + '로 래스터화'; },
         rasterMeta:function(w, h){ return w + '×' + h + '를 ' + PAGE_W + '×' + PAGE_H + '로 래스터화'; }
@@ -5413,7 +5374,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         cellColumns:'原画列数',
         inbetweenColumns:'动画列数',
         inbetweenColumnsHint:'0 = 与原画列数相同 / -1 = 原画列数 − 1',
-        cellColumnsHint:'',
         psdMeta:function(memoCount){ return memoCount ? 'PSD 纸张已载入；分离备注图层: ' + memoCount : 'PSD 图层已合成为单张纸张栅格层'; },
         clipMeta:function(w, h){ return 'CLIP 原尺寸合成图像 ' + w + '×' + h + ' 已栅格化为 ' + PAGE_W + '×' + PAGE_H; },
         rasterMeta:function(w, h){ return w + '×' + h + ' 已栅格化为 ' + PAGE_W + '×' + PAGE_H; }
@@ -5423,7 +5383,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     const shortcutTexts = {
       en: {
         title:'Shortcut Settings',
-        hint:'',
         none:'None', pressKey:'Press key', clear:'Clear', clearAll:'Clear All', suggested:'Use Defaults',
         labels:{ brushCycle:'Pen / Color Cycle', eraserToggle:'Eraser', sizeDown:"Smaller pen / eraser", sizeUp:"Larger pen / eraser", memoOff:"Memo off", undo:"Undo", redo:"Redo", zoomIn:"Zoom in", zoomOut:"Zoom out", prevPage:"Previous page", nextPage:"Next page" },
         desc:{
@@ -5433,7 +5392,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       },
       ja: {
         title:'ショートカット設定',
-        hint:'',
         none:'未設定', pressKey:'キー入力', clear:'解除', clearAll:'すべて解除', suggested:'初期値に戻す',
         labels:{ brushCycle:'ペン／色切替', eraserToggle:'消しゴム', sizeDown:"ペン・消しゴムを小さく", sizeUp:"ペン・消しゴムを大きく", memoOff:"メモモードを終了", undo:"元に戻す", redo:"やり直す", zoomIn:"拡大", zoomOut:"縮小", prevPage:"前のページ", nextPage:"次のページ" },
         desc:{
@@ -5443,7 +5401,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       },
       ko: {
         title:'단축키 설정',
-        hint:'',
         none:'미지정', pressKey:'키 입력', clear:'해제', clearAll:'전체 해제', suggested:'기본값으로',
         labels:{ brushCycle:'펜/색 전환', eraserToggle:'지우개', sizeDown:"펜·지우개 작게", sizeUp:"펜·지우개 크게", memoOff:"메모 모드 끄기", undo:"되돌리기", redo:"다시 실행", zoomIn:"확대", zoomOut:"축소", prevPage:"이전 페이지", nextPage:"다음 페이지" },
         desc:{
@@ -5453,7 +5410,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       },
       zh: {
         title:'快捷键设置',
-        hint:'',
         none:'未设置', pressKey:'按键', clear:'清除', clearAll:'全部清除', suggested:'恢复默认',
         labels:{ brushCycle:'笔/颜色切换', eraserToggle:'橡皮擦', sizeDown:"缩小画笔/橡皮擦", sizeUp:"放大画笔/橡皮擦", memoOff:"关闭备注模式", undo:"撤销", redo:"重做", zoomIn:"放大", zoomOut:"缩小", prevPage:"上一页", nextPage:"下一页" },
         desc:{
@@ -5477,6 +5433,9 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       }).join('');
       manualContentEl.innerHTML = '<div class="manual-cats" role="radiogroup" aria-label="' + doc.title + '">' + nav + '</div><div>' + current.html + '</div>'
         + '<details class="ui-fold manual-data"><summary class="fold-title">' + doc.dataTitle + '</summary>' + doc.data + '</details>';
+      renderUiLabels(manualContentEl);
+      const paper = manualContentEl.querySelector('[data-clip-drop]');
+      if (paper) paper.textContent = paperDropHint() + '. ' + clipIntroText('body');
     }
     function selectManualCategory(key, focus) {
       manualCategory = key;
@@ -5491,8 +5450,11 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     function renderShortcutTexts() {
       const doc = getShortcutTexts();
+      prevPageBtn.setAttribute('aria-label', doc.labels.prevPage);
+      nextPageBtn.setAttribute('aria-label', doc.labels.nextPage);
+      prevPageBtn.title = doc.labels.prevPage;
+      nextPageBtn.title = doc.labels.nextPage;
       if (shortcutSummaryTitleEl) shortcutSummaryTitleEl.textContent = doc.title;
-      if (shortcutSummaryHintEl) shortcutSummaryHintEl.textContent = doc.hint;
       shortcutLabelEls.forEach(function(el){
         const action = el.dataset.shortcutLabel;
         el.textContent = (doc.labels && doc.labels[action]) || action;
@@ -5512,7 +5474,9 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     function renderPaperLayoutTexts() {
       const doc = getPaperLayoutTexts();
-      if (paperImageInputLabelEl) paperImageInputLabelEl.textContent = clipSheetText('paperDrop');
+      paperImageInputLabelEl.textContent = clipSheetText('paperDrop');
+      document.getElementById('paperImageDropZone').title = paperDropHint();
+      document.querySelector('.paper-toolbar-group').setAttribute('aria-label', doc.toolbarTitle);
       if (paperToolbarTitleEl) {
         const paperTitle = doc.toolbarTitle || doc.title || 'Paper';
         paperToolbarTitleEl.querySelector('span').textContent = paperTitle;
@@ -6379,7 +6343,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const dropHint = document.getElementById('previewFileDropHint');
       dropHint.querySelector('.file-drop-hint-full').textContent = clipIntroText('hint');
       dropHint.querySelector('.file-drop-hint-short').textContent = clipIntroText('hintShort');
-      dropHint.title = clipIntroText('hint');
       refreshShortcutInputs();
       ['sheetInputHelp', 'dialogHelp', 'cameraHelp'].forEach(function(id){
         const box = document.getElementById(id);
@@ -6668,6 +6631,19 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return getLayoutBoxRect('header-' + field, baseRect);
     }
 
+    function setSvgHint(node, hint) {
+      if (currentSvgTarget !== svg) return;
+      const title = el('title', {}, hint);
+      if (node.localName === 'text') {
+        if (!node.parentNode) return;
+        const group = el('g');
+        node.replaceWith(group);
+        group.append(title, node);
+      } else {
+        node.prepend(title);
+      }
+    }
+
     function addHeaderInlineEditHit(field, box, editConfig, size, anchor, weight) {
       if (!field || !box || !editConfig || currentSvgTarget !== svg || !shouldDrawCurrentLayer()) return null;
       if (state.positionMode || state.memoMode || state.textMemoEditMode) return null;
@@ -6686,7 +6662,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       });
       hit.style.cursor = 'text';
       hit.setAttribute('data-inline-editable', 'true');
-      hit.setAttribute('title', getUiText('editHeaderText'));
+      setSvgHint(hit, getUiText(field === 'cutNo' ? 'sharedCutHint' : 'editHeaderText'));
       hit.addEventListener('click', function(event){
         if (state.suppressNextClick || event.shiftKey) return;
         openInlineTextEditor(hit, editConfig, event);
@@ -6743,6 +6719,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         if (no === current) return;
         const hit = el('rect', { x:centerOf(index).x - columnW / 2, y:centerOf(index).y - lineH / 2, width:columnW, height:lineH, fill:'transparent', 'pointer-events':'all' });
         hit.style.cursor = 'pointer';
+        setSvgHint(hit, getUiText('sharedCutHint'));
         hit.addEventListener('click', function(event){
           if (state.suppressNextClick || event.shiftKey) return;
           document.getElementById('cutNo').value = no;
@@ -12319,7 +12296,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       if (editConfig.laneMenu) attachContextAction(node, forwardToTimelineLaneMenu);
       node.style.cursor = 'pointer';
       node.setAttribute('data-inline-editable', 'true');
-      node.setAttribute('title', getUiText('editSpeakerSuffix'));
+      setSvgHint(node, getUiText('editSpeakerText'));
       node.addEventListener('click', function(event){
         if (state.suppressNextClick || event.shiftKey) return;
         openSpeakerSuffixMenu(node, editConfig.speakerSuffix, event, editConfig);
@@ -12393,7 +12370,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const hasSpeakerSuffixMenu = !!editConfig.speakerSuffix;
       node.style.cursor = hasSpeakerSuffixMenu ? 'pointer' : 'text';
       node.setAttribute('data-inline-editable', 'true');
-      node.setAttribute('title', getUiText(hasSpeakerSuffixMenu ? 'editSpeakerText' : 'clickEdit'));
+      setSvgHint(node, node.getAttribute('aria-label') || getUiText(hasSpeakerSuffixMenu ? 'editSpeakerText' : 'clickEdit'));
       node.addEventListener('click', function(event){
         if (state.suppressNextClick) return;
         if (hasSpeakerSuffixMenu && !event.shiftKey) {
@@ -12423,7 +12400,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       markCellFrameHit(hit);
       prepareTouchDragHit(hit);
       hit.setAttribute('data-inline-editable', 'shift-only');
-      hit.setAttribute('title', getUiText('editCelLabel'));
+      setSvgHint(hit, getUiText('clickEdit'));
       hit.addEventListener('click', function(event){
         if (state.suppressNextClick || event.shiftKey) return;
         event.preventDefault();
@@ -12469,17 +12446,13 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       markCellFrameHit(hit);
       prepareTouchDragHit(hit);
       hit.setAttribute('data-inline-editable', 'shift-only');
-      hit.setAttribute('title', options.title || getUiText('editTextMark'));
-      const contextAction = typeof options.onShiftClick === 'function' ? options.onShiftClick : options.onClick;
-      attachContextAction(hit, contextAction);
+      setSvgHint(hit, getUiText(options.onClick ? 'editMarkMove' : 'editMove'));
+      if (options.onClick) attachContextAction(hit, options.onClick);
       if (options.dragRange) attachCellLongPressDrag(hit, entry, absFrame, options.dragRange, options.dragOptions || {});
       hit.addEventListener('click', function(event){
         if (state.suppressNextClick) return;
         if (event.shiftKey) {
-          const shiftAction = typeof options.onShiftClick === 'function' ? options.onShiftClick : options.onClick;
-          if (typeof shiftAction === 'function') {
-            if (shiftAction(event) !== false) return;
-          }
+          if (options.onClick && options.onClick(event) !== false) return;
           event.preventDefault();
           event.stopPropagation();
           if (event.stopImmediatePropagation) event.stopImmediatePropagation();
@@ -16705,12 +16678,9 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         print(characters(m, clamp(at, x + 2 - m.left * scale, right - 2 - m.right * scale), cy, scale), fill, edit, backing);
       }
       function warn(x, y, seg, value, edit) {
-        const warning = '撮影指示が重なっています / Camera instructions overlap (' + seg.from + '–' + seg.to + 'F): ' + value;
-        const item = emit('text', { x, y, fill: '#a52920', 'font-size': 12,
+        const warning = getUiText('cameraOverlap') + ' (' + seg.from + '–' + seg.to + 'F): ' + value;
+        emit('text', { x, y, fill: '#a52920', 'font-size': 12,
           'dominant-baseline': 'central', 'aria-label': warning }, '⚠', edit);
-        const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
-        title.textContent = warning;
-        item.appendChild(title);
       }
       function stroke(x1, y1, x2, y2, w, owner) {
         if (!track) return;
@@ -18964,8 +18934,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         'font-family':'Arial, Helvetica, sans-serif', 'text-anchor': anchor || 'start',
         'font-weight': weight || '500', 'dominant-baseline':'middle'
       }, value);
-      if (editConfig) attachEditableText(node, editConfig);
       appendSvgNode(node);
+      if (editConfig) attachEditableText(node, editConfig);
       return node;
     }
 
@@ -19337,8 +19307,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         'letter-spacing': '-0.4px',
         transform: 'translate(' + x + ' ' + y + ') scale(0.6667 1)'
       }, value);
-      if (editConfig) attachEditableText(node, editConfig);
       appendSvgNode(node);
+      if (editConfig) attachEditableText(node, editConfig);
       return node;
     }
 
@@ -19378,8 +19348,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         'font-weight':'900',
         'dominant-baseline':'middle'
       }, suffixText);
-      attachEditableText(suffixNode, editConfig);
       appendSvgNode(suffixNode);
+      attachEditableText(suffixNode, editConfig);
     }
 
     function drawTimelineEdgeGuide(x1, y, x2, isDraggingThisEdge) {
@@ -19502,8 +19472,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         endpointTextSize:cellOutputSize, track: cameraSegs.some(s => s.to >= block.start && s.from <= block.end && cameraInstructionLines(s).length > 1),
         edge: f => getOutputRowEdge(cameraRows, f - block.start) }, (type, attrs, value, edit) => {
           const item = el(type, attrs, value);
+          appendSvgNode(item);
           if (edit && interactive !== false) attachEditableText(item, edit);
-          return appendSvgNode(item);
+          else if (attrs['aria-label']) setSvgHint(item, attrs['aria-label']);
+          return item;
         });
       drawCameraSeriesBows(block, cameraSegs, paint, shootingGrid);
       cameraSegs.forEach(function(seg){
@@ -19708,7 +19680,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
               const hit = el('rect', {x:bounds.x1, y:area.y, width:bounds.x2 - bounds.x1, height:area.h, fill:'transparent', stroke:'transparent', 'pointer-events':'all'});
               attachCellLabelDrag(hit, index, entries, dragArea);
               hit.style.cursor = 'pointer';
-              hit.setAttribute('title', cellSettingsText('labelHint'));
+              setSvgHint(hit, cellSettingsText('labelHint'));
               hit.addEventListener('click', function(event){ handleCellLabelClick(event, entry, hit); });
               appendSvgNode(hit);
             }
@@ -19891,7 +19863,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
                 markCellFrameHit(labelNode);
                 prepareTouchDragHit(labelNode);
                 labelNode.setAttribute('data-inline-editable', 'shift-only');
-                labelNode.setAttribute('title', getUiText('editMarkMove'));
+                setSvgHint(labelNode, getUiText('editMarkMove'));
                 attachCellLongPressDrag(labelNode, entry, absFrame, { minFrame:params.startFrame, maxFrame:params.startFrame + params.frameCount - 1 }, { tokenDragCursor:false, block:templateBlock, colIndex:colIndex });
                 attachContextAction(labelNode, function(contextEvent){ handleCellMarkerClick(contextEvent, entry, absFrame, seg, key); });
               labelNode.addEventListener('click', function(event){
@@ -19914,7 +19886,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
               addCellFrameEditHit(entry, absFrame, { x1:x1, y1:y1, x2:x2, y2:y2 }, {
                 initialValue:'x',
                 cursor:'pointer',
-                title:'Click to edit / drag to move',
                 dragRange:{ minFrame:params.startFrame, maxFrame:params.startFrame + params.frameCount - 1 },
                 dragOptions:{ tokenDragCursor:true, block:templateBlock, colIndex:colIndex }
               });
@@ -19943,7 +19914,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
               addCellFrameEditHit(entry, absFrame, { x1:x1, y1:y1, x2:x2, y2:y2 }, {
                 initialValue:'~',
                 cursor:'pointer',
-                title:'Click to edit / drag to move',
                 dragRange:{ minFrame:params.startFrame, maxFrame:params.startFrame + params.frameCount - 1 },
                 dragOptions:{ tokenDragCursor:true, block:templateBlock, colIndex:colIndex }
               });
@@ -19956,7 +19926,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
               addCellFrameEditHit(entry, absFrame, { x1:x1, y1:y1, x2:x2, y2:y2 }, {
                 initialValue:'rep',
                 cursor:'pointer',
-                title:'Click to edit / drag to move',
                 dragRange:{ minFrame:params.startFrame, maxFrame:params.startFrame + params.frameCount - 1 },
                 dragOptions:{ tokenDragCursor:true, block:templateBlock, colIndex:colIndex }
               });
@@ -20079,7 +20048,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       hit.style.cursor = 'pointer';
       markCellFrameHit(hit);
       prepareTouchDragHit(hit);
-      hit.setAttribute('title', getUiText('toggleDotText'));
+      setSvgHint(hit, getUiText('toggleDotText'));
       attachCellLongPressDrag(hit, entry, frame, dragRange, dragOptions);
       attachContextAction(hit, function(contextEvent){ openCellFrameTextEditor(hit, entry, frame, '', contextEvent, false); });
       hit.addEventListener('click', function(event){
@@ -22773,10 +22742,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     function ioText(key, values) {
       const docs = {
-        en:{ directImportRecommended:"Import .clip / .tvpp / .csv / .xdts", workLoaded:"Project loaded.", fileLoaded:"Loaded: {name}", workCacheFailed:"Could not save the project list. The previous list may appear next time. Original files are unchanged.", normal:'Browser download', unsupported:'Folder selection is unavailable in this browser. Files use browser downloads.', selected:'Output folder: {name}', choose:'Choose folder', cancel:'Cancel', downloadOnce:'Download this time', permission:'The output folder cannot be accessed. Choose how to continue.', missing:'The output folder is unavailable. It was disconnected; remaining pages use browser downloads.', memoryFailed:'Browser backup could not be saved. Save your project file before closing.', forgetFailed:"The current folder was disconnected, but its saved setting could not be removed.", preparing:'Preparing {count} page(s)…', progress:'Processed {done}/{count} · Folder: {folder} · Download requests: {download}', complete:'Finished · Folder: {folder} · Download requests: {download}', failed:'Stopped at page {page}: {error}', savedSettings:'Project saved: {name}', downloadedSettings:'Project file download requested: {name}', canceled:'Canceled.', settingsFailed:'Project save failed: {error}', loadFailed:'File load failed; the current sheet was kept: {error}', partial:'Folder scan: {count} project files, {skipped} skipped.', folderFailed:'Folder unavailable. The cached list is kept: {error}', cache:'Cached project (folder unavailable)', notRemembered:"The folder is selected, but its setting could not be saved for next time.", selectFailed:'Folder selection failed: {error}'},
-        ja:{ directImportRecommended:"対応形式：.clip / .tvpp / .csv / .xdts", workLoaded:"作業を読み込みました。", fileLoaded:"読み込みました：{name}", workCacheFailed:"作業一覧を保存できませんでした。次回は以前の一覧に戻る場合があります。元のファイルは変更していません。", normal:'通常ダウンロード', unsupported:'このブラウザーでは保存先フォルダーを指定できません。通常ダウンロードを使用します。', selected:'保存先：{name}', choose:'フォルダーを選ぶ', cancel:'キャンセル', downloadOnce:'今回はダウンロード', permission:'保存先を使用できません。続行方法を選んでください。', missing:'保存先を使用できなくなったため解除しました。残りは通常ダウンロードします。', memoryFailed:'ブラウザーにバックアップを保存できませんでした。閉じる前に作業ファイルを保存してください。', forgetFailed:"現在の保存先は解除しましたが、保存済みのフォルダー設定を削除できませんでした。", preparing:'{count}ページを準備中…', progress:'処理 {done}/{count} · フォルダー保存 {folder} · ダウンロード依頼 {download}', complete:'完了 · フォルダー保存 {folder} · ダウンロード依頼 {download}', failed:'{page}ページ目で停止：{error}', savedSettings:'作業を保存しました：{name}', downloadedSettings:'作業ファイルのダウンロードを依頼しました：{name}', canceled:'キャンセルしました。', settingsFailed:'作業の保存に失敗しました：{error}', loadFailed:'読み込みに失敗しました。現在のシートは保持しています：{error}', partial:'フォルダー読み込み：作業 {count}件、スキップ {skipped}件。', folderFailed:'フォルダーを使用できません。記憶済みの一覧は保持しています：{error}', cache:'記憶済みの作業（フォルダー使用不可）', notRemembered:"フォルダーは選択しましたが、次回使う設定を保存できませんでした。", selectFailed:'フォルダー選択に失敗しました：{error}'},
-        ko:{ directImportRecommended:"지원 형식: .clip / .tvpp / .csv / .xdts", workLoaded:"작업을 불러왔습니다.", fileLoaded:"불러왔습니다: {name}", workCacheFailed:"작업 목록을 저장하지 못했습니다. 다음 실행에는 이전 목록이 표시될 수 있습니다. 원본 파일은 그대로입니다.", normal:'기본 다운로드', unsupported:'이 브라우저에서는 저장 폴더를 지정할 수 없습니다. 기본 다운로드를 사용합니다.', selected:'저장 폴더: {name}', choose:'폴더 선택', cancel:'취소', downloadOnce:'이번에는 다운로드', permission:'저장 폴더에 접근할 수 없습니다. 계속할 방법을 선택하세요.', missing:'저장 폴더를 사용할 수 없어 해제했습니다. 남은 페이지는 기본 다운로드로 보냅니다.', memoryFailed:'브라우저에 백업을 저장하지 못했습니다. 닫기 전에 작업 파일을 저장하세요.', forgetFailed:"현재 폴더 연결은 해제했지만 저장된 폴더 설정은 지우지 못했습니다.", preparing:'{count}페이지 준비 중…', progress:'처리 {done}/{count} · 폴더 저장 {folder} · 다운로드 요청 {download}', complete:'완료 · 폴더 저장 {folder} · 다운로드 요청 {download}', failed:'{page}페이지에서 중단: {error}', savedSettings:'작업 저장 완료: {name}', downloadedSettings:'작업 파일 다운로드 요청: {name}', canceled:'취소했습니다.', settingsFailed:'작업 저장 실패: {error}', loadFailed:'파일을 읽지 못했습니다. 현재 시트는 유지했습니다: {error}', partial:'폴더 읽기: 작업 {count}개, 건너뜀 {skipped}개.', folderFailed:'폴더를 사용할 수 없습니다. 기억한 목록은 유지했습니다: {error}', cache:'기억한 작업 (폴더 사용 불가)', notRemembered:"폴더는 선택했지만 다음 실행에 사용할 설정을 저장하지 못했습니다.", selectFailed:'폴더 선택 실패: {error}'},
-        zh:{ directImportRecommended:"支持格式：.clip / .tvpp / .csv / .xdts", workLoaded:"已读取项目。", fileLoaded:"已读取：{name}", workCacheFailed:"无法保存项目列表。下次打开时可能显示旧列表。原始文件未变更。", normal:'默认下载', unsupported:'此浏览器不能选择保存文件夹，将使用默认下载。', selected:'保存文件夹：{name}', choose:'选择文件夹', cancel:'取消', downloadOnce:'本次下载', permission:'无法访问保存文件夹。请选择继续方式。', missing:'保存文件夹不可用，已解除。剩余页面将使用默认下载。', memoryFailed:'无法保存浏览器备份。关闭前请保存项目文件。', forgetFailed:"已断开当前文件夹连接，但无法删除已保存的文件夹设置。", preparing:'正在准备 {count} 页…', progress:'已处理 {done}/{count} · 文件夹 {folder} · 下载请求 {download}', complete:'完成 · 文件夹 {folder} · 下载请求 {download}', failed:'在第 {page} 页停止：{error}', savedSettings:'项目已保存：{name}', downloadedSettings:'已请求下载项目文件：{name}', canceled:'已取消。', settingsFailed:'项目保存失败：{error}', loadFailed:'读取失败，当前摄影表已保留：{error}', partial:'文件夹读取：{count} 个项目，跳过 {skipped} 个。', folderFailed:'文件夹不可用，已保留缓存列表：{error}', cache:'缓存项目（文件夹不可用）', notRemembered:"已选择文件夹，但无法保存供下次使用的设置。", selectFailed:'选择文件夹失败：{error}'}
+        en:{ confirmXdts:"Import XDTS? This replaces the current stage’s sheet input and duration and clears inbetweens, cel transfers and camera key settings.", workLoaded:"Project loaded.", fileLoaded:"Loaded: {name}", workCacheFailed:"Could not save the project list. The previous list may appear next time. Original files are unchanged.", normal:'Browser download', unsupported:'Folder selection is unavailable in this browser. Files use browser downloads.', selected:'Output folder: {name}', choose:'Choose folder', cancel:'Cancel', downloadOnce:'Download this time', permission:'The output folder cannot be accessed. Choose how to continue.', missing:'The output folder is unavailable. It was disconnected; remaining pages use browser downloads.', memoryFailed:'Browser backup could not be saved. Save your project file before closing.', forgetFailed:"The current folder was disconnected, but its saved setting could not be removed.", preparing:'Preparing {count} page(s)…', progress:'Processed {done}/{count} · Folder: {folder} · Download requests: {download}', complete:'Finished · Folder: {folder} · Download requests: {download}', failed:'Stopped at page {page}: {error}', savedSettings:'Project saved: {name}', downloadedSettings:'Project file download requested: {name}', canceled:'Canceled.', settingsFailed:'Project save failed: {error}', loadFailed:'File load failed; the current sheet was kept: {error}', partial:'Folder scan: {count} project files, {skipped} skipped.', folderFailed:'Folder unavailable. The cached list is kept: {error}', cache:'Cached project (folder unavailable)', notRemembered:"The folder is selected, but its setting could not be saved for next time.", selectFailed:'Folder selection failed: {error}'},
+        ja:{ confirmXdts:"XDTSを読み込みますか？ 現在の工程のシート入力と尺を置き換え、動画欄・セル移動の指示・カメラキーの設定を消去します。", workLoaded:"作業を読み込みました。", fileLoaded:"読み込みました：{name}", workCacheFailed:"作業一覧を保存できませんでした。次回は以前の一覧に戻る場合があります。元のファイルは変更していません。", normal:'通常ダウンロード', unsupported:'このブラウザーでは保存先フォルダーを指定できません。通常ダウンロードを使用します。', selected:'保存先：{name}', choose:'フォルダーを選ぶ', cancel:'キャンセル', downloadOnce:'今回はダウンロード', permission:'保存先を使用できません。続行方法を選んでください。', missing:'保存先を使用できなくなったため解除しました。残りは通常ダウンロードします。', memoryFailed:'ブラウザーにバックアップを保存できませんでした。閉じる前に作業ファイルを保存してください。', forgetFailed:"現在の保存先は解除しましたが、保存済みのフォルダー設定を削除できませんでした。", preparing:'{count}ページを準備中…', progress:'処理 {done}/{count} · フォルダー保存 {folder} · ダウンロード依頼 {download}', complete:'完了 · フォルダー保存 {folder} · ダウンロード依頼 {download}', failed:'{page}ページ目で停止：{error}', savedSettings:'作業を保存しました：{name}', downloadedSettings:'作業ファイルのダウンロードを依頼しました：{name}', canceled:'キャンセルしました。', settingsFailed:'作業の保存に失敗しました：{error}', loadFailed:'読み込みに失敗しました。現在のシートは保持しています：{error}', partial:'フォルダー読み込み：作業 {count}件、スキップ {skipped}件。', folderFailed:'フォルダーを使用できません。記憶済みの一覧は保持しています：{error}', cache:'記憶済みの作業（フォルダー使用不可）', notRemembered:"フォルダーは選択しましたが、次回使う設定を保存できませんでした。", selectFailed:'フォルダー選択に失敗しました：{error}'},
+        ko:{ confirmXdts:"XDTS를 불러올까요? 현재 단계의 시트 입력과 길이를 바꾸고 동화란, 셀 이관 지시, 카메라 키 설정을 지웁니다.", workLoaded:"작업을 불러왔습니다.", fileLoaded:"불러왔습니다: {name}", workCacheFailed:"작업 목록을 저장하지 못했습니다. 다음 실행에는 이전 목록이 표시될 수 있습니다. 원본 파일은 그대로입니다.", normal:'기본 다운로드', unsupported:'이 브라우저에서는 저장 폴더를 지정할 수 없습니다. 기본 다운로드를 사용합니다.', selected:'저장 폴더: {name}', choose:'폴더 선택', cancel:'취소', downloadOnce:'이번에는 다운로드', permission:'저장 폴더에 접근할 수 없습니다. 계속할 방법을 선택하세요.', missing:'저장 폴더를 사용할 수 없어 해제했습니다. 남은 페이지는 기본 다운로드로 보냅니다.', memoryFailed:'브라우저에 백업을 저장하지 못했습니다. 닫기 전에 작업 파일을 저장하세요.', forgetFailed:"현재 폴더 연결은 해제했지만 저장된 폴더 설정은 지우지 못했습니다.", preparing:'{count}페이지 준비 중…', progress:'처리 {done}/{count} · 폴더 저장 {folder} · 다운로드 요청 {download}', complete:'완료 · 폴더 저장 {folder} · 다운로드 요청 {download}', failed:'{page}페이지에서 중단: {error}', savedSettings:'작업 저장 완료: {name}', downloadedSettings:'작업 파일 다운로드 요청: {name}', canceled:'취소했습니다.', settingsFailed:'작업 저장 실패: {error}', loadFailed:'파일을 읽지 못했습니다. 현재 시트는 유지했습니다: {error}', partial:'폴더 읽기: 작업 {count}개, 건너뜀 {skipped}개.', folderFailed:'폴더를 사용할 수 없습니다. 기억한 목록은 유지했습니다: {error}', cache:'기억한 작업 (폴더 사용 불가)', notRemembered:"폴더는 선택했지만 다음 실행에 사용할 설정을 저장하지 못했습니다.", selectFailed:'폴더 선택 실패: {error}'},
+        zh:{ confirmXdts:"导入 XDTS？将替换当前阶段的表格输入和时长，并清除动画栏、图层转移指示和摄影关键帧设置。", workLoaded:"已读取项目。", fileLoaded:"已读取：{name}", workCacheFailed:"无法保存项目列表。下次打开时可能显示旧列表。原始文件未变更。", normal:'默认下载', unsupported:'此浏览器不能选择保存文件夹，将使用默认下载。', selected:'保存文件夹：{name}', choose:'选择文件夹', cancel:'取消', downloadOnce:'本次下载', permission:'无法访问保存文件夹。请选择继续方式。', missing:'保存文件夹不可用，已解除。剩余页面将使用默认下载。', memoryFailed:'无法保存浏览器备份。关闭前请保存项目文件。', forgetFailed:"已断开当前文件夹连接，但无法删除已保存的文件夹设置。", preparing:'正在准备 {count} 页…', progress:'已处理 {done}/{count} · 文件夹 {folder} · 下载请求 {download}', complete:'完成 · 文件夹 {folder} · 下载请求 {download}', failed:'在第 {page} 页停止：{error}', savedSettings:'项目已保存：{name}', downloadedSettings:'已请求下载项目文件：{name}', canceled:'已取消。', settingsFailed:'项目保存失败：{error}', loadFailed:'读取失败，当前摄影表已保留：{error}', partial:'文件夹读取：{count} 个项目，跳过 {skipped} 个。', folderFailed:'文件夹不可用，已保留缓存列表：{error}', cache:'缓存项目（文件夹不可用）', notRemembered:"已选择文件夹，但无法保存供下次使用的设置。", selectFailed:'选择文件夹失败：{error}'}
       };
       return formatSheetMessage(docs, key, values);
     }
@@ -26789,7 +26758,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     function bindFileDrop(zone, input, onFile, accepts) {
       zone.tabIndex = 0;
       zone.setAttribute('role', 'button');
-      zone.title = input.accept;
       function take(file) { if (file && accepts(file)) onFile(file); }
       input.addEventListener('change', function() {
         const file = input.files && input.files[0];
@@ -26811,6 +26779,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         event.preventDefault(); event.stopPropagation(); zone.classList.remove('is-over');
         take(event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0]);
       });
+    }
+
+    function paperDropHint() {
+      return getPaperLayoutTexts().toolbarTitle + ' · JPG / PNG / PSD / CLIP';
     }
 
     function isPaperDropFile(file) {
@@ -27289,7 +27261,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const summary=document.createElement('summary'); summary.textContent=csvImportText('preview'); details.appendChild(summary);
         const preview=document.createElement('pre'); preview.className='csv-import-preview'; preview.dataset.csvImportPreview=''; details.appendChild(preview); body.appendChild(details);
         const heading=document.createElement('h4'); heading.textContent=csvImportText('columns'); body.appendChild(heading);
-        const hint=document.createElement('div'); hint.className='hint'; hint.textContent=ioText('directImportRecommended')+' '+csvImportText('hint'); body.appendChild(hint);
+        const hint=document.createElement('div'); hint.className='hint'; hint.textContent=csvImportText('hint'); body.appendChild(hint);
         const rows=document.createElement('div'); rows.className='clip-import-rows'; body.appendChild(rows);
         const placement=createCellPlacementSection(); body.appendChild(placement.element); box.appendChild(body);
         const actions=document.createElement('footer'); actions.className='app-dialog-actions';
@@ -27427,7 +27399,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function confirmXdtsImport() {
-      return confirmAppDialog({ label:'XDTS', message:ioText('directImportRecommended'),
+      return confirmAppDialog({ label:'XDTS', message:ioText('confirmXdts'),
         cancelLabel:csvImportText('cancel'), proceedLabel:csvImportText('apply'), focusProceed:true });
     }
 
@@ -27960,7 +27932,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         paperZone.className = 'paper-file-drop clip-import-paper';
         const paperInput = document.createElement('input');
         paperInput.type = 'file';
-        paperInput.accept = 'image/jpeg,image/png,.jpg,.jpeg,.png,.psd,image/vnd.adobe.photoshop,.clip';
+        paperInput.accept = paperImageInputEl.accept;
+        paperZone.title = paperDropHint();
         const paperLabel = document.createElement('span');
         const paperNote = document.createElement('div');
         paperNote.className = 'hint';
@@ -28472,7 +28445,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       event.preventDefault();
       if (event.dataTransfer) event.dataTransfer.dropEffect = target.blocked ? 'none' : 'copy';
       document.getElementById('fileDropMessage').textContent = clipIntroText(target.blocked || (target.paperZone ? 'dropPaper' : 'dropReady'));
-      document.getElementById('fileDropFormats').textContent = target.blocked ? '' : clipIntroText('note');
+      document.getElementById('fileDropFormats').textContent = target.blocked ? '' : target.paperZone ? paperDropHint() : dropFormatHint();
       document.getElementById('fileDropOverlay').hidden = false;
       if (!target.paperZone || target.blocked) event.stopPropagation();
     }
