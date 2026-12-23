@@ -602,7 +602,7 @@
     }
     .shortcut-row {
       display: grid;
-      grid-template-columns: 1fr 96px 54px;
+      grid-template-columns: 1fr 172px 54px;
       gap: 8px;
       align-items: center;
     }
@@ -621,6 +621,7 @@
     .shortcut-input {
       height: 30px;
       text-align: center;
+      text-overflow: ellipsis;
       cursor: pointer;
       font-weight: 700;
       background: var(--panel);
@@ -2243,7 +2244,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1070';
+    const APP_VERSION = '1071';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -2370,7 +2371,8 @@
     const shortcutDescEls = Array.from(document.querySelectorAll('[data-shortcut-desc]'));
     const MEMO_PEN_SIZES = [1, 2, 3, 4, 5];
     const MEMO_ERASER_SIZES = [5, 25, 50, 100, 500];
-    const SHORTCUT_STORAGE_KEY = 'autoSheetShortcutSettings.v2';
+    const SHORTCUT_STORAGE_KEY = 'autoSheetShortcutSettings.v3';
+    const SHORTCUT_SINGLE_KEY_STORAGE_KEY = 'autoSheetShortcutSettings.v2';
 const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     const LANGUAGE_STORAGE_KEY = 'autoSheetLanguage.v1';
     const SUPPORTED_LANGUAGES = ['en', 'ja', 'ko', 'zh'];
@@ -2396,7 +2398,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     const PAPER_AUTO_ALIGN_PAIR_CENTER_TOLERANCE = PAGE_W * 0.20;
     const MEMO_MIN_POINT_DISTANCE = 1.5;
     const SHORTCUT_ACTIONS = ['brushCycle', 'eraserToggle', 'sizeDown', 'sizeUp', 'memoOff', 'undo', 'redo', 'zoomIn', 'zoomOut', 'prevPage', 'nextPage'];
-    const SHORTCUT_DEFAULTS = { brushCycle:'b', eraserToggle:'e', sizeDown:'[', sizeUp:']', memoOff:'backspace', undo:'', redo:'', zoomIn:'=', zoomOut:'-', prevPage:'pageup', nextPage:'pagedown' };
+    const SHORTCUT_DEFAULTS = { brushCycle:'b', eraserToggle:'e', sizeDown:'[', sizeUp:']', memoOff:'backspace', undo:'ctrl+z', redo:'ctrl+y ctrl+shift+z', zoomIn:'=', zoomOut:'-', prevPage:'pageup', nextPage:'pagedown' };
     let paperMemorySaveTimer = null;
     let paperMemoryWriteQueue = Promise.resolve();
     let paperMemoryRevision = 0;
@@ -2549,7 +2551,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       pastedImages:["pastedImages"],
       documentRecovery:["loadedWorkImagesOmitted"],
       stages:["stages","activeStageId"],
-      workPreferences:["drawingCountPosition","memoMode","memoTool","memoColor","memoPenSize","memoEraserSize","shortcuts","sheetZoom","currentPreviewPage"],
+      workPreferences:["drawingCountPosition","memoMode","memoTool","memoColor","memoPenSize","memoEraserSize","sheetZoom","currentPreviewPage"],
       renderContext:["lang","totalPages","exportFilenameOverride"],
       loadReset:["previewSpacePanKey","shakuFlash","shakuMode","shakuSelection","textMemoEditMode"]
     };
@@ -2665,7 +2667,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       memoColor: '#111111',
       memoPenSize: 2,
       memoEraserSize: 100,
-      shortcuts: { brushCycle:'b', eraserToggle:'e', sizeDown:'[', sizeUp:']', memoOff:'backspace', undo:'', redo:'' },
+      shortcuts: Object.assign({}, SHORTCUT_DEFAULTS),
       sheetZoom: 1,
       paperImageDataUrl: '',
       paperImageMemoDataUrl: '',
@@ -2750,7 +2752,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         drawingCountTitle:"Drawing count", drawingCountChip:"{n} drawings", drawingCountCell:"Cel", drawingCountNumbered:"Numbered entries", drawingCountInbetweens:"Inbetweens", drawingCountTotal:"Total", drawingCountPending:"Check required", drawingCountDisplay:"Display", drawingCountOff:"Off", drawingCountBottom:"Header bottom right", drawingCountTop:"Header top right", drawingCountCsv:"Save CSV", drawingCountText:"Save text", drawingCountClose:"Close", drawingCountHint:"Each drawing number counts once per cel, including repeats. Check provisional placements.", drawingCountWork:"Work", drawingCountEpisode:"Episode", drawingCountCut:"Cut", cutFolderTitle:"Cut folder check", cutFolderOpened:"Opened sheet", cutFolderNone:"none", cutFolderReading:"Reading folder…", cutFolderPartial:"Only the first 5,000 files were read.", cutFolderPaperOnly:"Only a paper image was opened, so cel numbers were not compared.", cutFolderNoSheet:"No sheet file was found, so cel numbers were not compared.", cutFolderSheetCount:"sheet", cutFolderFileCount:"files", cutFolderSheetOnly:"On the sheet, no file", cutFolderFileOnly:"File only, not on the sheet", cutFolderGaps:"Missing file numbers", cutFolderUnresolved:"Cel file without a number", cutFolderUnmapped:"Names not on the sheet", cutFolderPlates:"BG / BOOK", cutFolderReferences:"References and guides", cutFolderOther:"Other files", cutFolderCopy:"Copy", cutFolderChoose:"Choose the sheet file", cutFolderCancel:"Cancel", cutFolderOneOnly:"Drop one cut folder at a time.",
         originalCellTitle:'Sheet Input', appSettingsTitle:'Settings', serifuModeBtn:'Lip-sync sheet', serifuModeTitle:"Click dialogue or drag across cels. Right-click the selection and choose Lip-sync sheet.", cellPlacementTitle:'Cel placement', cellPlacement_letter:'Match letters', cellPlacement_source:'File order', cellPlacement_alpha:'A to Z', sheetToolsTitle:'Edit tools', shakuEditBtn:'Edit duration', shakuEditHint:'Drag a blue line', celTransferBtn:'Cel transfer', celTransferTitle:'Cel transfer: drag from the source cel to a drawing number or in-between mark in the target cel. Right-click the arrow to change or delete the instruction.', celTransferHint:'Drag from source to target cel', celTransferWhole:'Transfer all (× in source)', celTransferPart:'Transfer part (source stays visible)', celTransferDelete:'Delete', 'celTransferNo_same-column':'Pick a different cel', 'celTransferNo_unknown-column':'Pick a cel column', 'celTransferNo_ambiguous-column':'Two cels share this name', 'celTransferNo_frame-out-of-range':'Not on the first frame', 'celTransferNo_nothing-to-send':'No drawing to transfer from the previous frame', 'celTransferNo_target-not-drawing':'Point at an inbetween mark or a number', 'celTransferNo_no-following-drawing':'No drawing follows this mark', 'celTransferNo_duplicate-directive':'This cel already has a transfer at this frame', 'celTransferNo_sender-inbetween':'The previous frame shows an in-between or its hold. Transfer is unavailable.', 'celTransferNo_sender-continues':'This cel is still moving. Only a partial transfer is possible.', shakuCutBtn:'Cut', shakuStretchBtn:'Extend', shakuFlashCut:'Duration shortened', shakuFlashStretch:'Duration extended', dougaSheetCreate:"Fill drawing columns", dougaSheetRefresh:"Refill drawing columns", dougaSheetTitle:"Generate read-only drawing columns from drawing numbers and inbetween marks", cellTextScaleLabel:"Text", cellTextScaleTitle:"Sheet text size",
         dialogBlocksTitle:"Dialogue area", dialogFormatLabel:"Start | End | Speaker | Dialogue", cameraBlocksTitle:'Camera area', cameraFormatLabel:"Start | End | Start label | Instruction | End label", examplesTitle:'How to write',
-        panelClose:'Close', libraryDisconnect:'Disconnect folder and clear the list', sheetPreviewTitle:'Sheet Preview', chooseExportDirBtn:"Output folder", downloadAllBtn:"Export", memoModeBtn:'Memo mode', cameraToMemoBtn:'Add to memo area', memoPenLabel:'Pen', memoEraserLabel:'Eraser', memoRightClickNoticeL1:'Right-click or long-press the memo area', memoRightClickNoticeL2:'to add or edit a text box', unifiedCurrentWork:"Current project", unifiedSelection:"{count} projects selected", unifiedExcluded:"Excluded from export", unifiedStopped:"{count} stopped", unifiedExportAction:"Export {count} projects · {pages} pages", unifiedWorkList:"Projects to export", unifiedSelectAll:"Select all", unifiedAllOptions:"Apply to all export targets", unifiedSavedDefaults:"Unchanged options keep each project’s saved settings.", unifiedMixed:"Mixed", unifiedResetOptions:"Restore saved settings", stageHeading:'Stage', stageAddSlotLabel:'Add a stage', stageCustomOption:'Custom…', stageRenameBtn:'Rename', stageDeleteBtn:'Delete', stageDeleteLastHint:'Cannot delete the last remaining stage', hideNonCellCommandsLabel:'Hide non-Cel commands', hideRightPanelBtn:"Hide dialogue/camera", showRightPanelBtn:"Show dialogue/camera", settingsExportBtn:"Save project", settingsFileBtn:"Open project", settingsImportBtn:"Project folder", settingsRefreshBtn:'Reload', textMemoApplyBtn:'Apply', textMemoMenuAdd:'Add text box', textMemoMenuDelete:'Delete text box', textMemoMenuEditMode:"Move/resize text boxes", textMemoMenuEditDone:"Finish editing", textMemoMenuAutoArrange:'Auto arrange text boxes', textMemoMenuBigger:"Larger text", textMemoMenuSmaller:"Smaller text", memoLineLabel:"Straight line (Shift)", laneMenuNewDialog:"New dialogue here", laneMenuNewCamera:"Add camera instruction here", laneMenuSpeaker:"Edit speaker", laneMenuDialogText:"Edit line", laneMenuCameraText:"Edit camera instruction", laneMenuStartLabel:"Edit start label", laneMenuEndLabel:"Edit end label", laneMenuTriangle:"▲ Triangle", laneMenuDash:"- Dash", laneMenuDelete:"Delete", speakerNameEdit:"Name", textMemoInitialHint:"Right-click or long-press to add or edit a text box", clearSheetDataBtn:'New sheet', hideSidebarBtn:'Hide UI', showSidebarBtn:'Show UI', feedbackHeading:'Feedback', feedbackFormLink:"Feedback form", feedbackPlaceholder:'Bug report or request', feedbackHint:"Include the issue and steps to reproduce. App version and browser details are attached automatically.", feedbackSendBtn:'Send', feedbackEmpty:'Write a message first.', feedbackSending:'Sending...', feedbackRequested:"Submission requested. This text stays here until receipt is confirmed.", feedbackFailed:"Could not send. Use the feedback form.", workPickerCurrent:"Currently opened", workPickerOpened:"Opened project: {name}", workPickerNoMatch:"No matching project files.", workPickerSearch:"Search filename or folder", outputPixels:"{width} × {height} px", lastOutputFile:"Last file", firstOutputFile:"First file", psdLayers:"PSD layers: Memo / Text Output (sheet content, including pasted images) / Template / Paper Image / Background", reviewCaption:"Output preview", reviewRetry:"Retry preview", layerNamesUnplaced:"BOOK tags not placed: {names}", reviewFailed:"Preview failed: {error}", reviewLoading:"Preparing preview…", showOutputSettings:"Show output settings", focusPreview:"Expand preview", fitWidth:"Fit width", fitPage:"Fit page", reviewNext:"Next page", reviewPrev:"Previous page", reviewPage:"Page {page} / {count}", outputAction:"Export {count} page(s)", outputSize:"Image size", outputLocation:"Output location", outputFormat:"File format", outputCellLabel:"Cel names", outputDuration:"Seconds “+”", outputHeader:"Header", outputTemplate:"Built-in form", outputContents:"Include in the output", backToEdit:"Back to editing", reviewTitle:"Review and export", globalRedo:"Redo (Ctrl/Cmd+Shift+Z / Ctrl/Cmd+Y)", globalUndo:"Undo (Ctrl/Cmd+Z)", sheetHistory:"History", outputReview:"Review output", libraryTitle:"Project library", libraryAdd:"Add JSON", librarySelect:"Select all", libraryClear:"Deselect all", librarySelected:"{count} selected", librarySelectFile:"Select for export: {name}", libraryOpenFile:"Open: {name}", libraryEmpty:"No project files", libraryExport:"Export ({count})", noticeClose:"Dismiss notification", batchSavedFormat:"Saved file format", batchZip:"Download ZIP", batchReady:"{count} ready project files · {pages} pages · {failed} errors", batchRenamed:"{count} duplicate names numbered", batchPreparing:"Checking project {done}/{total}…", batchFinished:"Folder: {folder} files · ZIP download requested: {archive} files · Errors: {failed}", batchProgress:"Processed {done}/{total} files", batchStop:"Stop after this file", batchStopping:"Stopping…", batchPages:"pages", batchState_pending:"Checking", batchState_ready:"Ready", batchState_running:"Exporting", batchState_done:"Complete", batchState_error:"Error", batchState_stopped:"Stopped", batchMissingPaper:"The paper image or memo backup referenced by this JSON is unavailable. Open and save the project with its paper image included.", batchChanged:"Page count changed after preparation.", batchFolderCollision:"Could not create a new output folder.", batchPartial:"{count} files already processed", batchArchiveFailed:"ZIP download failed: {error}", batchZipLimit:"This ZIP exceeds the ZIP32 size or file-count limit. Export to a folder or select fewer project files.", batchRetryFailed:"Re-export {count} unfinished projects from page 1", outputStop:"Stop after this page", cacheImagesOmitted:"The browser copy has no images. Reload the project folder to restore them.", saveOmittedImagesWarn:"This browser copy has no images. Saving it omits paper and pasted images. Overwriting the original file will remove its images too. Reload the project folder first.", saveOmittedImagesProceed:"Save without images", psdSizeLimit:"This PSD page exceeds the format limit (2GB per file, 30000px per side). The paper image is {width} × {height} px — use a smaller paper image, or export as PNG or JPG.", batchCachedNoImages:"This browser copy has no images. Reload the project folder before exporting."
+        panelClose:'Close', libraryDisconnect:'Disconnect folder and clear the list', sheetPreviewTitle:'Sheet Preview', chooseExportDirBtn:"Output folder", downloadAllBtn:"Export", memoModeBtn:'Memo mode', cameraToMemoBtn:'Add to memo area', memoPenLabel:'Pen', memoEraserLabel:'Eraser', memoRightClickNoticeL1:'Right-click or long-press the memo area', memoRightClickNoticeL2:'to add or edit a text box', unifiedCurrentWork:"Current project", unifiedSelection:"{count} projects selected", unifiedExcluded:"Excluded from export", unifiedStopped:"{count} stopped", unifiedExportAction:"Export {count} projects · {pages} pages", unifiedWorkList:"Projects to export", unifiedSelectAll:"Select all", unifiedAllOptions:"Apply to all export targets", unifiedSavedDefaults:"Unchanged options keep each project’s saved settings.", unifiedMixed:"Mixed", unifiedResetOptions:"Restore saved settings", stageHeading:'Stage', stageAddSlotLabel:'Add a stage', stageCustomOption:'Custom…', stageRenameBtn:'Rename', stageDeleteBtn:'Delete', stageDeleteLastHint:'Cannot delete the last remaining stage', hideNonCellCommandsLabel:'Hide non-Cel commands', hideRightPanelBtn:"Hide dialogue/camera", showRightPanelBtn:"Show dialogue/camera", settingsExportBtn:"Save project", settingsFileBtn:"Open project", settingsImportBtn:"Project folder", settingsRefreshBtn:'Reload', textMemoApplyBtn:'Apply', textMemoMenuAdd:'Add text box', textMemoMenuDelete:'Delete text box', textMemoMenuEditMode:"Move/resize text boxes", textMemoMenuEditDone:"Finish editing", textMemoMenuAutoArrange:'Auto arrange text boxes', textMemoMenuBigger:"Larger text", textMemoMenuSmaller:"Smaller text", memoLineLabel:"Straight line (Shift)", laneMenuNewDialog:"New dialogue here", laneMenuNewCamera:"Add camera instruction here", laneMenuSpeaker:"Edit speaker", laneMenuDialogText:"Edit line", laneMenuCameraText:"Edit camera instruction", laneMenuStartLabel:"Edit start label", laneMenuEndLabel:"Edit end label", laneMenuTriangle:"▲ Triangle", laneMenuDash:"- Dash", laneMenuDelete:"Delete", speakerNameEdit:"Name", textMemoInitialHint:"Right-click or long-press to add or edit a text box", clearSheetDataBtn:'New sheet', hideSidebarBtn:'Hide UI', showSidebarBtn:'Show UI', feedbackHeading:'Feedback', feedbackFormLink:"Feedback form", feedbackPlaceholder:'Bug report or request', feedbackHint:"Include the issue and steps to reproduce. App version and browser details are attached automatically.", feedbackSendBtn:'Send', feedbackEmpty:'Write a message first.', feedbackSending:'Sending...', feedbackRequested:"Submission requested. This text stays here until receipt is confirmed.", feedbackFailed:"Could not send. Use the feedback form.", workPickerCurrent:"Currently opened", workPickerOpened:"Opened project: {name}", workPickerNoMatch:"No matching project files.", workPickerSearch:"Search filename or folder", outputPixels:"{width} × {height} px", lastOutputFile:"Last file", firstOutputFile:"First file", psdLayers:"PSD layers: Memo / Text Output (sheet content, including pasted images) / Template / Paper Image / Background", reviewCaption:"Output preview", reviewRetry:"Retry preview", layerNamesUnplaced:"BOOK tags not placed: {names}", reviewFailed:"Preview failed: {error}", reviewLoading:"Preparing preview…", showOutputSettings:"Show output settings", focusPreview:"Expand preview", fitWidth:"Fit width", fitPage:"Fit page", reviewNext:"Next page", reviewPrev:"Previous page", reviewPage:"Page {page} / {count}", outputAction:"Export {count} page(s)", outputSize:"Image size", outputLocation:"Output location", outputFormat:"File format", outputCellLabel:"Cel names", outputDuration:"Seconds “+”", outputHeader:"Header", outputTemplate:"Built-in form", outputContents:"Include in the output", backToEdit:"Back to editing", reviewTitle:"Review and export", globalRedo:"Redo", globalUndo:"Undo", sheetHistory:"History", outputReview:"Review output", libraryTitle:"Project library", libraryAdd:"Add JSON", librarySelect:"Select all", libraryClear:"Deselect all", librarySelected:"{count} selected", librarySelectFile:"Select for export: {name}", libraryOpenFile:"Open: {name}", libraryEmpty:"No project files", libraryExport:"Export ({count})", noticeClose:"Dismiss notification", batchSavedFormat:"Saved file format", batchZip:"Download ZIP", batchReady:"{count} ready project files · {pages} pages · {failed} errors", batchRenamed:"{count} duplicate names numbered", batchPreparing:"Checking project {done}/{total}…", batchFinished:"Folder: {folder} files · ZIP download requested: {archive} files · Errors: {failed}", batchProgress:"Processed {done}/{total} files", batchStop:"Stop after this file", batchStopping:"Stopping…", batchPages:"pages", batchState_pending:"Checking", batchState_ready:"Ready", batchState_running:"Exporting", batchState_done:"Complete", batchState_error:"Error", batchState_stopped:"Stopped", batchMissingPaper:"The paper image or memo backup referenced by this JSON is unavailable. Open and save the project with its paper image included.", batchChanged:"Page count changed after preparation.", batchFolderCollision:"Could not create a new output folder.", batchPartial:"{count} files already processed", batchArchiveFailed:"ZIP download failed: {error}", batchZipLimit:"This ZIP exceeds the ZIP32 size or file-count limit. Export to a folder or select fewer project files.", batchRetryFailed:"Re-export {count} unfinished projects from page 1", outputStop:"Stop after this page", cacheImagesOmitted:"The browser copy has no images. Reload the project folder to restore them.", saveOmittedImagesWarn:"This browser copy has no images. Saving it omits paper and pasted images. Overwriting the original file will remove its images too. Reload the project folder first.", saveOmittedImagesProceed:"Save without images", psdSizeLimit:"This PSD page exceeds the format limit (2GB per file, 30000px per side). The paper image is {width} × {height} px — use a smaller paper image, or export as PNG or JPG.", batchCachedNoImages:"This browser copy has no images. Reload the project folder before exporting."
       },
       ja: {
         resizeSidebar:"サイドバーの幅", resizeRightPanel:"セリフ・カメラ欄の幅", updateHistory:"更新履歴", feedbackTarget:"問い合わせ送信", memoColors:"ペンの色", colorBlack:"黒", colorRed:"赤", colorBlue:"青", colorGreen:"緑", colorYellow:"黄", previewZoom:"プレビュー倍率", zoomReset:"倍率を戻す", zoomOut:"縮小", zoomIn:"拡大", memoOverlay:"ペンメモ", editHeaderText:"クリックで見出しを編集", durationStepper:"尺", speakerSuffix:"話者名の接尾辞", editSpeakerText:"クリック：名前・接尾辞", editSheetText:"シートの文字を編集", clickEdit:"クリックで編集", editMove:"クリックで編集・ドラッグで移動", editMarkMove:"クリック：編集・Shift＋クリック・長押し：記号・ドラッグ：移動", toggleDotText:"クリック：中割記号の切替・Shift＋クリック・長押し：文字", cameraLine:"撮影指示", leftSide:"左", rightSide:"右", cameraOverlap:"撮影指示が重なっています", sharedCutHint:"Cut.no はカンマ区切り。別の番号を押すと丸が移ります。", drawingColumns:"動画欄", boldText:"太字", boxedText:"囲み", textMemoLabel:"テキストメモ", shortcutLabel:"ショートカット", supportDonate:"応援する", mouthRole0:"閉じ口", mouthRole1:"中口", mouthRole2:"開き口", mouthRole3:"歯口", mouthRole4:"「お」の口", mouthRole5:"「う」の口", mouthRole6:"その他",
@@ -2758,7 +2760,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         drawingCountTitle:"動画枚数", drawingCountChip:"動画 {n}枚", drawingCountCell:"セル", drawingCountNumbered:"番号指定分", drawingCountInbetweens:"中割り", drawingCountTotal:"合計", drawingCountPending:"要確認", drawingCountDisplay:"表示", drawingCountOff:"非表示", drawingCountBottom:"ヘッダー右下", drawingCountTop:"ヘッダー右上", drawingCountCsv:"CSV保存", drawingCountText:"テキスト保存", drawingCountClose:"閉じる", drawingCountHint:"同じセル内の同一番号は再使用・リピートを含めて1枚と数えます。仮配置は要確認。", drawingCountWork:"作品", drawingCountEpisode:"話数", drawingCountCut:"カット", cutFolderTitle:"カットフォルダ照合", cutFolderOpened:"開いたシート", cutFolderNone:"なし", cutFolderReading:"フォルダを読み込み中…", cutFolderPartial:"先頭の5,000ファイルだけ読み込みました。", cutFolderPaperOnly:"用紙画像だけを開いたため、セル番号は照合していません。", cutFolderNoSheet:"シートファイルが見つからないため、セル番号は照合していません。", cutFolderSheetCount:"シート", cutFolderFileCount:"ファイル", cutFolderSheetOnly:"シートにあってファイルがない", cutFolderFileOnly:"ファイルだけでシートにない", cutFolderGaps:"ファイル番号の抜け", cutFolderUnresolved:"番号のないセルファイル", cutFolderUnmapped:"シートにない名前", cutFolderPlates:"BG・BOOK", cutFolderReferences:"参考・ガイド", cutFolderOther:"その他のファイル", cutFolderCopy:"コピー", cutFolderChoose:"シートファイルを選択", cutFolderCancel:"キャンセル", cutFolderOneOnly:"カットフォルダは1つずつドロップしてください。",
         originalCellTitle:'シート入力', appSettingsTitle:'設定', serifuModeBtn:'セリフシート', serifuModeTitle:"セリフを押すかセルをドラッグ。選択範囲を右クリックして「セリフシート」を選びます。", cellPlacementTitle:'セルの並び', cellPlacement_letter:'列名どおり', cellPlacement_source:'ファイルの順', cellPlacement_alpha:'アルファベット順', sheetToolsTitle:'編集ツール', shakuEditBtn:"尺編集", shakuEditHint:'青い線をドラッグ', celTransferBtn:'セル移動', celTransferTitle:'セル移動：送るセルから受けるセルへドラッグ。矢印を右クリックで変更・削除', celTransferHint:'送るセルから受けるセルへドラッグ', celTransferWhole:'空ける：すべて移す（×を入れる）', celTransferPart:'そのまま：一部だけ分ける', celTransferDelete:'削除', 'celTransferNo_same-column':'別のセルを選んでください', 'celTransferNo_unknown-column':'セルの列を選んでください', 'celTransferNo_ambiguous-column':'同じ名前のセルが2つあります', 'celTransferNo_frame-out-of-range':'1コマ目には置けません', 'celTransferNo_nothing-to-send':'直前のコマに送る絵がありません', 'celTransferNo_target-not-drawing':'中割記号か番号を指してください', 'celTransferNo_no-following-drawing':'この記号の後に絵がありません', 'celTransferNo_duplicate-directive':'このセルは同じコマで転送済みです', 'celTransferNo_sender-inbetween':'直前のコマが中割記号かその持続のため移動できません', 'celTransferNo_sender-continues':'このセルはここでも動くので、一部だけ分けられます', shakuCutBtn:'切る', shakuStretchBtn:'伸ばす', shakuFlashCut:'切る 反映', shakuFlashStretch:'伸ばす 反映', dougaSheetCreate:"動画欄を作成", dougaSheetRefresh:"動画欄を更新", dougaSheetTitle:"セル番号と中割記号から編集不可の動画欄を作成", cellTextScaleLabel:"文字", cellTextScaleTitle:"シートの文字サイズ",
         dialogBlocksTitle:'セリフ欄', dialogFormatLabel:"開始 | 終了 | 話者 | セリフ", cameraBlocksTitle:'カメラ欄', cameraFormatLabel:"開始 | 終了 | 前ラベル | 指示 | 後ラベル", examplesTitle:'書き方',
-        panelClose:'閉じる', libraryDisconnect:'フォルダの接続を解除して一覧を空にする', sheetPreviewTitle:'シートプレビュー', chooseExportDirBtn:"出力先", downloadAllBtn:"書き出し", memoModeBtn:'メモモード', cameraToMemoBtn:'メモ欄に反映', memoPenLabel:'ペン', memoEraserLabel:'消しゴム', memoRightClickNoticeL1:'メモ欄で右クリック・長押し', memoRightClickNoticeL2:'：テキスト枠の作成・編集', unifiedCurrentWork:"編集中の作業", unifiedSelection:"選択した作業 {count}件", unifiedExcluded:"書き出し対象外", unifiedStopped:"中止 {count}件", unifiedExportAction:"{count}件・全{pages}ページを書き出す", unifiedWorkList:"書き出す作業", unifiedSelectAll:"すべて選択", unifiedAllOptions:"すべての出力対象に適用", unifiedSavedDefaults:"変更しない項目は各作業の保存設定を使用します。", unifiedMixed:"混在", unifiedResetOptions:"保存設定に戻す", stageHeading:'段階', stageAddSlotLabel:'段階を追加', stageCustomOption:'直接入力…', stageRenameBtn:'名前を変える', stageDeleteBtn:'削除', stageDeleteLastHint:'最後の1段階は削除できません', hideNonCellCommandsLabel:'セル以外のコマンドを隠す', hideRightPanelBtn:'セリフ/カメラを隠す', showRightPanelBtn:'セリフ/カメラを表示', settingsExportBtn:"作業を保存", settingsFileBtn:"作業を開く", settingsImportBtn:"作業フォルダー", settingsRefreshBtn:'再読込', textMemoApplyBtn:'適用', textMemoMenuAdd:'テキスト枠を追加', textMemoMenuDelete:'テキスト枠を削除', textMemoMenuEditMode:"テキスト枠の移動・サイズ変更", textMemoMenuEditDone:"編集を終了", textMemoMenuAutoArrange:'テキスト枠を自動整列', textMemoMenuBigger:"文字を大きく", textMemoMenuSmaller:"文字を小さく", memoLineLabel:"直線（Shift）", laneMenuNewDialog:"ここにセリフを追加", laneMenuNewCamera:"ここにカメラ指示を追加", laneMenuSpeaker:"話者名を編集", laneMenuDialogText:"セリフを編集", laneMenuCameraText:"指示を編集", laneMenuStartLabel:"始点の名前を編集", laneMenuEndLabel:"終点の名前を編集", laneMenuTriangle:"▲ 三角", laneMenuDash:"- 横線", laneMenuDelete:"削除", speakerNameEdit:"名前", textMemoInitialHint:"右クリック・長押しでテキスト枠を追加・編集", clearSheetDataBtn:'新規シート', hideSidebarBtn:'UIを隠す', showSidebarBtn:'UIを表示', feedbackHeading:'報告', feedbackFormLink:"フォーム", feedbackPlaceholder:'不具合や要望を書く', feedbackHint:"症状と再現手順を入力してください。アプリの版とブラウザ情報は自動で添付されます。", feedbackSendBtn:'送信', feedbackEmpty:'内容を書いてください。', feedbackSending:'送信中...', feedbackRequested:'送信を依頼しました。受付が確認できるまで本文を残します。', feedbackFailed:"送信できません。フォームから送ってください。", workPickerCurrent:"現在開いている作業", workPickerOpened:"作業を開きました：{name}", workPickerNoMatch:"一致する作業ファイルがありません。", workPickerSearch:"ファイル名・フォルダーを検索", outputPixels:"{width} × {height} px", lastOutputFile:"最後のファイル", firstOutputFile:"最初のファイル", psdLayers:"PSDレイヤー：メモ / Text Output（シートの内容・貼り付けた画像を含む） / 用紙の罫線 / 用紙画像 / 背景", reviewCaption:"仕上がりプレビュー", reviewRetry:"再表示", layerNamesUnplaced:"配置できなかったBOOK名札：{names}", reviewFailed:"プレビューを表示できません：{error}", reviewLoading:"プレビューを準備中…", showOutputSettings:"出力設定を表示", focusPreview:"大きく確認", fitWidth:"幅に合わせる", fitPage:"ページ全体", reviewNext:"次のページ", reviewPrev:"前のページ", reviewPage:"{page} / {count}ページ", outputAction:"{count}ページを書き出す", outputSize:"画像サイズ", outputLocation:"出力先", outputFormat:"ファイル形式", outputCellLabel:"セル名", outputDuration:"秒数の「＋」", outputHeader:"ヘッダー", outputTemplate:"内蔵の様式", outputContents:"書き出す内容", backToEdit:"編集に戻る", reviewTitle:"仕上がりと書き出し", globalRedo:"やり直す (Ctrl/Cmd+Shift+Z / Ctrl/Cmd+Y)", globalUndo:"元に戻す (Ctrl/Cmd+Z)", sheetHistory:"履歴", outputReview:"仕上がりを確認", libraryTitle:"作業一覧", libraryAdd:"JSON追加", librarySelect:"すべて選択", libraryClear:"選択を解除", librarySelected:"{count}件選択", librarySelectFile:"書き出す作業：{name}", libraryOpenFile:"開く：{name}", libraryEmpty:"作業ファイルなし", libraryExport:"書き出す（{count}件）", noticeClose:"通知を閉じる", batchSavedFormat:"保存された形式", batchZip:"ZIPダウンロード", batchReady:"準備完了{count}件・{pages}ページ・エラー{failed}件", batchRenamed:"同名{count}ファイルに連番を追加", batchPreparing:"作業を確認中 {done}/{total}…", batchFinished:"フォルダー保存{folder}ファイル・ZIP依頼{archive}ファイル・エラー{failed}件", batchProgress:"処理 {done}/{total}ファイル", batchStop:"このファイルの後に中止", batchStopping:"中止しています…", batchPages:"ページ", batchState_pending:"確認中", batchState_ready:"準備完了", batchState_running:"出力中", batchState_done:"完了", batchState_error:"エラー", batchState_stopped:"中止", batchMissingPaper:"このJSONが参照する用紙画像・メモの保存データがありません。用紙画像を含めて作業を保存し直してください。", batchChanged:"準備後にページ数が変わりました。", batchFolderCollision:"新しい出力フォルダーを作成できませんでした。", batchPartial:"{count}ファイル処理済み", batchArchiveFailed:"ZIPダウンロード失敗：{error}", batchZipLimit:"ZIP32の容量またはファイル数の上限を超えます。フォルダーに出力するか対象を減らしてください。", batchRetryFailed:"終わらなかった{count}件を最初のページから書き出し直す", outputStop:"このページの後に中止", cacheImagesOmitted:"ブラウザーの保存データには画像がありません。作業フォルダーを読み込み直すと復元されます。", saveOmittedImagesWarn:"画像のないブラウザー保存データです。このまま保存すると用紙画像と貼り付けた画像が含まれません。元のファイルに上書きすると元の画像も失われます。先に作業フォルダーを読み込み直してください。", saveOmittedImagesProceed:"画像なしで保存", psdSizeLimit:"PSD は 1 枚で形式の上限（2GB・1 辺 30000px）を超えます。用紙画像は {width} × {height} px です — 解像度を下げるか、PNG・JPG で書き出してください。", batchCachedNoImages:"ブラウザーの保存データには画像がありません。作業フォルダーを読み込み直してから書き出してください。"
+        panelClose:'閉じる', libraryDisconnect:'フォルダの接続を解除して一覧を空にする', sheetPreviewTitle:'シートプレビュー', chooseExportDirBtn:"出力先", downloadAllBtn:"書き出し", memoModeBtn:'メモモード', cameraToMemoBtn:'メモ欄に反映', memoPenLabel:'ペン', memoEraserLabel:'消しゴム', memoRightClickNoticeL1:'メモ欄で右クリック・長押し', memoRightClickNoticeL2:'：テキスト枠の作成・編集', unifiedCurrentWork:"編集中の作業", unifiedSelection:"選択した作業 {count}件", unifiedExcluded:"書き出し対象外", unifiedStopped:"中止 {count}件", unifiedExportAction:"{count}件・全{pages}ページを書き出す", unifiedWorkList:"書き出す作業", unifiedSelectAll:"すべて選択", unifiedAllOptions:"すべての出力対象に適用", unifiedSavedDefaults:"変更しない項目は各作業の保存設定を使用します。", unifiedMixed:"混在", unifiedResetOptions:"保存設定に戻す", stageHeading:'段階', stageAddSlotLabel:'段階を追加', stageCustomOption:'直接入力…', stageRenameBtn:'名前を変える', stageDeleteBtn:'削除', stageDeleteLastHint:'最後の1段階は削除できません', hideNonCellCommandsLabel:'セル以外のコマンドを隠す', hideRightPanelBtn:'セリフ/カメラを隠す', showRightPanelBtn:'セリフ/カメラを表示', settingsExportBtn:"作業を保存", settingsFileBtn:"作業を開く", settingsImportBtn:"作業フォルダー", settingsRefreshBtn:'再読込', textMemoApplyBtn:'適用', textMemoMenuAdd:'テキスト枠を追加', textMemoMenuDelete:'テキスト枠を削除', textMemoMenuEditMode:"テキスト枠の移動・サイズ変更", textMemoMenuEditDone:"編集を終了", textMemoMenuAutoArrange:'テキスト枠を自動整列', textMemoMenuBigger:"文字を大きく", textMemoMenuSmaller:"文字を小さく", memoLineLabel:"直線（Shift）", laneMenuNewDialog:"ここにセリフを追加", laneMenuNewCamera:"ここにカメラ指示を追加", laneMenuSpeaker:"話者名を編集", laneMenuDialogText:"セリフを編集", laneMenuCameraText:"指示を編集", laneMenuStartLabel:"始点の名前を編集", laneMenuEndLabel:"終点の名前を編集", laneMenuTriangle:"▲ 三角", laneMenuDash:"- 横線", laneMenuDelete:"削除", speakerNameEdit:"名前", textMemoInitialHint:"右クリック・長押しでテキスト枠を追加・編集", clearSheetDataBtn:'新規シート', hideSidebarBtn:'UIを隠す', showSidebarBtn:'UIを表示', feedbackHeading:'報告', feedbackFormLink:"フォーム", feedbackPlaceholder:'不具合や要望を書く', feedbackHint:"症状と再現手順を入力してください。アプリの版とブラウザ情報は自動で添付されます。", feedbackSendBtn:'送信', feedbackEmpty:'内容を書いてください。', feedbackSending:'送信中...', feedbackRequested:'送信を依頼しました。受付が確認できるまで本文を残します。', feedbackFailed:"送信できません。フォームから送ってください。", workPickerCurrent:"現在開いている作業", workPickerOpened:"作業を開きました：{name}", workPickerNoMatch:"一致する作業ファイルがありません。", workPickerSearch:"ファイル名・フォルダーを検索", outputPixels:"{width} × {height} px", lastOutputFile:"最後のファイル", firstOutputFile:"最初のファイル", psdLayers:"PSDレイヤー：メモ / Text Output（シートの内容・貼り付けた画像を含む） / 用紙の罫線 / 用紙画像 / 背景", reviewCaption:"仕上がりプレビュー", reviewRetry:"再表示", layerNamesUnplaced:"配置できなかったBOOK名札：{names}", reviewFailed:"プレビューを表示できません：{error}", reviewLoading:"プレビューを準備中…", showOutputSettings:"出力設定を表示", focusPreview:"大きく確認", fitWidth:"幅に合わせる", fitPage:"ページ全体", reviewNext:"次のページ", reviewPrev:"前のページ", reviewPage:"{page} / {count}ページ", outputAction:"{count}ページを書き出す", outputSize:"画像サイズ", outputLocation:"出力先", outputFormat:"ファイル形式", outputCellLabel:"セル名", outputDuration:"秒数の「＋」", outputHeader:"ヘッダー", outputTemplate:"内蔵の様式", outputContents:"書き出す内容", backToEdit:"編集に戻る", reviewTitle:"仕上がりと書き出し", globalRedo:"やり直す", globalUndo:"元に戻す", sheetHistory:"履歴", outputReview:"仕上がりを確認", libraryTitle:"作業一覧", libraryAdd:"JSON追加", librarySelect:"すべて選択", libraryClear:"選択を解除", librarySelected:"{count}件選択", librarySelectFile:"書き出す作業：{name}", libraryOpenFile:"開く：{name}", libraryEmpty:"作業ファイルなし", libraryExport:"書き出す（{count}件）", noticeClose:"通知を閉じる", batchSavedFormat:"保存された形式", batchZip:"ZIPダウンロード", batchReady:"準備完了{count}件・{pages}ページ・エラー{failed}件", batchRenamed:"同名{count}ファイルに連番を追加", batchPreparing:"作業を確認中 {done}/{total}…", batchFinished:"フォルダー保存{folder}ファイル・ZIP依頼{archive}ファイル・エラー{failed}件", batchProgress:"処理 {done}/{total}ファイル", batchStop:"このファイルの後に中止", batchStopping:"中止しています…", batchPages:"ページ", batchState_pending:"確認中", batchState_ready:"準備完了", batchState_running:"出力中", batchState_done:"完了", batchState_error:"エラー", batchState_stopped:"中止", batchMissingPaper:"このJSONが参照する用紙画像・メモの保存データがありません。用紙画像を含めて作業を保存し直してください。", batchChanged:"準備後にページ数が変わりました。", batchFolderCollision:"新しい出力フォルダーを作成できませんでした。", batchPartial:"{count}ファイル処理済み", batchArchiveFailed:"ZIPダウンロード失敗：{error}", batchZipLimit:"ZIP32の容量またはファイル数の上限を超えます。フォルダーに出力するか対象を減らしてください。", batchRetryFailed:"終わらなかった{count}件を最初のページから書き出し直す", outputStop:"このページの後に中止", cacheImagesOmitted:"ブラウザーの保存データには画像がありません。作業フォルダーを読み込み直すと復元されます。", saveOmittedImagesWarn:"画像のないブラウザー保存データです。このまま保存すると用紙画像と貼り付けた画像が含まれません。元のファイルに上書きすると元の画像も失われます。先に作業フォルダーを読み込み直してください。", saveOmittedImagesProceed:"画像なしで保存", psdSizeLimit:"PSD は 1 枚で形式の上限（2GB・1 辺 30000px）を超えます。用紙画像は {width} × {height} px です — 解像度を下げるか、PNG・JPG で書き出してください。", batchCachedNoImages:"ブラウザーの保存データには画像がありません。作業フォルダーを読み込み直してから書き出してください。"
       },
       ko: {
         resizeSidebar:"사이드바 너비", resizeRightPanel:"대사·카메라란 너비", updateHistory:"업데이트 기록", feedbackTarget:"문의 전송", memoColors:"펜 색상", colorBlack:"검정", colorRed:"빨강", colorBlue:"파랑", colorGreen:"초록", colorYellow:"노랑", previewZoom:"미리보기 배율", zoomReset:"배율 초기화", zoomOut:"축소", zoomIn:"확대", memoOverlay:"펜 메모", editHeaderText:"클릭하여 머리글 편집", durationStepper:"길이", speakerSuffix:"화자 접미사", editSpeakerText:"클릭: 이름·접미사", editSheetText:"시트 글자 편집", clickEdit:"클릭하여 편집", editMove:"클릭하여 편집 · 드래그로 이동", editMarkMove:"클릭: 편집 · Shift+클릭·길게 누르기: 기호 · 드래그: 이동", toggleDotText:"클릭: 동화 기호 켜기·끄기 · Shift+클릭·길게 누르기: 글자", cameraLine:"촬영 지시", leftSide:"왼쪽", rightSide:"오른쪽", cameraOverlap:"촬영 지시가 겹칩니다", sharedCutHint:"Cut.no에 컷 번호를 쉼표로 구분해 입력하세요. 다른 번호를 누르면 동그라미가 옮겨집니다.", drawingColumns:"동화 칸", boldText:"굵게", boxedText:"테두리", textMemoLabel:"텍스트 메모", shortcutLabel:"단축키", supportDonate:"후원", mouthRole0:"닫힌 입", mouthRole1:"반쯤 열린 입", mouthRole2:"열린 입", mouthRole3:"이 보이는 입", mouthRole4:"오 모양", mouthRole5:"우 모양", mouthRole6:"기타",
@@ -2766,7 +2768,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         drawingCountTitle:"동화 매수", drawingCountChip:"동화 {n}매", drawingCountCell:"셀", drawingCountNumbered:"번호 지정", drawingCountInbetweens:"기호 지정", drawingCountTotal:"합계", drawingCountPending:"확인 필요", drawingCountDisplay:"표시", drawingCountOff:"표시 안 함", drawingCountBottom:"헤더 우하단", drawingCountTop:"헤더 우상단", drawingCountCsv:"CSV 저장", drawingCountText:"텍스트 저장", drawingCountClose:"닫기", drawingCountHint:"같은 셀에서 재사용·반복한 그림 번호는 한 번만 셉니다. 가배치 구간은 확인하세요.", drawingCountWork:"작품", drawingCountEpisode:"화수", drawingCountCut:"컷", cutFolderTitle:"컷 폴더 대조", cutFolderOpened:"불러온 시트", cutFolderNone:"없음", cutFolderReading:"폴더를 읽는 중…", cutFolderPartial:"앞의 5,000개 파일만 읽었습니다.", cutFolderPaperOnly:"용지 이미지만 열어서 셀 번호는 대조하지 않았습니다.", cutFolderNoSheet:"시트 파일을 찾지 못해 셀 번호는 대조하지 않았습니다.", cutFolderSheetCount:"시트", cutFolderFileCount:"파일", cutFolderSheetOnly:"시트에 있고 파일 없음", cutFolderFileOnly:"파일만 있고 시트에 없음", cutFolderGaps:"빠진 파일 번호", cutFolderUnresolved:"번호 없는 셀 파일", cutFolderUnmapped:"시트에 없는 이름", cutFolderPlates:"BG·BOOK", cutFolderReferences:"참고·가이드", cutFolderOther:"기타 파일", cutFolderCopy:"복사", cutFolderChoose:"시트 파일 선택", cutFolderCancel:"취소", cutFolderOneOnly:"컷 폴더는 하나씩 놓아 주세요.",
         originalCellTitle:'시트 입력', appSettingsTitle:'설정', serifuModeBtn:'대사 시트', serifuModeTitle:"대사를 누르거나 셀 칸을 끌어 범위를 선택한 뒤 우클릭해 「대사 시트」를 고르세요.", cellPlacementTitle:'칸 배치', cellPlacement_letter:'이름 칸에 맞춤', cellPlacement_source:'파일 순서', cellPlacement_alpha:'알파벳순', sheetToolsTitle:'편집 도구', shakuEditBtn:"길이 편집", shakuEditHint:'파란 선을 드래그', celTransferBtn:'셀 이관', celTransferTitle:'셀 이관: 보내는 셀에서 받는 셀로 드래그. 화살표를 우클릭해 바꾸거나 지우기', celTransferHint:'보내는 셀에서 받는 셀로 드래그', celTransferWhole:'비움: 전부 넘김(× 넣음)', celTransferPart:'그대로: 일부만 떼어냄', celTransferDelete:'지우기', 'celTransferNo_same-column':'다른 셀을 고르세요', 'celTransferNo_unknown-column':'셀 열을 고르세요', 'celTransferNo_ambiguous-column':'같은 이름의 셀이 둘 있습니다', 'celTransferNo_frame-out-of-range':'첫 칸에는 둘 수 없습니다', 'celTransferNo_nothing-to-send':'직전 칸에 보낼 그림이 없습니다', 'celTransferNo_target-not-drawing':'동화 기호나 번호를 가리키세요', 'celTransferNo_no-following-drawing':'이 기호 뒤에 그림이 없습니다', 'celTransferNo_duplicate-directive':'이 셀은 같은 코마에 이미 이관 지시가 있습니다', 'celTransferNo_sender-inbetween':'직전 칸이 동화 기호이거나 해당 그림을 유지하는 칸이면 이관할 수 없습니다', 'celTransferNo_sender-continues':'이 셀은 여기서도 움직여 일부만 떼어낼 수 있습니다', shakuCutBtn:'자르기', shakuStretchBtn:'늘리기', shakuFlashCut:'자르기 반영', shakuFlashStretch:'늘리기 반영', dougaSheetCreate:"동화란 채우기", dougaSheetRefresh:"동화란 다시 채우기", dougaSheetTitle:"그림 번호·동화 기호로 동화란을 채웁니다(읽기 전용)", cellTextScaleLabel:"글자", cellTextScaleTitle:"시트 글자 크기",
         dialogBlocksTitle:'대사란', dialogFormatLabel:"시작 | 끝 | 화자 | 대사", cameraBlocksTitle:'카메라란', cameraFormatLabel:"시작 | 끝 | 앞 라벨 | 지시 | 뒤 라벨", examplesTitle:'쓰는 법',
-        panelClose:'닫기', libraryDisconnect:'폴더 연결 해제(목록 비우기)', sheetPreviewTitle:"시트 미리보기", chooseExportDirBtn:"출력 위치", downloadAllBtn:"출력", memoModeBtn:'메모 모드', cameraToMemoBtn:'메모란에 반영', memoPenLabel:'펜', memoEraserLabel:'지우개', memoRightClickNoticeL1:'메모란 우클릭·길게 누르기', memoRightClickNoticeL2:'텍스트 박스 생성·편집', unifiedCurrentWork:"현재 편집 작업", unifiedSelection:"선택한 작업 {count}개", unifiedExcluded:"출력 제외", unifiedStopped:"중지 {count}개", unifiedExportAction:"작업 {count}개 · 총 {pages}페이지 내보내기", unifiedWorkList:"출력할 작업", unifiedSelectAll:"전체 선택", unifiedAllOptions:"모든 출력 대상에 적용", unifiedSavedDefaults:"변경하지 않은 항목은 각 작업의 저장 설정을 유지합니다.", unifiedMixed:"혼합", unifiedResetOptions:"저장 설정으로 되돌리기", stageHeading:'단계', stageAddSlotLabel:'단계 추가', stageCustomOption:"직접 입력…", stageRenameBtn:'이름 변경', stageDeleteBtn:'삭제', stageDeleteLastHint:'마지막 단계는 삭제할 수 없습니다', hideNonCellCommandsLabel:"셀 외 명령 숨기기", hideRightPanelBtn:'대사/카메라 숨기기', showRightPanelBtn:'대사/카메라 보이기', settingsExportBtn:"작업 저장", settingsFileBtn:"작업 열기", settingsImportBtn:"작업 폴더", settingsRefreshBtn:'다시 불러오기', textMemoApplyBtn:'적용', textMemoMenuAdd:'텍스트 박스 추가', textMemoMenuDelete:'텍스트 박스 삭제', textMemoMenuEditMode:"텍스트 박스 이동·크기 조절", textMemoMenuEditDone:"편집 끝내기", textMemoMenuAutoArrange:'텍스트 박스 자동 정렬', textMemoMenuBigger:"글자 크게", textMemoMenuSmaller:"글자 작게", memoLineLabel:"직선 (Shift)", laneMenuNewDialog:"여기에 대사 추가", laneMenuNewCamera:"여기에 카메라 지시 추가", laneMenuSpeaker:"화자명 편집", laneMenuDialogText:"대사 편집", laneMenuCameraText:"지시 편집", laneMenuStartLabel:"시작 이름 편집", laneMenuEndLabel:"끝 이름 편집", laneMenuTriangle:"▲ 삼각형", laneMenuDash:"- 가로선", laneMenuDelete:"삭제", speakerNameEdit:"이름", textMemoInitialHint:"우클릭·길게 누르기: 텍스트 박스 추가·편집", clearSheetDataBtn:'새 시트', hideSidebarBtn:'UI 숨기기', showSidebarBtn:'UI 펼치기', feedbackHeading:'문의', feedbackFormLink:"문의 양식", feedbackPlaceholder:'버그 내용이나 개선 요청', feedbackHint:"증상과 재현 순서를 적어 주세요. 앱 버전·브라우저 정보는 자동 첨부됩니다.", feedbackSendBtn:'보내기', feedbackEmpty:'내용을 먼저 입력하세요.', feedbackSending:'전송 중...', feedbackRequested:'전송을 요청했습니다. 접수 확인 전까지 원문을 남깁니다.', feedbackFailed:"전송하지 못했습니다. 문의 양식을 이용하세요.", workPickerCurrent:"현재 열린 작업", workPickerOpened:"작업을 열었습니다: {name}", workPickerNoMatch:"일치하는 작업 파일이 없습니다.", workPickerSearch:"파일명 또는 폴더 검색", outputPixels:"{width} × {height} px", lastOutputFile:"마지막 파일", firstOutputFile:"첫 파일", psdLayers:"PSD 레이어: 메모 / Text Output(시트 내용 · 붙여 넣은 이미지 포함) / 용지 틀 / 용지 이미지 / 배경", reviewCaption:"출력 미리보기", reviewRetry:"다시 표시", layerNamesUnplaced:"배치하지 못한 BOOK 이름표 {names}", reviewFailed:"미리보기를 표시하지 못했습니다: {error}", reviewLoading:"미리보기 준비 중…", showOutputSettings:"출력 설정 보기", focusPreview:"크게 확인", fitWidth:"폭에 맞춤", fitPage:"페이지 전체", reviewNext:"다음 페이지", reviewPrev:"이전 페이지", reviewPage:"{page} / {count}페이지", outputAction:"{count}페이지 내보내기", outputSize:"이미지 크기", outputLocation:"출력 위치", outputFormat:"파일 형식", outputCellLabel:"셀 이름", outputDuration:"초수 ＋", outputHeader:"헤더", outputTemplate:"내장 양식", outputContents:"출력에 포함할 내용", backToEdit:"편집으로 돌아가기", reviewTitle:"출력 확인", globalRedo:"다시 실행 (Ctrl/Cmd+Shift+Z / Ctrl/Cmd+Y)", globalUndo:"실행 취소 (Ctrl/Cmd+Z)", sheetHistory:"편집 이력", outputReview:"출력 확인", libraryTitle:"작업 목록", libraryAdd:"JSON 추가", librarySelect:"모두 선택", libraryClear:"선택 해제", librarySelected:"{count}개 선택", librarySelectFile:"출력 대상으로 선택: {name}", libraryOpenFile:"열기: {name}", libraryEmpty:"작업 없음", libraryExport:"출력 ({count}개)", noticeClose:"안내 닫기", batchSavedFormat:"저장된 형식", batchZip:"ZIP 다운로드", batchReady:"준비된 작업 {count}개 · {pages}페이지 · 오류 {failed}개", batchRenamed:"동일한 파일명 {count}개에 번호 추가", batchPreparing:"작업 확인 중 {done}/{total}…", batchFinished:"폴더 저장 {folder}파일 · ZIP 다운로드 요청 {archive}파일 · 오류 {failed}개", batchProgress:"처리 {done}/{total}파일", batchStop:"현재 파일 후 중지", batchStopping:"중지 중…", batchPages:"페이지", batchState_pending:"확인 중", batchState_ready:"준비 완료", batchState_running:"출력 중", batchState_done:"완료", batchState_error:"오류", batchState_stopped:"중지", batchMissingPaper:"이 JSON이 참조하는 용지 이미지·메모를 찾을 수 없습니다. 용지 이미지를 포함해 작업을 다시 저장하세요.", batchChanged:"준비 후 페이지 수가 달라졌습니다.", batchFolderCollision:"새 출력 폴더를 만들지 못했습니다.", batchPartial:"{count}파일 처리 완료", batchArchiveFailed:"ZIP 다운로드 실패: {error}", batchZipLimit:"ZIP32의 용량 또는 파일 수 한도를 넘습니다. 폴더로 출력하거나 작업을 나눠 선택하세요.", batchRetryFailed:"미완료 작업 {count}개를 1페이지부터 다시 내보내기", outputStop:"현재 페이지 후 중지", cacheImagesOmitted:"브라우저 저장본에 이미지가 없습니다. 작업 폴더를 다시 읽으면 복원됩니다.", saveOmittedImagesWarn:"이미지 없는 브라우저 저장본입니다. 지금 저장하면 용지 이미지와 붙여 넣은 이미지가 빠집니다. 원본 파일에 덮어쓰면 원본 이미지도 사라집니다. 먼저 작업 폴더를 다시 읽어 주세요.", saveOmittedImagesProceed:"그림 없이 저장", psdSizeLimit:"PSD 한 장이 형식의 한도(파일 2GB · 한 변 30000px)를 넘습니다. 용지 이미지가 {width} × {height} px 입니다 — 해상도를 낮추거나 PNG·JPG로 출력하세요.", batchCachedNoImages:"브라우저 저장본에 이미지가 없습니다. 작업 폴더를 다시 읽은 뒤 출력하세요."
+        panelClose:'닫기', libraryDisconnect:'폴더 연결 해제(목록 비우기)', sheetPreviewTitle:"시트 미리보기", chooseExportDirBtn:"출력 위치", downloadAllBtn:"출력", memoModeBtn:'메모 모드', cameraToMemoBtn:'메모란에 반영', memoPenLabel:'펜', memoEraserLabel:'지우개', memoRightClickNoticeL1:'메모란 우클릭·길게 누르기', memoRightClickNoticeL2:'텍스트 박스 생성·편집', unifiedCurrentWork:"현재 편집 작업", unifiedSelection:"선택한 작업 {count}개", unifiedExcluded:"출력 제외", unifiedStopped:"중지 {count}개", unifiedExportAction:"작업 {count}개 · 총 {pages}페이지 내보내기", unifiedWorkList:"출력할 작업", unifiedSelectAll:"전체 선택", unifiedAllOptions:"모든 출력 대상에 적용", unifiedSavedDefaults:"변경하지 않은 항목은 각 작업의 저장 설정을 유지합니다.", unifiedMixed:"혼합", unifiedResetOptions:"저장 설정으로 되돌리기", stageHeading:'단계', stageAddSlotLabel:'단계 추가', stageCustomOption:"직접 입력…", stageRenameBtn:'이름 변경', stageDeleteBtn:'삭제', stageDeleteLastHint:'마지막 단계는 삭제할 수 없습니다', hideNonCellCommandsLabel:"셀 외 명령 숨기기", hideRightPanelBtn:'대사/카메라 숨기기', showRightPanelBtn:'대사/카메라 보이기', settingsExportBtn:"작업 저장", settingsFileBtn:"작업 열기", settingsImportBtn:"작업 폴더", settingsRefreshBtn:'다시 불러오기', textMemoApplyBtn:'적용', textMemoMenuAdd:'텍스트 박스 추가', textMemoMenuDelete:'텍스트 박스 삭제', textMemoMenuEditMode:"텍스트 박스 이동·크기 조절", textMemoMenuEditDone:"편집 끝내기", textMemoMenuAutoArrange:'텍스트 박스 자동 정렬', textMemoMenuBigger:"글자 크게", textMemoMenuSmaller:"글자 작게", memoLineLabel:"직선 (Shift)", laneMenuNewDialog:"여기에 대사 추가", laneMenuNewCamera:"여기에 카메라 지시 추가", laneMenuSpeaker:"화자명 편집", laneMenuDialogText:"대사 편집", laneMenuCameraText:"지시 편집", laneMenuStartLabel:"시작 이름 편집", laneMenuEndLabel:"끝 이름 편집", laneMenuTriangle:"▲ 삼각형", laneMenuDash:"- 가로선", laneMenuDelete:"삭제", speakerNameEdit:"이름", textMemoInitialHint:"우클릭·길게 누르기: 텍스트 박스 추가·편집", clearSheetDataBtn:'새 시트', hideSidebarBtn:'UI 숨기기', showSidebarBtn:'UI 펼치기', feedbackHeading:'문의', feedbackFormLink:"문의 양식", feedbackPlaceholder:'버그 내용이나 개선 요청', feedbackHint:"증상과 재현 순서를 적어 주세요. 앱 버전·브라우저 정보는 자동 첨부됩니다.", feedbackSendBtn:'보내기', feedbackEmpty:'내용을 먼저 입력하세요.', feedbackSending:'전송 중...', feedbackRequested:'전송을 요청했습니다. 접수 확인 전까지 원문을 남깁니다.', feedbackFailed:"전송하지 못했습니다. 문의 양식을 이용하세요.", workPickerCurrent:"현재 열린 작업", workPickerOpened:"작업을 열었습니다: {name}", workPickerNoMatch:"일치하는 작업 파일이 없습니다.", workPickerSearch:"파일명 또는 폴더 검색", outputPixels:"{width} × {height} px", lastOutputFile:"마지막 파일", firstOutputFile:"첫 파일", psdLayers:"PSD 레이어: 메모 / Text Output(시트 내용 · 붙여 넣은 이미지 포함) / 용지 틀 / 용지 이미지 / 배경", reviewCaption:"출력 미리보기", reviewRetry:"다시 표시", layerNamesUnplaced:"배치하지 못한 BOOK 이름표 {names}", reviewFailed:"미리보기를 표시하지 못했습니다: {error}", reviewLoading:"미리보기 준비 중…", showOutputSettings:"출력 설정 보기", focusPreview:"크게 확인", fitWidth:"폭에 맞춤", fitPage:"페이지 전체", reviewNext:"다음 페이지", reviewPrev:"이전 페이지", reviewPage:"{page} / {count}페이지", outputAction:"{count}페이지 내보내기", outputSize:"이미지 크기", outputLocation:"출력 위치", outputFormat:"파일 형식", outputCellLabel:"셀 이름", outputDuration:"초수 ＋", outputHeader:"헤더", outputTemplate:"내장 양식", outputContents:"출력에 포함할 내용", backToEdit:"편집으로 돌아가기", reviewTitle:"출력 확인", globalRedo:"다시 실행", globalUndo:"실행 취소", sheetHistory:"편집 이력", outputReview:"출력 확인", libraryTitle:"작업 목록", libraryAdd:"JSON 추가", librarySelect:"모두 선택", libraryClear:"선택 해제", librarySelected:"{count}개 선택", librarySelectFile:"출력 대상으로 선택: {name}", libraryOpenFile:"열기: {name}", libraryEmpty:"작업 없음", libraryExport:"출력 ({count}개)", noticeClose:"안내 닫기", batchSavedFormat:"저장된 형식", batchZip:"ZIP 다운로드", batchReady:"준비된 작업 {count}개 · {pages}페이지 · 오류 {failed}개", batchRenamed:"동일한 파일명 {count}개에 번호 추가", batchPreparing:"작업 확인 중 {done}/{total}…", batchFinished:"폴더 저장 {folder}파일 · ZIP 다운로드 요청 {archive}파일 · 오류 {failed}개", batchProgress:"처리 {done}/{total}파일", batchStop:"현재 파일 후 중지", batchStopping:"중지 중…", batchPages:"페이지", batchState_pending:"확인 중", batchState_ready:"준비 완료", batchState_running:"출력 중", batchState_done:"완료", batchState_error:"오류", batchState_stopped:"중지", batchMissingPaper:"이 JSON이 참조하는 용지 이미지·메모를 찾을 수 없습니다. 용지 이미지를 포함해 작업을 다시 저장하세요.", batchChanged:"준비 후 페이지 수가 달라졌습니다.", batchFolderCollision:"새 출력 폴더를 만들지 못했습니다.", batchPartial:"{count}파일 처리 완료", batchArchiveFailed:"ZIP 다운로드 실패: {error}", batchZipLimit:"ZIP32의 용량 또는 파일 수 한도를 넘습니다. 폴더로 출력하거나 작업을 나눠 선택하세요.", batchRetryFailed:"미완료 작업 {count}개를 1페이지부터 다시 내보내기", outputStop:"현재 페이지 후 중지", cacheImagesOmitted:"브라우저 저장본에 이미지가 없습니다. 작업 폴더를 다시 읽으면 복원됩니다.", saveOmittedImagesWarn:"이미지 없는 브라우저 저장본입니다. 지금 저장하면 용지 이미지와 붙여 넣은 이미지가 빠집니다. 원본 파일에 덮어쓰면 원본 이미지도 사라집니다. 먼저 작업 폴더를 다시 읽어 주세요.", saveOmittedImagesProceed:"그림 없이 저장", psdSizeLimit:"PSD 한 장이 형식의 한도(파일 2GB · 한 변 30000px)를 넘습니다. 용지 이미지가 {width} × {height} px 입니다 — 해상도를 낮추거나 PNG·JPG로 출력하세요.", batchCachedNoImages:"브라우저 저장본에 이미지가 없습니다. 작업 폴더를 다시 읽은 뒤 출력하세요."
       },
       zh: {
         resizeSidebar:"侧栏宽度", resizeRightPanel:"对白・摄影栏宽度", updateHistory:"更新记录", feedbackTarget:"发送反馈", memoColors:"画笔颜色", colorBlack:"黑色", colorRed:"红色", colorBlue:"蓝色", colorGreen:"绿色", colorYellow:"黄色", previewZoom:"预览缩放", zoomReset:"重置缩放", zoomOut:"缩小", zoomIn:"放大", memoOverlay:"手绘备注", editHeaderText:"点击编辑表头", durationStepper:"时长", speakerSuffix:"说话人后缀", editSpeakerText:"点击：名称・后缀", editSheetText:"编辑摄影表文字", clickEdit:"点击编辑", editMove:"点击编辑，拖动移动", editMarkMove:"点击：编辑・Shift+点击/长按：符号・拖动：移动", toggleDotText:"点击：切换中间画标记・Shift+点击/长按：文字", cameraLine:"摄影指示", leftSide:"左", rightSide:"右", cameraOverlap:"摄影指示重叠", sharedCutHint:"Cut.no 用逗号分隔镜头号。点击其他编号可移动圆圈。", drawingColumns:"动画栏", boldText:"粗体", boxedText:"边框", textMemoLabel:"文本备注", shortcutLabel:"快捷键", supportDonate:"支持", mouthRole0:"闭口", mouthRole1:"半开口", mouthRole2:"开口", mouthRole3:"露齿", mouthRole4:"O口型", mouthRole5:"U口型", mouthRole6:"其他",
@@ -2774,7 +2776,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         drawingCountTitle:"动画张数", drawingCountChip:"动画 {n}张", drawingCountCell:"图层", drawingCountNumbered:"编号指定", drawingCountInbetweens:"中间画", drawingCountTotal:"合计", drawingCountPending:"需确认", drawingCountDisplay:"显示", drawingCountOff:"不显示", drawingCountBottom:"表头右下", drawingCountTop:"表头右上", drawingCountCsv:"保存CSV", drawingCountText:"保存文本", drawingCountClose:"关闭", drawingCountHint:"同一图层内重复使用的画稿编号只计一次。临时排布需确认。", drawingCountWork:"作品", drawingCountEpisode:"集数", drawingCountCut:"镜头", cutFolderTitle:"镜头文件夹核对", cutFolderOpened:"已打开的摄影表", cutFolderNone:"无", cutFolderReading:"正在读取文件夹…", cutFolderPartial:"只读取了前 5,000 个文件。", cutFolderPaperOnly:"只打开了纸张图像，因此未核对画稿编号。", cutFolderNoSheet:"未找到摄影表文件，因此未核对画稿编号。", cutFolderSheetCount:"摄影表", cutFolderFileCount:"文件", cutFolderSheetOnly:"摄影表有、文件没有", cutFolderFileOnly:"只有文件、摄影表没有", cutFolderGaps:"缺失的文件编号", cutFolderUnresolved:"没有编号的画稿文件", cutFolderUnmapped:"摄影表中没有的名称", cutFolderPlates:"BG・BOOK", cutFolderReferences:"参考・指南", cutFolderOther:"其他文件", cutFolderCopy:"复制", cutFolderChoose:"选择摄影表文件", cutFolderCancel:"取消", cutFolderOneOnly:"请一次只拖入一个镜头文件夹。",
         originalCellTitle:'摄影表输入', appSettingsTitle:'设置', serifuModeBtn:'口型表', serifuModeTitle:"点击对白或拖选图层格子，右键点击选区并选择「口型表」。", cellPlacementTitle:'列排列', cellPlacement_letter:'按列名对齐', cellPlacement_source:'文件顺序', cellPlacement_alpha:'按字母排序', sheetToolsTitle:'编辑工具', shakuEditBtn:'编辑时长', shakuEditHint:'拖动蓝线', celTransferBtn:'图层内容转移', celTransferTitle:'图层内容转移：从源图层拖到目标图层的画稿编号或中间画标记。右键点击箭头可更改或删除指示。', celTransferHint:'从源图层拖到目标图层', celTransferWhole:'全部转移（源图层填×）', celTransferPart:'部分转移（保留源图层）', celTransferDelete:'删除', 'celTransferNo_same-column':'请选择其他图层', 'celTransferNo_unknown-column':'请选择图层列', 'celTransferNo_ambiguous-column':'有两个同名图层', 'celTransferNo_frame-out-of-range':'不能放在第一帧', 'celTransferNo_nothing-to-send':'前一帧没有可转出的画稿', 'celTransferNo_target-not-drawing':'请指向中间画标记或编号', 'celTransferNo_no-following-drawing':'此标记后没有画稿', 'celTransferNo_duplicate-directive':'该图层在此帧已有转移指示', 'celTransferNo_sender-inbetween':'前一帧是中间画或其保持帧，无法转出。', 'celTransferNo_sender-continues':'该图层仍在运动，只能部分转移。', shakuCutBtn:'切除', shakuStretchBtn:'延长', shakuFlashCut:'已缩短', shakuFlashStretch:'已延长', dougaSheetCreate:'填充动画栏', dougaSheetRefresh:'重新填充动画栏', dougaSheetTitle:"根据画稿编号和中间画标记生成只读动画栏", cellTextScaleLabel:"文字", cellTextScaleTitle:"摄影表字号",
         dialogBlocksTitle:'对白栏', dialogFormatLabel:"开始 | 结束 | 说话人 | 台词", cameraBlocksTitle:'摄影栏', cameraFormatLabel:"开始 | 结束 | 起点标签 | 指示 | 终点标签", examplesTitle:'写法',
-        panelClose:'关闭', libraryDisconnect:'断开文件夹并清空列表', sheetPreviewTitle:"摄影表预览", chooseExportDirBtn:"输出位置", downloadAllBtn:"导出", memoModeBtn:'备注模式', cameraToMemoBtn:'写入备注栏', memoPenLabel:'画笔', memoEraserLabel:'橡皮擦', memoRightClickNoticeL1:'在备注栏右键点击或长按', memoRightClickNoticeL2:'添加或编辑文本框', unifiedCurrentWork:"当前项目", unifiedSelection:"已选{count}个项目", unifiedExcluded:"不导出", unifiedStopped:"已停止{count}个", unifiedExportAction:"导出{count}个项目・共{pages}页", unifiedWorkList:"要导出的项目", unifiedSelectAll:"全选", unifiedAllOptions:"应用到全部导出项目", unifiedSavedDefaults:"未更改的选项保留各项目的保存设置。", unifiedMixed:"混合", unifiedResetOptions:"恢复保存设置", stageHeading:'阶段', stageAddSlotLabel:'添加阶段', stageCustomOption:'自定义…', stageRenameBtn:'重命名', stageDeleteBtn:'删除', stageDeleteLastHint:'无法删除最后一个阶段', hideNonCellCommandsLabel:"隐藏非图层指令", hideRightPanelBtn:'隐藏对白/摄影', showRightPanelBtn:'显示对白/摄影', settingsExportBtn:"保存项目", settingsFileBtn:"打开项目", settingsImportBtn:"项目文件夹", settingsRefreshBtn:'重新读取', textMemoApplyBtn:'应用', textMemoMenuAdd:'添加文本框', textMemoMenuDelete:'删除文本框', textMemoMenuEditMode:"移动/缩放文本框", textMemoMenuEditDone:"完成编辑", textMemoMenuAutoArrange:'自动排列文本框', textMemoMenuBigger:"文字放大", textMemoMenuSmaller:"文字缩小", memoLineLabel:"直线（Shift）", laneMenuNewDialog:"在此添加对白", laneMenuNewCamera:"在此添加摄影指示", laneMenuSpeaker:"编辑说话人", laneMenuDialogText:"编辑对白", laneMenuCameraText:"编辑指示", laneMenuStartLabel:"编辑起点标签", laneMenuEndLabel:"编辑终点标签", laneMenuTriangle:"▲ 三角", laneMenuDash:"- 横线", laneMenuDelete:"删除", speakerNameEdit:"名称", textMemoInitialHint:"右键或长按添加或编辑文本框", clearSheetDataBtn:'新建摄影表', hideSidebarBtn:'隐藏 UI', showSidebarBtn:'显示 UI', feedbackHeading:'反馈', feedbackFormLink:"反馈表单", feedbackPlaceholder:'错误报告或改进建议', feedbackHint:"请填写问题和复现步骤。应用版本和浏览器信息会自动附加。", feedbackSendBtn:'发送', feedbackEmpty:'请先输入内容。', feedbackSending:'发送中...', feedbackRequested:'已请求发送。确认收件前保留原文。', feedbackFailed:"发送失败。请使用反馈表单。", workPickerCurrent:"当前打开的项目", workPickerOpened:"已打开项目：{name}", workPickerNoMatch:"没有匹配的项目文件。", workPickerSearch:"搜索文件名或文件夹", outputPixels:"{width} × {height} px", lastOutputFile:"最后一个文件", firstOutputFile:"第一个文件", psdLayers:"PSD图层：备注 / Text Output（摄影表内容，含粘贴的图像） / 纸张格线 / 纸张图像 / 背景", reviewCaption:"输出预览", reviewRetry:"重新显示", layerNamesUnplaced:"未能放置的 BOOK 名签：{names}", reviewFailed:"无法显示预览：{error}", reviewLoading:"正在准备预览…", showOutputSettings:"显示导出设置", focusPreview:"放大查看", fitWidth:"适合宽度", fitPage:"适合整页", reviewNext:"下一页", reviewPrev:"上一页", reviewPage:"第{page} / {count}页", outputAction:"导出{count}页", outputSize:"图像尺寸", outputLocation:"输出位置", outputFormat:"文件格式", outputCellLabel:"图层名称", outputDuration:"秒数＋号", outputHeader:"表头", outputTemplate:"内置版式", outputContents:"导出内容", backToEdit:"返回编辑", reviewTitle:"预览并导出", globalRedo:"重做 (Ctrl/Cmd+Shift+Z / Ctrl/Cmd+Y)", globalUndo:"撤销 (Ctrl/Cmd+Z)", sheetHistory:"历史", outputReview:"输出预览", libraryTitle:"项目列表", libraryAdd:"添加JSON", librarySelect:"全选", libraryClear:"取消全选", librarySelected:"已选{count}项", librarySelectFile:"选择导出：{name}", libraryOpenFile:"打开：{name}", libraryEmpty:"暂无项目文件", libraryExport:"导出（{count}项）", noticeClose:"关闭通知", batchSavedFormat:"保存的格式", batchZip:"下载ZIP", batchReady:"已准备{count}个项目・{pages}页・{failed}个错误", batchRenamed:"已为{count}个同名文件添加编号", batchPreparing:"正在检查 {done}/{total}…", batchFinished:"文件夹{folder}个文件・已请求ZIP下载{archive}个文件・错误{failed}个", batchProgress:"已处理{done}/{total}个文件", batchStop:"当前文件后停止", batchStopping:"正在停止…", batchPages:"页", batchState_pending:"检查中", batchState_ready:"就绪", batchState_running:"导出中", batchState_done:"完成", batchState_error:"错误", batchState_stopped:"已停止", batchMissingPaper:"找不到此JSON引用的纸张图像或备注。请包含纸张图像重新保存项目。", batchChanged:"准备后页数发生变化。", batchFolderCollision:"无法创建新的导出文件夹。", batchPartial:"已处理{count}个文件", batchArchiveFailed:"ZIP下载失败：{error}", batchZipLimit:"超过ZIP32的大小或文件数限制。请导出到文件夹或减少所选项目。", batchRetryFailed:"从第一页重新导出未完成的{count}个项目", outputStop:"当前页后停止", cacheImagesOmitted:"浏览器缓存中没有图像。重新读取项目文件夹即可恢复。", saveOmittedImagesWarn:"此浏览器缓存不含图像。保存时将不包含纸张图像和粘贴图像；覆盖原文件会丢失原有图像。请先重新读取项目文件夹。", saveOmittedImagesProceed:"不含图像保存", psdSizeLimit:"单张 PSD 超过格式上限（每个文件 2GB・单边 30000px）。纸张图像为 {width} × {height} px — 请降低分辨率，或导出为 PNG、JPG。", batchCachedNoImages:"浏览器缓存中没有图像。请重新读取项目文件夹后再导出。"
+        panelClose:'关闭', libraryDisconnect:'断开文件夹并清空列表', sheetPreviewTitle:"摄影表预览", chooseExportDirBtn:"输出位置", downloadAllBtn:"导出", memoModeBtn:'备注模式', cameraToMemoBtn:'写入备注栏', memoPenLabel:'画笔', memoEraserLabel:'橡皮擦', memoRightClickNoticeL1:'在备注栏右键点击或长按', memoRightClickNoticeL2:'添加或编辑文本框', unifiedCurrentWork:"当前项目", unifiedSelection:"已选{count}个项目", unifiedExcluded:"不导出", unifiedStopped:"已停止{count}个", unifiedExportAction:"导出{count}个项目・共{pages}页", unifiedWorkList:"要导出的项目", unifiedSelectAll:"全选", unifiedAllOptions:"应用到全部导出项目", unifiedSavedDefaults:"未更改的选项保留各项目的保存设置。", unifiedMixed:"混合", unifiedResetOptions:"恢复保存设置", stageHeading:'阶段', stageAddSlotLabel:'添加阶段', stageCustomOption:'自定义…', stageRenameBtn:'重命名', stageDeleteBtn:'删除', stageDeleteLastHint:'无法删除最后一个阶段', hideNonCellCommandsLabel:"隐藏非图层指令", hideRightPanelBtn:'隐藏对白/摄影', showRightPanelBtn:'显示对白/摄影', settingsExportBtn:"保存项目", settingsFileBtn:"打开项目", settingsImportBtn:"项目文件夹", settingsRefreshBtn:'重新读取', textMemoApplyBtn:'应用', textMemoMenuAdd:'添加文本框', textMemoMenuDelete:'删除文本框', textMemoMenuEditMode:"移动/缩放文本框", textMemoMenuEditDone:"完成编辑", textMemoMenuAutoArrange:'自动排列文本框', textMemoMenuBigger:"文字放大", textMemoMenuSmaller:"文字缩小", memoLineLabel:"直线（Shift）", laneMenuNewDialog:"在此添加对白", laneMenuNewCamera:"在此添加摄影指示", laneMenuSpeaker:"编辑说话人", laneMenuDialogText:"编辑对白", laneMenuCameraText:"编辑指示", laneMenuStartLabel:"编辑起点标签", laneMenuEndLabel:"编辑终点标签", laneMenuTriangle:"▲ 三角", laneMenuDash:"- 横线", laneMenuDelete:"删除", speakerNameEdit:"名称", textMemoInitialHint:"右键或长按添加或编辑文本框", clearSheetDataBtn:'新建摄影表', hideSidebarBtn:'隐藏 UI', showSidebarBtn:'显示 UI', feedbackHeading:'反馈', feedbackFormLink:"反馈表单", feedbackPlaceholder:'错误报告或改进建议', feedbackHint:"请填写问题和复现步骤。应用版本和浏览器信息会自动附加。", feedbackSendBtn:'发送', feedbackEmpty:'请先输入内容。', feedbackSending:'发送中...', feedbackRequested:'已请求发送。确认收件前保留原文。', feedbackFailed:"发送失败。请使用反馈表单。", workPickerCurrent:"当前打开的项目", workPickerOpened:"已打开项目：{name}", workPickerNoMatch:"没有匹配的项目文件。", workPickerSearch:"搜索文件名或文件夹", outputPixels:"{width} × {height} px", lastOutputFile:"最后一个文件", firstOutputFile:"第一个文件", psdLayers:"PSD图层：备注 / Text Output（摄影表内容，含粘贴的图像） / 纸张格线 / 纸张图像 / 背景", reviewCaption:"输出预览", reviewRetry:"重新显示", layerNamesUnplaced:"未能放置的 BOOK 名签：{names}", reviewFailed:"无法显示预览：{error}", reviewLoading:"正在准备预览…", showOutputSettings:"显示导出设置", focusPreview:"放大查看", fitWidth:"适合宽度", fitPage:"适合整页", reviewNext:"下一页", reviewPrev:"上一页", reviewPage:"第{page} / {count}页", outputAction:"导出{count}页", outputSize:"图像尺寸", outputLocation:"输出位置", outputFormat:"文件格式", outputCellLabel:"图层名称", outputDuration:"秒数＋号", outputHeader:"表头", outputTemplate:"内置版式", outputContents:"导出内容", backToEdit:"返回编辑", reviewTitle:"预览并导出", globalRedo:"重做", globalUndo:"撤销", sheetHistory:"历史", outputReview:"输出预览", libraryTitle:"项目列表", libraryAdd:"添加JSON", librarySelect:"全选", libraryClear:"取消全选", librarySelected:"已选{count}项", librarySelectFile:"选择导出：{name}", libraryOpenFile:"打开：{name}", libraryEmpty:"暂无项目文件", libraryExport:"导出（{count}项）", noticeClose:"关闭通知", batchSavedFormat:"保存的格式", batchZip:"下载ZIP", batchReady:"已准备{count}个项目・{pages}页・{failed}个错误", batchRenamed:"已为{count}个同名文件添加编号", batchPreparing:"正在检查 {done}/{total}…", batchFinished:"文件夹{folder}个文件・已请求ZIP下载{archive}个文件・错误{failed}个", batchProgress:"已处理{done}/{total}个文件", batchStop:"当前文件后停止", batchStopping:"正在停止…", batchPages:"页", batchState_pending:"检查中", batchState_ready:"就绪", batchState_running:"导出中", batchState_done:"完成", batchState_error:"错误", batchState_stopped:"已停止", batchMissingPaper:"找不到此JSON引用的纸张图像或备注。请包含纸张图像重新保存项目。", batchChanged:"准备后页数发生变化。", batchFolderCollision:"无法创建新的导出文件夹。", batchPartial:"已处理{count}个文件", batchArchiveFailed:"ZIP下载失败：{error}", batchZipLimit:"超过ZIP32的大小或文件数限制。请导出到文件夹或减少所选项目。", batchRetryFailed:"从第一页重新导出未完成的{count}个项目", outputStop:"当前页后停止", cacheImagesOmitted:"浏览器缓存中没有图像。重新读取项目文件夹即可恢复。", saveOmittedImagesWarn:"此浏览器缓存不含图像。保存时将不包含纸张图像和粘贴图像；覆盖原文件会丢失原有图像。请先重新读取项目文件夹。", saveOmittedImagesProceed:"不含图像保存", psdSizeLimit:"单张 PSD 超过格式上限（每个文件 2GB・单边 30000px）。纸张图像为 {width} × {height} px — 请降低分辨率，或导出为 PNG、JPG。", batchCachedNoImages:"浏览器缓存中没有图像。请重新读取项目文件夹后再导出。"
       }
     };
 
@@ -3494,6 +3496,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1071","Set any shortcut you like",["Shortcut Settings now accepts combinations with Ctrl (⌘), Shift and Alt.", "Undo and Redo show their standard keys there, and you can change or clear them.", "Opening a work file no longer replaces your shortcuts."]],
         ["ver1070","Translation updates",["Clarified what importing XDTS replaces, how drawings are counted, and when cel transfers are unavailable. The lip-sync guide now explains closed-mouth defaults and Japanese kana input."]],
         ["ver1069", "Tips and help", ["Clarified where to drop CLIP files, what XDTS replaces, and how to select shared cuts and lip-sync ranges."]],
         ["ver1066", "Shared cuts", ["Type cut numbers separated by commas in the Cut.no box, such as 321,336,377, to list shared cuts. Click a number in the list to move the circle to it."]],
@@ -3690,6 +3693,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1071","ショートカットを自由に設定",["ショートカット設定で、Ctrl（⌘）・Shift・Altとの組み合わせを指定できます。", "「元に戻す」「やり直す」も設定画面に現在のキーを表示し、変更・解除できます。", "作業ファイルを開いても、自分のショートカットは変わりません。"]],
         ["ver1070","操作案内の見直し",["XDTSの読み込みで置き換わる内容、動画枚数の数え方、セル移動ができない条件を明記しました。セリフシートの使い方に閉じ口の初期値とかな入力の説明を追加しました。"]],
         ["ver1069", "操作ガイド", ["CLIPのドロップ先、XDTSで置き換わる内容、兼用カットとセリフシートの範囲選択を案内します。"]],
         ["ver1066", "兼用カット", ["Cut.no欄に「321,336,377」のようにカンマで区切って入力すると、兼用するカット番号として並びます。並んだ番号をクリックすると丸がその番号に移ります。"]],
@@ -3886,6 +3890,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1071","단축키를 자유롭게 지정",["단축키 설정에서 Ctrl(⌘)·Shift·Alt 조합도 지정할 수 있습니다.", "「되돌리기」「다시 실행」도 설정 창에 현재 키를 표시하며, 바꾸거나 해제할 수 있습니다.", "작업 파일을 열어도 내 단축키는 바뀌지 않습니다."]],
         ["ver1070","번역과 사용법 정리",["XDTS를 불러올 때 바뀌는 항목, 동화 매수 집계 방식, 셀 이관이 안 되는 조건을 명확히 했습니다. 대사 시트 사용법에 닫힌 입 기본값과 일본어 가나 입력 설명을 추가했습니다."]],
         ["ver1069", "조작 안내", ["CLIP을 놓을 위치와 XDTS로 바뀌는 항목, 겸용 컷과 대사 시트 범위 선택 방법을 안내합니다."]],
         ["ver1066", "겸용 컷", ["Cut.no 칸에 「321,336,377」처럼 쉼표로 나눠 적으면 겸용하는 컷 번호로 나열됩니다. 나열된 번호를 누르면 동그라미가 그 번호로 옮겨 갑니다."]],
@@ -4082,6 +4087,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1071","自由设置快捷键",["快捷键设置现在支持与 Ctrl（⌘）、Shift、Alt 的组合。", "“撤销”“重做”也会在设置中显示当前按键，可以更改或清除。", "打开工作文件不再改变自己的快捷键。"]],
         ["ver1070","翻译与操作说明更新",["明确了导入 XDTS 时替换的内容、动画张数的统计方式和无法转移图层内容的条件。口型表使用说明补充了闭口默认值和日文假名输入说明。"]],
         ["ver1069", "操作提示", ["说明了 CLIP 拖放位置、XDTS 替换内容、兼用镜头及口型表范围的选择方法。"]],
         ["ver1066", "兼用镜头", ["在 Cut.no 栏输入用逗号分隔的编号（如 321,336,377），即可列出兼用的镜头编号。点击列表中的编号，圆圈会移到该编号。"]],
@@ -22736,7 +22742,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const prefix = rule.prefix.find(function(value){ return raw.startsWith(value); });
         if (prefix) return rule.text[lang] + (rule.hideSuffix ? '' : raw.slice(prefix.length));
       }
-      if (/^Invalid (?:header|ui|input|csv|paper|overrides|memo|shortcuts|stages|pastedImages|strokes|redo)(?:$|[.\[])/.test(raw)) {
+      if (/^Invalid (?:header|ui|input|csv|paper|overrides|memo|stages|pastedImages|strokes|redo)(?:$|[.\[])/.test(raw)) {
         return ['Invalid project setting: ','作業設定の形式が不正です：','작업 설정 형식이 잘못됐습니다: ','项目设置格式有误：'][lang] + raw.slice(8);
       }
       return raw;
@@ -23225,10 +23231,11 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function updateGlobalHistoryUI() {
-      [[state.contentUndoStack,[globalUndoBtn],getUiText('globalUndo')],
-       [state.contentRedoStack,[globalRedoBtn],getUiText('globalRedo')]].forEach(function(group){
+      [[state.contentUndoStack,[globalUndoBtn],getUiText('globalUndo'),'undo'],
+       [state.contentRedoStack,[globalRedoBtn],getUiText('globalRedo'),'redo']].forEach(function(group){
         const stack = group[0] || [], entry = stack[stack.length - 1];
-        const title = group[2] + (entry ? ' · ' + getHistoryChangeLabel(entry) : '');
+        const keys = shortcutDisplay(state.shortcuts[group[3]]);
+        const title = group[2] + (keys ? ' (' + keys + ')' : '') + (entry ? ' · ' + getHistoryChangeLabel(entry) : '');
         group[1].forEach(function(button){
           if (!button) return;
           button.disabled = !entry || !!state.isExporting;
@@ -23281,13 +23288,12 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function handleEditorHistoryKeydown(event) {
-      if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.altKey || !(event.ctrlKey || event.metaKey)) return;
-      const key = String(event.key || '').toLowerCase();
-      const z = key === 'z' || event.code === 'KeyZ', y = key === 'y' || event.code === 'KeyY';
-      if (!z && !y) return;
+      if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || !(event.ctrlKey || event.metaKey || event.altKey)) return;
+      const action = shortcutActionForEvent(event);
+      if (action !== 'undo' && action !== 'redo') return;
       if (isHistoryTextTarget(event.target) || (event.target.closest && event.target.closest('[data-shortcut-action], [role="dialog"], [aria-modal="true"]')) || isEditorHistoryBlocked()) return;
       event.preventDefault(); event.stopImmediatePropagation();
-      if (z && !event.shiftKey) contentUndo(); else contentRedo();
+      SHORTCUT_COMMANDS[action]();
     }
 
     function bindEditorHistoryEvents() {
@@ -23867,40 +23873,46 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function normalizeShortcutKeyFromEvent(event) {
-      if (!event) return '';
-      if (event.ctrlKey || event.metaKey || event.altKey) return '';
-      const raw = String(event.key || '').trim();
-      if (!raw) return '';
-      if (raw === ' ') return 'space';
-      return raw.toLowerCase();
+      const raw = String(event.key || '').trim().toLowerCase();
+      if (!raw || /^(?:control|shift|alt|altgraph|meta|os|capslock|numlock|process|dead|unidentified)$/.test(raw)) return '';
+      const physical = /^(?:Key|Digit)(.)$/.exec(event.code || '');
+      const key = physical && raw.length === 1 && raw > '~' ? physical[1].toLowerCase() : raw;
+      const shifted = event.shiftKey && (key.length > 1 || /[a-z]/.test(key));
+      return (event.ctrlKey || event.metaKey ? 'ctrl+' : '') + (event.altKey ? 'alt+' : '') + (shifted ? 'shift+' : '') + key;
     }
 
-    function shortcutDisplay(key) {
-      const value = String(key || '').toLowerCase();
-      if (!value) return '';
-      if (value === 'space') return 'Space';
-      if (value === 'home') return 'Home';
-      if (value === 'pageup') return 'PageUp';
-      if (value === 'pagedown') return 'PageDown';
-      if (value === 'backspace') return isApplePlatform() ? '⌫' : 'Backspace';
-      if (value === 'escape') return 'Esc';
-      if (value === 'arrowup') return 'ArrowUp';
-      if (value === 'arrowdown') return 'ArrowDown';
-      if (value === 'arrowleft') return 'ArrowLeft';
-      if (value === 'arrowright') return 'ArrowRight';
-      return value.length === 1 ? value.toUpperCase() : value;
+    function shortcutKeys(action) { return (state.shortcuts[action] || '').split(' ').filter(Boolean); }
+
+    function shortcutActionForEvent(event) {
+      const key = normalizeShortcutKeyFromEvent(event);
+      return key && SHORTCUT_ACTIONS.find(function(action){ return shortcutKeys(action).includes(key); }) || '';
+    }
+
+    function shortcutDisplay(keys) {
+      const apple = isApplePlatform();
+      const names = { pageup:'PageUp', pagedown:'PageDown', arrowup:'↑', arrowdown:'↓', arrowleft:'←', arrowright:'→', escape:'Esc', backspace:apple ? '⌫' : 'Backspace' };
+      const modifiers = apple ? { ctrl:'⌘', alt:'⌥', shift:'⇧' } : { ctrl:'Ctrl+', alt:'Alt+', shift:'Shift+' };
+      return String(keys || '').split(' ').filter(Boolean).map(function(combo){
+        const parts = /^((?:(?:ctrl|alt|shift)\+)*)(.+)$/.exec(combo);
+        return parts[1].split('+').map(function(name){ return modifiers[name] || ''; }).join('') + (names[parts[2]] || parts[2].charAt(0).toUpperCase() + parts[2].slice(1));
+      }).join(' / ');
+    }
+
+    function readSingleKeyShortcuts() {
+      const saved = JSON.parse(localStorage.getItem(SHORTCUT_SINGLE_KEY_STORAGE_KEY) || '{}');
+      ['undo','redo'].forEach(function(action){
+        saved[action] = SHORTCUT_DEFAULTS[action] + (saved[action] && saved[action] !== 'shift' ? ' ' + saved[action] : '');
+      });
+      return saved;
     }
 
     function loadShortcutSettings() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(SHORTCUT_STORAGE_KEY) || '{}');
-        SHORTCUT_ACTIONS.forEach(function(action){
-          state.shortcuts[action] = typeof saved[action] === 'string' ? saved[action] : (SHORTCUT_DEFAULTS[action] || '');
-        });
-      } catch (err) {
-        console.warn('loadShortcutSettings failed, falling back to defaults', err);
-        SHORTCUT_ACTIONS.forEach(function(action){ state.shortcuts[action] = SHORTCUT_DEFAULTS[action] || ''; });
-      }
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(SHORTCUT_STORAGE_KEY) || 'null') || readSingleKeyShortcuts(); }
+      catch (err) { console.warn('loadShortcutSettings failed, falling back to defaults', err); }
+      SHORTCUT_ACTIONS.forEach(function(action){
+        state.shortcuts[action] = typeof saved[action] === 'string' ? saved[action] : SHORTCUT_DEFAULTS[action];
+      });
       refreshShortcutInputs();
     }
 
@@ -23912,24 +23924,21 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       }
     }
 
-
     function refreshShortcutInputs() {
       shortcutInputs.forEach(function(input){
         const action = input.dataset.shortcutAction;
-        input.value = shortcutDisplay(state.shortcuts[action] || '');
+        input.value = input.title = shortcutDisplay(state.shortcuts[action]);
         input.placeholder = getShortcutTexts().none;
         input.setAttribute('aria-label', ((getShortcutTexts().labels || {})[action] || action) + ' · ' + getUiText('shortcutLabel'));
         input.classList.remove('listening');
       });
+      updateGlobalHistoryUI();
     }
 
     function setShortcut(action, key) {
-      if (!SHORTCUT_ACTIONS.includes(action)) return;
-      const normalized = String(key || '').toLowerCase();
       SHORTCUT_ACTIONS.forEach(function(other){
-        if (other !== action && normalized && state.shortcuts[other] === normalized) state.shortcuts[other] = '';
+        state.shortcuts[other] = other === action ? key : shortcutKeys(other).filter(function(used){ return used !== key; }).join(' ');
       });
-      state.shortcuts[action] = normalized;
       saveShortcutSettings();
       refreshShortcutInputs();
     }
@@ -24005,53 +24014,26 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       render();
     }
 
+    const SHORTCUT_COMMANDS = {
+      brushCycle:activateBrushShortcut,
+      eraserToggle:activateEraserShortcut,
+      sizeDown:function(){ changeActiveMemoSize(-1); },
+      sizeUp:function(){ changeActiveMemoSize(1); },
+      memoOff:deactivateMemoShortcut,
+      undo:function(){ if (!isEditorHistoryBlocked()) contentUndo(); },
+      redo:function(){ if (!isEditorHistoryBlocked()) contentRedo(); },
+      zoomIn:zoomSheetIn,
+      zoomOut:zoomSheetOut,
+      prevPage:function(){ stepPreviewPage(-1); },
+      nextPage:function(){ stepPreviewPage(1); }
+    };
+
     function handleConfiguredShortcut(event) {
-      if (isTypingLikeTarget(document.activeElement) || event.isComposing) return false;
-      const key = normalizeShortcutKeyFromEvent(event);
-      if (!key) return false;
-      if (state.shortcuts.brushCycle && key === state.shortcuts.brushCycle) {
-        event.preventDefault();
-        activateBrushShortcut();
-        return true;
-      }
-      if (state.shortcuts.eraserToggle && key === state.shortcuts.eraserToggle) {
-        event.preventDefault();
-        activateEraserShortcut();
-        return true;
-      }
-      if (state.shortcuts.sizeDown && key === state.shortcuts.sizeDown) {
-        event.preventDefault();
-        changeActiveMemoSize(-1);
-        return true;
-      }
-      if (state.shortcuts.sizeUp && key === state.shortcuts.sizeUp) {
-        event.preventDefault();
-        changeActiveMemoSize(1);
-        return true;
-      }
-      if (key === 'home') {
-        event.preventDefault();
-        resetSheetZoom();
-        return true;
-      }
-      const view = { zoomIn:zoomSheetIn, zoomOut:zoomSheetOut, prevPage:function(){ stepPreviewPage(-1); }, nextPage:function(){ stepPreviewPage(1); } };
-      const viewAction = Object.keys(view).find(function(action){ return state.shortcuts[action] && key === state.shortcuts[action]; });
-      if (viewAction) {
-        event.preventDefault();
-        view[viewAction]();
-        return true;
-      }
-      if ((state.shortcuts.undo && key === state.shortcuts.undo) || (state.shortcuts.redo && key === state.shortcuts.redo)) {
-        event.preventDefault();
-        if (!isEditorHistoryBlocked()) { if (key === state.shortcuts.undo) contentUndo(); else contentRedo(); }
-        return true;
-      }
-      if (state.shortcuts.memoOff && key === state.shortcuts.memoOff) {
-        event.preventDefault();
-        deactivateMemoShortcut();
-        return true;
-      }
-      return false;
+      if (isTypingLikeTarget(document.activeElement)) return;
+      const command = SHORTCUT_COMMANDS[shortcutActionForEvent(event)] || (normalizeShortcutKeyFromEvent(event) === 'home' && resetSheetZoom);
+      if (!command) return;
+      event.preventDefault();
+      command();
     }
 
     function applyMemoStrokeStyle(ctx, stroke) {
@@ -26417,8 +26399,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           pages:cloneSheetData(state.memoPages || {}),
           textPages:cloneSheetData(state.textMemoPages || {})
         },
-        pastedImages:collectPastedImagesForSave(state.pastedImages),
-        shortcuts:cloneSheetData(state.shortcuts || {})
+        pastedImages:collectPastedImagesForSave(state.pastedImages)
       };
     }
 
@@ -26516,8 +26497,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       function item(value, path) { if (!value) throw new Error('Invalid ' + path); record(value, path); }
       function scalar(value, path) { if (value != null && typeof value === 'object') throw new Error('Invalid ' + path); }
       function rows(value, path) { array(value, path, function(row, rowPath){ array(row, rowPath, scalar); if (!row) throw new Error('Invalid ' + rowPath); }); }
-      ['header','ui','input','csv','paper','overrides','memo','shortcuts','stages'].forEach(function(key){ record(copy[key], key); });
-      ['header','input','shortcuts'].forEach(function(key){ Object.entries(copy[key] || {}).forEach(function(entry){ scalar(entry[1], key + '.' + entry[0]); }); });
+      ['header','ui','input','csv','paper','overrides','memo','stages'].forEach(function(key){ record(copy[key], key); });
+      ['header','input'].forEach(function(key){ Object.entries(copy[key] || {}).forEach(function(entry){ scalar(entry[1], key + '.' + entry[0]); }); });
       const csv = copy.csv || {};
       rows(csv.rawRows, 'csv.rawRows'); rows(csv.originalRows, 'csv.originalRows');
       array(csv.columns, 'csv.columns', function(col, path){ item(col,path); if (typeof col.index === 'string' && col.index.trim() !== '') col.index = Number(col.index); if (!Number.isInteger(col.index) || col.index < 0) throw new Error('Invalid ' + path + '.index'); scalar(col.name,path + '.name'); });
@@ -26680,7 +26661,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         state.textMemoPages = memo.textPages && typeof memo.textPages === 'object' ? memo.textPages : {};
         state.pastedImages = payload.pastedImages && typeof payload.pastedImages === 'object' ? payload.pastedImages : {};
         if (state.shakuMode || state.positionMode || state.textMemoEditMode) state.memoMode = false;
-        state.shortcuts = Object.assign({}, SHORTCUT_DEFAULTS, payload.shortcuts || {});
 
         const model = getRenderModel();
         const target = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -30102,15 +30082,9 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         event.preventDefault();
         event.stopPropagation();
         const action = input.dataset.shortcutAction;
-        const eventKey = String(event.key || '').toLowerCase();
-        if (eventKey === 'escape' || eventKey === 'backspace' || eventKey === 'delete') {
-          setShortcut(action, '');
-          input.blur();
-          return;
-        }
         const key = normalizeShortcutKeyFromEvent(event);
         if (!key) return;
-        setShortcut(action, key);
+        setShortcut(action, ['escape','backspace','delete'].includes(key) ? '' : key);
         input.blur();
       });
     });
