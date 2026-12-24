@@ -2173,6 +2173,16 @@
               <button class="shortcut-mini-btn" type="button" data-shortcut-clear="zoomOut">Clear</button>
             </div>
             <div class="shortcut-row">
+              <div class="shortcut-label"><span data-shortcut-label="zoomReset">zoomReset</span></div>
+              <input class="shortcut-input" data-shortcut-action="zoomReset" readonly placeholder="None" />
+              <button class="shortcut-mini-btn" type="button" data-shortcut-clear="zoomReset">Clear</button>
+            </div>
+            <div class="shortcut-row">
+              <div class="shortcut-label"><span data-shortcut-label="panHold">panHold</span></div>
+              <input class="shortcut-input" data-shortcut-action="panHold" readonly placeholder="None" />
+              <button class="shortcut-mini-btn" type="button" data-shortcut-clear="panHold">Clear</button>
+            </div>
+            <div class="shortcut-row">
               <div class="shortcut-label"><span data-shortcut-label="prevPage">prevPage</span></div>
               <input class="shortcut-input" data-shortcut-action="prevPage" readonly placeholder="None" />
               <button class="shortcut-mini-btn" type="button" data-shortcut-clear="prevPage">Clear</button>
@@ -2244,7 +2254,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1071';
+    const APP_VERSION = '1072';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -2397,8 +2407,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     const PAPER_AUTO_ALIGN_PAIR_CANDIDATE_LIMIT = 72;
     const PAPER_AUTO_ALIGN_PAIR_CENTER_TOLERANCE = PAGE_W * 0.20;
     const MEMO_MIN_POINT_DISTANCE = 1.5;
-    const SHORTCUT_ACTIONS = ['brushCycle', 'eraserToggle', 'sizeDown', 'sizeUp', 'memoOff', 'undo', 'redo', 'zoomIn', 'zoomOut', 'prevPage', 'nextPage'];
-    const SHORTCUT_DEFAULTS = { brushCycle:'b', eraserToggle:'e', sizeDown:'[', sizeUp:']', memoOff:'backspace', undo:'ctrl+z', redo:'ctrl+y ctrl+shift+z', zoomIn:'=', zoomOut:'-', prevPage:'pageup', nextPage:'pagedown' };
+    const SHORTCUT_ACTIONS = ['brushCycle', 'eraserToggle', 'sizeDown', 'sizeUp', 'memoOff', 'undo', 'redo', 'zoomIn', 'zoomOut', 'prevPage', 'nextPage', 'zoomReset', 'panHold'];
+    const SHORTCUT_DEFAULTS = { brushCycle:'b', eraserToggle:'e', sizeDown:'[', sizeUp:']', memoOff:'backspace', undo:'ctrl+z', redo:'ctrl+y ctrl+shift+z', zoomIn:'=', zoomOut:'-', prevPage:'pageup', nextPage:'pagedown', zoomReset:'home', panHold:'space' };
     let paperMemorySaveTimer = null;
     let paperMemoryWriteQueue = Promise.resolve();
     let paperMemoryRevision = 0;
@@ -2579,7 +2589,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         stageAddMenu: null,
         viewPanX: 0,
         viewPanY: 0,
-        previewSpacePanKey: false,
+        previewSpacePanKey: '',
         gestureStartZoom: 1,
         cellLabelDrag: null,
         positionMode: false,
@@ -3496,6 +3506,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1072","Every shortcut can be changed",["Reset zoom (Home) and Move the sheet (Space) are now in Shortcut Settings.", "Backspace and Delete can be assigned too. Use Clear to remove a key."]],
         ["ver1071","Set any shortcut you like",["Shortcut Settings now accepts combinations with Ctrl (⌘), Shift and Alt.", "Undo and Redo show their standard keys there, and you can change or clear them.", "Opening a work file no longer replaces your shortcuts."]],
         ["ver1070","Translation updates",["Clarified what importing XDTS replaces, how drawings are counted, and when cel transfers are unavailable. The lip-sync guide now explains closed-mouth defaults and Japanese kana input."]],
         ["ver1069", "Tips and help", ["Clarified where to drop CLIP files, what XDTS replaces, and how to select shared cuts and lip-sync ranges."]],
@@ -3693,6 +3704,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1072","ショートカットをすべて変更可能に",["倍率を戻す（Home）とシートの移動（スペース）も、ショートカット設定で変えられます。", "BackspaceとDeleteも割り当てられます。キーを消すときは「解除」を押します。"]],
         ["ver1071","ショートカットを自由に設定",["ショートカット設定で、Ctrl（⌘）・Shift・Altとの組み合わせを指定できます。", "「元に戻す」「やり直す」も設定画面に現在のキーを表示し、変更・解除できます。", "作業ファイルを開いても、自分のショートカットは変わりません。"]],
         ["ver1070","操作案内の見直し",["XDTSの読み込みで置き換わる内容、動画枚数の数え方、セル移動ができない条件を明記しました。セリフシートの使い方に閉じ口の初期値とかな入力の説明を追加しました。"]],
         ["ver1069", "操作ガイド", ["CLIPのドロップ先、XDTSで置き換わる内容、兼用カットとセリフシートの範囲選択を案内します。"]],
@@ -3890,6 +3902,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1072","모든 단축키를 바꿀 수 있음",["배율 초기화(Home)와 시트 이동(스페이스)도 단축키 설정에서 바꿀 수 있습니다.", "Backspace와 Delete도 지정할 수 있습니다. 키를 없앨 때는 「해제」를 누릅니다."]],
         ["ver1071","단축키를 자유롭게 지정",["단축키 설정에서 Ctrl(⌘)·Shift·Alt 조합도 지정할 수 있습니다.", "「되돌리기」「다시 실행」도 설정 창에 현재 키를 표시하며, 바꾸거나 해제할 수 있습니다.", "작업 파일을 열어도 내 단축키는 바뀌지 않습니다."]],
         ["ver1070","번역과 사용법 정리",["XDTS를 불러올 때 바뀌는 항목, 동화 매수 집계 방식, 셀 이관이 안 되는 조건을 명확히 했습니다. 대사 시트 사용법에 닫힌 입 기본값과 일본어 가나 입력 설명을 추가했습니다."]],
         ["ver1069", "조작 안내", ["CLIP을 놓을 위치와 XDTS로 바뀌는 항목, 겸용 컷과 대사 시트 범위 선택 방법을 안내합니다."]],
@@ -4087,6 +4100,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1072","所有快捷键均可更改",["重置缩放（Home）和移动摄影表（空格）也可在快捷键设置中更改。", "Backspace和Delete也可以分配。要删除按键请点“清除”。"]],
         ["ver1071","自由设置快捷键",["快捷键设置现在支持与 Ctrl（⌘）、Shift、Alt 的组合。", "“撤销”“重做”也会在设置中显示当前按键，可以更改或清除。", "打开工作文件不再改变自己的快捷键。"]],
         ["ver1070","翻译与操作说明更新",["明确了导入 XDTS 时替换的内容、动画张数的统计方式和无法转移图层内容的条件。口型表使用说明补充了闭口默认值和日文假名输入说明。"]],
         ["ver1069", "操作提示", ["说明了 CLIP 拖放位置、XDTS 替换内容、兼用镜头及口型表范围的选择方法。"]],
@@ -5402,7 +5416,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       en: {
         title:'Shortcut Settings',
         none:'None', pressKey:'Press key', clear:'Clear', clearAll:'Clear All', suggested:'Use Defaults',
-        labels:{ brushCycle:'Pen / Color Cycle', eraserToggle:'Eraser', sizeDown:"Smaller pen / eraser", sizeUp:"Larger pen / eraser", memoOff:"Exit memo mode", undo:"Undo", redo:"Redo", zoomIn:"Zoom in", zoomOut:"Zoom out", prevPage:"Previous page", nextPage:"Next page" },
+        labels:{ brushCycle:'Pen / Color Cycle', eraserToggle:'Eraser', sizeDown:"Smaller pen / eraser", sizeUp:"Larger pen / eraser", memoOff:"Exit memo mode", undo:"Undo", redo:"Redo", zoomIn:"Zoom in", zoomOut:"Zoom out", zoomReset:"Reset zoom", panHold:"Move the sheet (hold)", prevPage:"Previous page", nextPage:"Next page" },
         desc:{
           brushCycle:"Activate the pen · Press again to cycle colors",
           eraserToggle:"Activate the eraser · Press again to keep erasing",
@@ -5411,7 +5425,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       ja: {
         title:'ショートカット設定',
         none:'未設定', pressKey:'キー入力', clear:'解除', clearAll:'すべて解除', suggested:'初期値に戻す',
-        labels:{ brushCycle:'ペン／色切替', eraserToggle:'消しゴム', sizeDown:"ペン・消しゴムを小さく", sizeUp:"ペン・消しゴムを大きく", memoOff:"メモモードを終了", undo:"元に戻す", redo:"やり直す", zoomIn:"拡大", zoomOut:"縮小", prevPage:"前のページ", nextPage:"次のページ" },
+        labels:{ brushCycle:'ペン／色切替', eraserToggle:'消しゴム', sizeDown:"ペン・消しゴムを小さく", sizeUp:"ペン・消しゴムを大きく", memoOff:"メモモードを終了", undo:"元に戻す", redo:"やり直す", zoomIn:"拡大", zoomOut:"縮小", zoomReset:"倍率を戻す", panHold:"シートの移動（長押し）", prevPage:"前のページ", nextPage:"次のページ" },
         desc:{
           brushCycle:"ペンを有効化 · 続けて押すと色を循環",
           eraserToggle:"消しゴムを有効化 · 再度押しても維持",
@@ -5420,7 +5434,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       ko: {
         title:'단축키 설정',
         none:'미지정', pressKey:'키 입력', clear:'해제', clearAll:'전체 해제', suggested:'기본값으로',
-        labels:{ brushCycle:'펜/색 전환', eraserToggle:'지우개', sizeDown:"펜·지우개 작게", sizeUp:"펜·지우개 크게", memoOff:"메모 모드 끄기", undo:"되돌리기", redo:"다시 실행", zoomIn:"확대", zoomOut:"축소", prevPage:"이전 페이지", nextPage:"다음 페이지" },
+        labels:{ brushCycle:'펜/색 전환', eraserToggle:'지우개', sizeDown:"펜·지우개 작게", sizeUp:"펜·지우개 크게", memoOff:"메모 모드 끄기", undo:"되돌리기", redo:"다시 실행", zoomIn:"확대", zoomOut:"축소", zoomReset:"배율 초기화", panHold:"시트 이동(누르고 있기)", prevPage:"이전 페이지", nextPage:"다음 페이지" },
         desc:{
           brushCycle:"펜 켜기 · 다시 누르면 색상 순환",
           eraserToggle:"지우개 켜기 · 다시 눌러도 유지",
@@ -5429,7 +5443,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       zh: {
         title:'快捷键设置',
         none:'未设置', pressKey:'按键', clear:'清除', clearAll:'全部清除', suggested:'恢复默认',
-        labels:{ brushCycle:'画笔/颜色切换', eraserToggle:'橡皮擦', sizeDown:"缩小画笔/橡皮擦", sizeUp:"放大画笔/橡皮擦", memoOff:"关闭备注模式", undo:"撤销", redo:"重做", zoomIn:"放大", zoomOut:"缩小", prevPage:"上一页", nextPage:"下一页" },
+        labels:{ brushCycle:'画笔/颜色切换', eraserToggle:'橡皮擦', sizeDown:"缩小画笔/橡皮擦", sizeUp:"放大画笔/橡皮擦", memoOff:"关闭备注模式", undo:"撤销", redo:"重做", zoomIn:"放大", zoomOut:"缩小", zoomReset:"重置缩放", panHold:"移动摄影表（按住）", prevPage:"上一页", nextPage:"下一页" },
         desc:{
           brushCycle:"启用画笔 · 再次按下循环切换颜色",
           eraserToggle:"启用橡皮擦 · 再次按下保持启用",
@@ -23873,7 +23887,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function normalizeShortcutKeyFromEvent(event) {
-      const raw = String(event.key || '').trim().toLowerCase();
+      const raw = event.key === ' ' ? 'space' : String(event.key || '').toLowerCase();
       if (!raw || /^(?:control|shift|alt|altgraph|meta|os|capslock|numlock|process|dead|unidentified)$/.test(raw)) return '';
       const physical = /^(?:Key|Digit)(.)$/.exec(event.code || '');
       const key = physical && raw.length === 1 && raw > '~' ? physical[1].toLowerCase() : raw;
@@ -23910,8 +23924,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       let saved = {};
       try { saved = JSON.parse(localStorage.getItem(SHORTCUT_STORAGE_KEY) || 'null') || readSingleKeyShortcuts(); }
       catch (err) { console.warn('loadShortcutSettings failed, falling back to defaults', err); }
+      const taken = Object.values(saved).join(' ').split(' ');
       SHORTCUT_ACTIONS.forEach(function(action){
-        state.shortcuts[action] = typeof saved[action] === 'string' ? saved[action] : SHORTCUT_DEFAULTS[action];
+        state.shortcuts[action] = typeof saved[action] === 'string' ? saved[action]
+          : SHORTCUT_DEFAULTS[action].split(' ').filter(function(key){ return !taken.includes(key); }).join(' ');
       });
       refreshShortcutInputs();
     }
@@ -24024,13 +24040,14 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       redo:function(){ if (!isEditorHistoryBlocked()) contentRedo(); },
       zoomIn:zoomSheetIn,
       zoomOut:zoomSheetOut,
+      zoomReset:resetSheetZoom,
       prevPage:function(){ stepPreviewPage(-1); },
       nextPage:function(){ stepPreviewPage(1); }
     };
 
     function handleConfiguredShortcut(event) {
       if (isTypingLikeTarget(document.activeElement)) return;
-      const command = SHORTCUT_COMMANDS[shortcutActionForEvent(event)] || (normalizeShortcutKeyFromEvent(event) === 'home' && resetSheetZoom);
+      const command = SHORTCUT_COMMANDS[shortcutActionForEvent(event)];
       if (!command) return;
       event.preventDefault();
       command();
@@ -24174,23 +24191,21 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return !!state.previewSpacePanKey;
     }
 
-    function setPreviewSpacePanKey(active) {
-      state.previewSpacePanKey = !!active;
+    function setPreviewSpacePanKey(key) {
+      state.previewSpacePanKey = key;
       updatePreviewSpacePanCursor();
       if (!state.previewSpacePanKey && state.previewPan && state.previewPan.spacePan) cancelPreviewPan();
     }
 
     function handlePreviewSpacePanKeydown(event) {
-      if (!event || (event.key !== ' ' && event.code !== 'Space')) return false;
-      if (isTypingLikeTarget(event.target)) return false;
+      if (shortcutActionForEvent(event) !== 'panHold' || isTypingLikeTarget(event.target)) return false;
       event.preventDefault();
-      setPreviewSpacePanKey(true);
+      setPreviewSpacePanKey(event.code || event.key);
       return true;
     }
 
     function handlePreviewSpacePanKeyup(event) {
-      if (!event || (event.key !== ' ' && event.code !== 'Space')) return;
-      setPreviewSpacePanKey(false);
+      if (state.previewSpacePanKey === (event.code || event.key)) setPreviewSpacePanKey('');
     }
 
     function clearMemoPointerState() {
@@ -26652,7 +26667,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const memo = payload.memo || {};
         state.memoMode = !!memo.mode;
         state.textMemoEditMode = false;
-        state.previewSpacePanKey = false;
+        state.previewSpacePanKey = '';
         state.memoTool = memo.tool || 'pen';
         state.memoColor = memo.color || '#111111';
         state.memoPenSize = Number(memo.penSize) || 2;
@@ -28548,7 +28563,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       state.textMemoPointerIntent = null;
       state.activePastedImage = null;
       state.pastedImageDrag = null;
-      state.previewSpacePanKey = false;
+      state.previewSpacePanKey = '';
       if (opts.clearMemoContent) {
         state.memoPages = {};
         state.textMemoPages = {};
@@ -30084,7 +30099,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const action = input.dataset.shortcutAction;
         const key = normalizeShortcutKeyFromEvent(event);
         if (!key) return;
-        setShortcut(action, ['escape','backspace','delete'].includes(key) ? '' : key);
+        setShortcut(action, key);
         input.blur();
       });
     });
@@ -30278,7 +30293,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     window.addEventListener('blur', cancelCellLabelDrag);
     window.addEventListener('blur', cancelSerifuRangeDrag);
     window.addEventListener('blur', cancelCelTransferDrag);
-    window.addEventListener('blur', function(){ setPreviewSpacePanKey(false); });
+    window.addEventListener('blur', function(){ setPreviewSpacePanKey(''); });
     document.addEventListener('paste', handleClipboardPaste);
     document.addEventListener('keyup', handlePreviewSpacePanKeyup);
     document.addEventListener('touchmove', function(event){
