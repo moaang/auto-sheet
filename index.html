@@ -2255,7 +2255,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1091';
+    const APP_VERSION = '1092';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -2574,6 +2574,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     };
     const SHEET_HEADER_FIELDS = ['episode','title','cutNo','seconds','frames','author','page'];
     const SHEET_HEADER_INPUTS = SHEET_HEADER_FIELDS.concat('cutShared');
+    const SHEET_CUT_INPUTS = ['title','episode','cutNo','cutShared'];
     const SHEET_COMMAND_INPUTS = { timeline:'timelineCommandInput', dialog:'dialogManual', camera:'cameraManual' };
     const SHEET_MODE_INPUTS = ['exportFormatSelect'];
     const SHEET_WORK_INPUTS = SHEET_HEADER_INPUTS.concat(Object.values(SHEET_COMMAND_INPUTS), SHEET_MODE_INPUTS, ['languageSelect']);
@@ -3507,6 +3508,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1092", "One cut number for every stage", ["Work title, episode and cut number, including shared cuts, are now the same in every stage. Changing them in one stage changes them all. Duration and artist name stay separate for each stage.","New sheet also clears shared cut numbers."]],
         ["ver1091", "Transfers and repeats follow frames", ["Dragging a number or inbetween dot, or inserting frames in the command text, now moves cel-transfer arrows, repeat marks, number shapes and inbetween notes with it.","Loading another cut clears BOOK tags and names left from the previous one. Camera lines you wrote yourself keep their shapes and scales.","The number of key drawing columns stays the same when you switch stages."]],
         ["ver1090", "Marks stay with their cels", ["Moving, inserting, deleting or renaming cel lines keeps number shapes, inbetween notes, BOOK tags and column order with the right cel.","Cutting or stretching time and dragging a number move those marks with their frame. If a cut removes the start of a drawing, the rest keeps its number.","Adding an inbetween dot no longer erases blank stretches, and renaming a cel no longer moves dialogue back to its old position.","Deleting a camera line keeps edited memos and linked camera work on the right lines."]],
         ["ver1089", "Swapping cel names", ["Swapping the names of two cels in cel settings now keeps each cel's transfer arrows, repeat marks and frames before the cut in place."]],
@@ -3716,6 +3718,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1092", "カット番号を全段階で共通に", ["作品名、話数、カット番号(兼用カットを含む)がすべての段階で共通になりました。1つの段階で直すと、ほかの段階にも反映されます。尺と担当者名は段階ごとに別のままです。","「新規シート」で兼用カットの番号も消えます。"]],
         ["ver1091", "セル移動とリピートがコマに追従", ["番号や動画点をドラッグしたり、コマンドの行の途中にコマを足したりすると、セル移動の矢印、リピートの表記、番号の○△、動画点の文字も一緒に動きます。","別のカットを読み込むと、前のカットのBOOKタグと表示名は消えます。自分で書いたカメラの行は、形と倍率が残ります。","段階を切り替えても原画の欄数は変わりません。"]],
         ["ver1090", "セルに付けた表示のずれを修正", ["セルの行を移動・追加・削除したり名前を変えたりしても、番号の○△、動画点の文字、BOOKタグ、列の順番が正しいセルに残ります。","尺の編集や番号のドラッグでも、これらの表示がコマと一緒に動きます。絵の始まりを切っても、残りのコマは元の番号のままです。","動画点を付けても空の区間は消えず、セル名を変えても動かしたセリフは元の位置に戻りません。","カメラの行を消しても、直したメモとつながったカメラワークが正しい行に残ります。"]],
         ["ver1089", "セル名の入れ替え", ["セル設定で2つのセル名を入れ替えても、セル移動の矢印、リピートの表記、カット前のコマがそれぞれのセルに残ります。"]],
@@ -3925,6 +3928,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1092", "컷 번호를 모든 단계에 같이 적용", ["작품명, 화수, 컷 번호(겸용 컷 포함)가 모든 단계에서 같아졌습니다. 한 단계에서 고치면 다른 단계에도 적용됩니다. 길이와 담당자 이름은 단계마다 따로입니다.","「새 시트」를 누르면 겸용 컷 번호도 지워집니다."]],
         ["ver1091", "셀 이관과 리피트가 코마를 따라감", ["번호나 동화점을 끌거나 명령 줄 중간에 코마를 끼우면 셀 이관 화살표, 리피트 표기, 번호의 ○△, 동화점 글자도 함께 움직입니다.","다른 컷을 불러오면 앞 컷의 BOOK 태그와 표시 이름이 지워집니다. 직접 쓴 카메라 줄은 모양과 배율이 남습니다.","단계를 바꿔도 원화 칸 수가 달라지지 않습니다."]],
         ["ver1090", "셀에 붙은 표시가 어긋나던 문제 수정", ["셀 줄을 옮기거나 넣거나 지우거나 이름을 바꿔도 번호의 ○△, 동화점 글자, BOOK 태그, 칸 순서가 제 셀에 남습니다.","길이를 편집하거나 번호를 끌어도 이 표시들이 코마를 따라갑니다. 그림의 시작 부분을 잘라도 남은 코마는 원래 번호를 유지합니다.","동화점을 찍어도 빈 구간이 지워지지 않고, 셀 이름을 바꿔도 옮겨 둔 대사가 원래 자리로 돌아가지 않습니다.","카메라 줄을 지워도 고친 메모와 이어진 카메라 워크가 제 줄에 남습니다."]],
         ["ver1089", "셀 이름 맞바꾸기", ["셀 설정에서 두 셀의 이름을 서로 바꿔도 셀 이관 화살표, 리피트 표기, 컷 시작 전 코마가 각각 제 셀에 남습니다."]],
@@ -4134,6 +4138,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1092", "所有阶段共用镜头编号", ["作品名、集数和镜头编号（包括兼用镜头）现在在所有阶段中保持一致。在一个阶段修改后，其他阶段也会随之改变。时长和负责人姓名仍按阶段分开。","点击“新建摄影表”时，兼用镜头编号也会清除。"]],
         ["ver1091", "图层移交和重复标记跟随画格", ["拖动编号或动画点，或在命令行中间插入画格时，图层移交箭头、重复标记、编号的○△和动画点文字会一起移动。","读取其他镜头时，会清除上一个镜头的BOOK标签和显示名称。自己写的镜头行会保留形状和倍率。","切换阶段时，原画列数不再改变。"]],
         ["ver1090", "修正图层标记错位", ["移动、插入、删除图层行或改名后，编号的○△、动画点文字、BOOK标签和列顺序都会留在正确的图层上。","编辑时长或拖动编号时，这些标记会跟随画格移动。剪掉一张画的开头后，剩余画格仍保留原编号。","添加动画点不再清除空白区间，更改图层名称也不再让移动过的台词回到原位。","删除镜头行后，修改过的备注和相连的镜头运动会留在正确的行上。"]],
         ["ver1089", "互换图层名称", ["在图层设置中互换两个图层的名称时，移交箭头、重复标记和镜头开始前的画格会各自留在原来的图层上。"]],
@@ -23230,7 +23235,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     function applySheetStageContent(content) {
       const { cellColumnCount, inbetweenColumnCount } = readContentColumns();
-      applyContentSnapshot(Object.assign({}, content, { cellColumnCount, inbetweenColumnCount }), { render:false });
+      const header = Object.assign({}, content.header, readSheetInputs(SHEET_CUT_INPUTS));
+      applyContentSnapshot(Object.assign({}, content, { header, cellColumnCount, inbetweenColumnCount }), { render:false });
     }
 
     function switchSheetStage(stageId) {
@@ -26209,7 +26215,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       resetSheetTransientState({ clearMemoContent:true, clearPastedImages:true });
       state.memoMode = false;
       state.positionMode = false;
-      ['cutNo', 'seconds', 'frames'].forEach(function(id){
+      ['cutNo', 'cutShared', 'seconds', 'frames'].forEach(function(id){
         const input = document.getElementById(id);
         if (input) input.value = '';
       });
