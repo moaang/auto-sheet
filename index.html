@@ -2254,7 +2254,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1084';
+    const APP_VERSION = '1085';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -17978,7 +17978,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         button.style.left=box.x+'px';button.style.top=(box.y-previewTop)+'px';button.style.width=box.w+'px';button.style.height=box.h+'px';
         if (tagBox) {
           const icon=el('svg',{viewBox:'0 0 '+box.w+' '+box.h,'aria-hidden':'true'});
-          renderLayerNameTagShape(tagBox.members[0],Object.assign({},tagBox,{x:0,y:0}),false,icon);button.appendChild(icon);
+          renderLayerNameTagShape(Object.assign({},tagBox,{x:0,y:0}),false,icon);button.appendChild(icon);
         } else button.textContent=label;
         const key=function(){return keys.includes(host.dataset.selectedOrder)?host.dataset.selectedOrder:keys[0];};
         button.addEventListener('click',function(){select(key());});
@@ -18003,7 +18003,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         }));
         signature=nextSignature;
         const data=cellOrderPreviewData(displayRows),area={x:0,y:0,w:Math.max(1,data.entries.length)*58,h:30};
-        const boxes=layoutLayerNameTagGroups(data.tags,data.entries,area,undefined,{singleLine:true});
+        const boxes=layoutLayerNameTagGroups(data.tags,data.entries,area,{singleLine:true});
         previewTop=Math.min(previewTop,...boxes.map(function(box){return box.y;}));
         previewLeft=Math.min(previewLeft,...boxes.map(function(box){return box.x;}));const minX=previewLeft,maxX=Math.max(area.w,...boxes.map(function(box){return box.x+box.w;}));
         preview.style.width=(maxX-minX)+'px';preview.style.height=(30-previewTop)+'px';preview.replaceChildren();
@@ -18297,158 +18297,122 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       };
     }
 
-    const LAYER_NAME_TAG_HEADER_MIN_TOP = 180;
-
     function groupLayerNameTags(tags, entries) {
       const groups = new Map();
-      (tags || []).forEach(function(tag){
-        const index = entries.findIndex(function(entry){ return entry.uid === tag.uid; });
-        if (index < 0) return;
+      for (const tag of tags || []) {
+        const index = entries.findIndex(entry => entry.uid === tag.uid);
+        if (index < 0) continue;
         const boundary = index + (tag.snap === 'left' ? 0 : tag.snap === 'right' ? 1 : 0.5);
-        if (!groups.has(boundary)) groups.set(boundary, { boundary:boundary, members:[] });
-        groups.get(boundary).members.push(tag);
-      });
-      return Array.from(groups.values()).sort(function(a,b){ return a.boundary - b.boundary; }).map(function(group){
-        let sourceOrder=0, manualOrder=-group.members.length;
-        group.members=group.members.map(function(tag){
-          const automatic=tag.autoBookTag||tag.autoTextBookTag;
-          return {tag:tag,order:automatic?sourceOrder++:Number.isFinite(tag.bookOrder)?tag.bookOrder:manualOrder++};
-        }).sort(function(a,b){return a.order-b.order;}).map(function(item){return item.tag;});
-        return group;
-      });
-    }
-    function formatLayerNameTagGroup(members) {
-      const names = members.map(function(tag) { return String(tag.text || 'NAME'); });
-      const numbered = names.map(function(name) { return /^(BOOK)\s*(\d+)$/i.exec(name); });
-      if (names.length > 1 && numbered.every(Boolean)) {
-        const rawNumbers = numbered.map(function(match) { return match[2]; });
-        const padded = rawNumbers.some(function(value) { return /^0\d/.test(value); });
-        if (padded && rawNumbers.some(function(value) { return value.length !== rawNumbers[0].length; })) return names.join(' / ');
-        const numbers = rawNumbers.map(Number);
-        if (numbers.length >= 3 && numbers.every(function(n, i) { return Number.isSafeInteger(n) && (i === 0 || n === numbers[i - 1] + 1); })) {
-          return 'BOOK' + rawNumbers[0] + '〜' + rawNumbers[rawNumbers.length - 1];
-        }
-        return 'BOOK' + rawNumbers.join(',');
+        if (!groups.has(boundary)) groups.set(boundary, []);
+        groups.get(boundary).push(tag);
       }
-      return names.join(' / ');
+      return [...groups].sort((a, b) => a[0] - b[0]).map(([boundary, group]) => {
+        let sourceOrder = 0, manualOrder = -group.length;
+        const ordered = group.map(tag => ({ tag, order: tag.autoBookTag || tag.autoTextBookTag ? sourceOrder++
+          : Number.isFinite(tag.bookOrder) ? tag.bookOrder : manualOrder++ }));
+        return { boundary, members: ordered.sort((a, b) => a.order - b.order).map(item => item.tag) };
+      });
     }
+
+    function formatLayerNameTagGroup(members) {
+      const names = members.map(tag => String(tag.text || 'NAME'));
+      const numbers = names.map(name => /^BOOK\s*(\d+)$/i.exec(name)?.[1]);
+      const padded = numbers.some(value => /^0\d/.test(value));
+      if (names.length < 2 || !numbers.every(Boolean) || (padded && numbers.some(value => value.length !== numbers[0].length))) return names.join(' / ');
+      const consecutive = numbers.every((value, i) => Number.isSafeInteger(Number(value)) && (i === 0 || Number(value) === Number(numbers[i - 1]) + 1));
+      return 'BOOK' + (numbers.length > 2 && consecutive ? numbers[0] + '〜' + numbers[numbers.length - 1] : numbers.join(','));
+    }
+
     function createLayerNameTagTextMeasure() {
       const context = document.createElement('canvas').getContext('2d'), widths = new Map();
-      return function(value, fontSize) {
+      return (value, fontSize) => {
         const key = fontSize + '|' + value;
         if (!widths.has(key)) {
-          context.font = '600 ' + fontSize + 'px ' + TIMESHEET_CAMERA_FONT;
-          const metrics = context.measureText(value);
-          widths.set(key, Math.max(metrics.width, Math.abs(metrics.actualBoundingBoxLeft || 0) + Math.abs(metrics.actualBoundingBoxRight || 0)));
+          const metrics = measureTimesheetCameraText(context, value, fontSize);
+          widths.set(key, Math.max(metrics.width, Math.abs(metrics.actualBoundingBoxLeft) + Math.abs(metrics.actualBoundingBoxRight)));
         }
         return widths.get(key);
       };
     }
+
     function wrapLayerNameTagText(text, fontSize, maxTextWidth, measureText) {
-      const lines = [], numbered = /^BOOK\s*([\d,〜]+)$/i.exec(text);
-      if (numbered) {
-        lines.push('B', 'O', 'O', 'K');
-        let chunk = '';
-        numbered[1].split(',').forEach(function(number) {
-          const next = chunk ? chunk + ',' + number : number;
-          if (chunk && measureText(next, fontSize) > maxTextWidth) { lines.push(chunk); chunk = number; }
-          else chunk = next;
-        });
-        if (chunk) lines.push(chunk);
-      } else Array.from(text.replace(/\s+/g, '')).forEach(function(char) { lines.push(char); });
-      return lines;
-    }
-    function splitLayerNameTagColumns(lines, maxRows) {
-      const rows = Math.max(1, maxRows), count = Math.max(1, Math.ceil(lines.length / rows));
-      const rowsPerColumn = Math.ceil(lines.length / count), columns = [];
-      for (let i = 0; i < lines.length; i += rowsPerColumn) columns.push(lines.slice(i, i + rowsPerColumn));
-      return columns.length ? columns : [[]];
-    }
-    function fitLayerNameTagText(lines, available, fontSize, measureText) {
-      const size = fontSize, lineH = size * 1.2, pad = size * 1.4;
-      const maxRows = Number.isFinite(available) ? Math.max(1, Math.floor((available - pad) / lineH)) : Math.max(1, lines.length);
-      const columns = splitLayerNameTagColumns(lines, maxRows);
-      const colWidths = columns.map(function(column) { return Math.max(size * 2.2, ...column.map(function(line) { return measureText(line, size) + size * 1.2; })); });
-      return { columns: columns, colWidths: colWidths, w: colWidths.reduce(function(sum, width) { return sum + width; }, 0), h: Math.max(size * 2.8, Math.max(...columns.map(function(column) { return column.length; })) * lineH + pad), fontSize: size, lineH: lineH };
-    }
-    function layoutLayerNameTagGroups(tags, entries, labelArea, minTop, options) {
-      options = options || {};
-      const groups = groupLayerNameTags(tags, entries), colW = labelArea.w / Math.max(1, entries.length);
-      if (!groups.length) return [];
-      const measureText = options.measureText || createLayerNameTagTextMeasure();
-      const floor = Number.isFinite(minTop) ? minTop : -Infinity, bottomAnchor = labelArea.y - 6;
-      const left = Number.isFinite(options.pageLeft) ? options.pageLeft : -Infinity;
-      const right = Number.isFinite(options.pageRight) ? options.pageRight : Infinity;
-      const available = bottomAnchor - floor;
-      if (available <= 0) {
-        if (options.onUnplaced) groups.forEach(group => group.members.forEach(options.onUnplaced));
-        return [];
+      const numbered = /^BOOK\s*([\d,〜]+)$/i.exec(text);
+      if (!numbered) return Array.from(text.replace(/\s+/g, ''));
+      const lines = ['B', 'O', 'O', 'K'];
+      let chunk = '';
+      for (const number of numbered[1].split(',')) {
+        const next = chunk ? chunk + ',' + number : number;
+        if (chunk && measureText(next, fontSize) > maxTextWidth) { lines.push(chunk); chunk = number; }
+        else chunk = next;
       }
-      let best = [];
-      let fontSize = Math.min(10, available / 2.8);
-      for (let pass = 0; pass < 128; pass++) {
+      return chunk ? [...lines, chunk] : lines;
+    }
+
+    function fitLayerNameTagText(lines, available, fontSize, measureText) {
+      const lineH = fontSize * 1.2, pad = fontSize * 1.4;
+      const maxRows = Math.max(1, Math.floor((available - pad) / lineH));
+      const count = Math.max(1, Math.ceil(lines.length / maxRows)), rows = Math.ceil(lines.length / count);
+      const columns = Array.from({ length: count }, (_, i) => lines.slice(i * rows, (i + 1) * rows));
+      const colWidths = columns.map(column => Math.max(fontSize * 2.2, ...column.map(line => measureText(line, fontSize) + fontSize * 1.2)));
+      return { columns, colWidths, fontSize, lineH, w: colWidths.reduce((sum, width) => sum + width, 0), h: Math.max(fontSize * 2.8, rows * lineH + pad) };
+    }
+
+    function layoutLayerNameTagGroups(tags, entries, labelArea, { minTop = -Infinity, pageLeft = -Infinity, pageRight = Infinity, singleLine = false, onUnplaced } = {}) {
+      const groups = groupLayerNameTags(tags, entries), colW = labelArea.w / Math.max(1, entries.length);
+      const bottomAnchor = labelArea.y - 6, available = bottomAnchor - minTop;
+      const maxTextWidth = Math.max(28, Math.min(100, colW * 1.8) - 12), measureText = createLayerNameTagTextMeasure();
+      let best = [], fontSize = Math.min(10, available / 2.8);
+      for (let pass = 0; available > 0 && pass < 128; pass++) {
         const placed = [];
-        groups.forEach(function(group) {
-          const text = formatLayerNameTagGroup(group.members);
-          const maxTextWidth = Math.max(28, Math.min(100, colW * 1.8) - 12);
-          const lines = options.singleLine && measureText(text, fontSize) <= maxTextWidth ? [text] : wrapLayerNameTagText(text, fontSize, maxTextWidth, measureText);
+        for (const { boundary, members } of groups) {
+          const text = formatLayerNameTagGroup(members);
+          const lines = singleLine && measureText(text, fontSize) <= maxTextWidth ? [text] : wrapLayerNameTagText(text, fontSize, maxTextWidth, measureText);
           const fit = fitLayerNameTagText(lines, available, fontSize, measureText);
-          const xCenter = labelArea.x + group.boundary * colW, x = xCenter - fit.w / 2;
+          const x = labelArea.x + boundary * colW - fit.w / 2;
           let bottom = bottomAnchor, collision;
-          while ((collision = placed.find(function(other) { return x < other.x + other.w + 4 && x + fit.w + 4 > other.x && bottom > other.y - 4 && bottom - fit.h < other.y + other.h + 4; }))) bottom = collision.y - 4;
+          while ((collision = placed.find(other => x < other.x + other.w + 4 && x + fit.w + 4 > other.x && bottom > other.y - 4 && bottom - fit.h < other.y + other.h + 4))) bottom = collision.y - 4;
           const y = bottom - fit.h;
-          if (y >= floor && x >= left && x + fit.w <= right) {
-            placed.push(Object.assign({}, fit, { x, y, xCenter, colW, labelArea, members: group.members }));
-          }
-        });
+          if (y >= minTop && x >= pageLeft && x + fit.w <= pageRight) placed.push({ ...fit, x, y, members });
+        }
         if (placed.length === groups.length) return placed;
         if (fontSize >= 6 && placed.length > best.length) best = placed;
         fontSize *= 0.9;
       }
-      if (options.onUnplaced) {
-        const rendered = new Set(best.flatMap(box => box.members));
-        groups.forEach(group => group.members.forEach(function(member) {
-          if (!rendered.has(member)) options.onUnplaced(member);
-        }));
-      }
+      const rendered = new Set(best.flatMap(box => box.members));
+      if (onUnplaced) groups.flatMap(group => group.members).filter(tag => !rendered.has(tag)).forEach(tag => onUnplaced(tag));
       return best;
     }
-    function layerNameTagShape(box) {
-      const x = box.x, y = box.y, w = box.w, h = box.h, scale = box.fontSize / 10;
-      const corner = 5 * scale, tip = 8 * scale, halfTip = 6 * scale, tipX = x + w / 2;
-      const path = 'M ' + (x + corner) + ' ' + y + ' L ' + (x + w - corner) + ' ' + y + ' Q ' + (x + w) + ' ' + y + ' ' + (x + w) + ' ' + (y + corner)
-        + ' L ' + (x + w) + ' ' + (y + h - tip) + ' L ' + (tipX + halfTip) + ' ' + (y + h - tip) + ' L ' + tipX + ' ' + (y + h) + ' L ' + (tipX - halfTip) + ' ' + (y + h - tip)
-        + ' L ' + x + ' ' + (y + h - tip) + ' L ' + x + ' ' + (y + corner) + ' Q ' + x + ' ' + y + ' ' + (x + corner) + ' ' + y + ' Z';
-      const texts = []; let colX = x;
-      box.columns.forEach(function(column, index) {
-        const width = box.colWidths[index];
-        column.forEach(function(value, row) { texts.push({ x: colX + width / 2, y: y + 7 * scale + row * box.lineH, value: value }); });
-        colX += width;
+
+    function drawLayerNameTag(box, emit) {
+      const { x, y, w, h, fontSize } = box, scale = fontSize / 10;
+      const corner = 5 * scale, tip = 8 * scale, halfTip = 6 * scale, tipX = x + w / 2, right = x + w, bottom = y + h - tip;
+      const d = ['M', x + corner, y, 'L', right - corner, y, 'Q', right, y, right, y + corner, 'L', right, bottom, 'L', tipX + halfTip, bottom,
+        'L', tipX, y + h, 'L', tipX - halfTip, bottom, 'L', x, bottom, 'L', x, y + corner, 'Q', x, y, x + corner, y, 'Z'].join(' ');
+      emit('path', { d, fill: 'rgba(255,255,255,.92)', stroke: '#111', 'stroke-width': TIMESHEET_MARK_STROKE });
+      let left = x;
+      box.columns.forEach((column, index) => {
+        const center = left + box.colWidths[index] / 2;
+        column.forEach((value, row) => emit('text', { x: center, y: y + 7 * scale + row * box.lineH, fill: '#111', 'font-size': fontSize, 'font-family': TIMESHEET_CAMERA_FONT,
+          'font-weight': 600, 'text-anchor': 'middle', 'dominant-baseline': 'hanging', 'pointer-events': 'none' }, value));
+        left += box.colWidths[index];
       });
-      return { path: path, texts: texts };
     }
 
-    function renderLayerNameTagShape(tag, box, interactive, container) {
-      const group = el('g', { 'pointer-events':interactive ? 'all' : 'none' });
-      const shape = layerNameTagShape(box);
-      group.appendChild(el('path', { d:shape.path, fill:'rgba(255,255,255,.92)', stroke:'#111', 'stroke-width':TIMESHEET_MARK_STROKE }));
-      group.setAttribute('data-layer-tag-ids', box.members.map(function(item){ return item.id; }).join(' '));
+    function renderLayerNameTagShape(box, interactive, container) {
+      const group = el('g', { 'pointer-events':interactive ? 'all' : 'none', 'data-layer-tag-ids':box.members.map(function(item){ return item.id; }).join(' ') });
       const title = el('title', {}, box.members.map(function(item){ return item.text; }).join(' / ')); group.appendChild(title);
-      shape.texts.forEach(function(text){
-        group.appendChild(el('text', { x:text.x, y:text.y, fill:'#111', 'font-size':box.fontSize, 'font-family':TIMESHEET_CAMERA_FONT, 'font-weight':'600', 'text-anchor':'middle', 'dominant-baseline':'hanging', 'pointer-events':'none' }, text.value));
-      });
+      drawLayerNameTag(box, function(type, attrs, value) { group.appendChild(el(type, attrs, value)); });
       if (interactive) {
         group.style.cursor = 'pointer';
         group.setAttribute('role','button'); group.setAttribute('tabindex','0');
         group.setAttribute('aria-label', cellSettingsText('title') + ': ' + title.textContent);
-        const open = function(event){ event.preventDefault(); event.stopPropagation(); openCellSettingsDialog(tag.id); };
+        const open = function(event){ event.preventDefault(); event.stopPropagation(); openCellSettingsDialog(box.members[0].id); };
         group.addEventListener('click', open);
         attachContextAction(group, open);
         group.addEventListener('keydown', function(event){ if (event.key === 'Enter' || event.key === ' ') open(event); });
         group.addEventListener('pointerdown', function(event){ event.stopPropagation(); });
       }
       container.appendChild(group);
-
     }
 
     let layerNameTagPreviewLayout = null;
@@ -18472,8 +18436,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         blocks.forEach(function(block){
           const geometry = getSheetBlockGeometry(layout, block);
           if (!geometry) return;
-          layoutLayerNameTagGroups(getLayerNameTagList(), layout.originalEntries || [], getCellLabelArea(geometry), LAYER_NAME_TAG_HEADER_MIN_TOP, {pageLeft:1,pageRight:PAGE_W-1, onUnplaced:tag => unplaced.add(tag.text)}).forEach(function(box){
-            renderLayerNameTagShape(box.members[0], box, live && !state.memoMode && !state.positionMode && !state.textMemoEditMode && !state.shakuMode, container);
+          layoutLayerNameTagGroups(getLayerNameTagList(), layout.originalEntries || [], getCellLabelArea(geometry), {minTop:180, pageLeft:1, pageRight:PAGE_W-1, onUnplaced:tag => unplaced.add(tag.text)}).forEach(function(box){
+            renderLayerNameTagShape(box, live && !state.memoMode && !state.positionMode && !state.textMemoEditMode && !state.shakuMode, container);
           });
         });
         const previous = live && svg.querySelector('[data-layer-name-tags]');
