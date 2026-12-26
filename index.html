@@ -2255,7 +2255,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1092';
+    const APP_VERSION = '1093';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -3508,6 +3508,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1093", "Shared cuts from CLIP files", ["When every timeline in a CLIP file is named with a cut number, the numbers are filled in as a shared-cut list. Each timeline becomes a stage with its own cut circled.","In a shared-cut sheet the list is the same in every stage, but each stage keeps its own circled cut.","Loading a different cut clears the previous shared-cut list.","New sheet now leaves a single empty stage. Undo brings the others back."]],
         ["ver1092", "One cut number for every stage", ["Work title, episode and cut number, including shared cuts, are now the same in every stage. Changing them in one stage changes them all. Duration and artist name stay separate for each stage.","New sheet also clears shared cut numbers."]],
         ["ver1091", "Transfers and repeats follow frames", ["Dragging a number or inbetween dot, or inserting frames in the command text, now moves cel-transfer arrows, repeat marks, number shapes and inbetween notes with it.","Loading another cut clears BOOK tags and names left from the previous one. Camera lines you wrote yourself keep their shapes and scales.","The number of key drawing columns stays the same when you switch stages."]],
         ["ver1090", "Marks stay with their cels", ["Moving, inserting, deleting or renaming cel lines keeps number shapes, inbetween notes, BOOK tags and column order with the right cel.","Cutting or stretching time and dragging a number move those marks with their frame. If a cut removes the start of a drawing, the rest keeps its number.","Adding an inbetween dot no longer erases blank stretches, and renaming a cel no longer moves dialogue back to its old position.","Deleting a camera line keeps edited memos and linked camera work on the right lines."]],
@@ -3718,6 +3719,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1093", "CLIPの兼用カット", ["CLIPのタイムライン名がすべてカット番号なら、兼用カットの一覧としてカット番号欄に入ります。タイムラインごとに段階ができ、それぞれのカットに丸が付きます。","兼用カットの一覧は全段階で共通で、丸は段階ごとに別です。","別のカットを読み込むと、前の兼用カットの一覧は消えます。","「新規シート」で段階も空の1つだけになります。元に戻すと、ほかの段階も戻ります。"]],
         ["ver1092", "カット番号を全段階で共通に", ["作品名、話数、カット番号(兼用カットを含む)がすべての段階で共通になりました。1つの段階で直すと、ほかの段階にも反映されます。尺と担当者名は段階ごとに別のままです。","「新規シート」で兼用カットの番号も消えます。"]],
         ["ver1091", "セル移動とリピートがコマに追従", ["番号や動画点をドラッグしたり、コマンドの行の途中にコマを足したりすると、セル移動の矢印、リピートの表記、番号の○△、動画点の文字も一緒に動きます。","別のカットを読み込むと、前のカットのBOOKタグと表示名は消えます。自分で書いたカメラの行は、形と倍率が残ります。","段階を切り替えても原画の欄数は変わりません。"]],
         ["ver1090", "セルに付けた表示のずれを修正", ["セルの行を移動・追加・削除したり名前を変えたりしても、番号の○△、動画点の文字、BOOKタグ、列の順番が正しいセルに残ります。","尺の編集や番号のドラッグでも、これらの表示がコマと一緒に動きます。絵の始まりを切っても、残りのコマは元の番号のままです。","動画点を付けても空の区間は消えず、セル名を変えても動かしたセリフは元の位置に戻りません。","カメラの行を消しても、直したメモとつながったカメラワークが正しい行に残ります。"]],
@@ -3928,6 +3930,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1093", "CLIP의 겸용 컷", ["CLIP의 타임라인 이름이 모두 컷 번호이면 겸용 컷 목록으로 컷 번호 칸에 들어갑니다. 타임라인마다 단계가 생기고 제 컷에 동그라미가 붙습니다.","겸용 컷 목록은 모든 단계에서 같고, 동그라미는 단계마다 따로입니다.","다른 컷을 불러오면 앞의 겸용 컷 목록이 지워집니다.","「새 시트」를 누르면 단계도 빈 것 하나만 남습니다. 실행취소하면 다른 단계도 돌아옵니다."]],
         ["ver1092", "컷 번호를 모든 단계에 같이 적용", ["작품명, 화수, 컷 번호(겸용 컷 포함)가 모든 단계에서 같아졌습니다. 한 단계에서 고치면 다른 단계에도 적용됩니다. 길이와 담당자 이름은 단계마다 따로입니다.","「새 시트」를 누르면 겸용 컷 번호도 지워집니다."]],
         ["ver1091", "셀 이관과 리피트가 코마를 따라감", ["번호나 동화점을 끌거나 명령 줄 중간에 코마를 끼우면 셀 이관 화살표, 리피트 표기, 번호의 ○△, 동화점 글자도 함께 움직입니다.","다른 컷을 불러오면 앞 컷의 BOOK 태그와 표시 이름이 지워집니다. 직접 쓴 카메라 줄은 모양과 배율이 남습니다.","단계를 바꿔도 원화 칸 수가 달라지지 않습니다."]],
         ["ver1090", "셀에 붙은 표시가 어긋나던 문제 수정", ["셀 줄을 옮기거나 넣거나 지우거나 이름을 바꿔도 번호의 ○△, 동화점 글자, BOOK 태그, 칸 순서가 제 셀에 남습니다.","길이를 편집하거나 번호를 끌어도 이 표시들이 코마를 따라갑니다. 그림의 시작 부분을 잘라도 남은 코마는 원래 번호를 유지합니다.","동화점을 찍어도 빈 구간이 지워지지 않고, 셀 이름을 바꿔도 옮겨 둔 대사가 원래 자리로 돌아가지 않습니다.","카메라 줄을 지워도 고친 메모와 이어진 카메라 워크가 제 줄에 남습니다."]],
@@ -4138,6 +4141,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1093", "CLIP 的兼用镜头", ["CLIP 的时间轴名称全部是镜头编号时，会作为兼用镜头列表填入镜头编号栏。每条时间轴成为一个阶段，并圈出各自的镜头。","兼用镜头列表在所有阶段中相同，圆圈则按阶段分开。","读取其他镜头时，会清除之前的兼用镜头列表。","点击“新建摄影表”后，只保留一个空阶段。撤销后，其他阶段也会恢复。"]],
         ["ver1092", "所有阶段共用镜头编号", ["作品名、集数和镜头编号（包括兼用镜头）现在在所有阶段中保持一致。在一个阶段修改后，其他阶段也会随之改变。时长和负责人姓名仍按阶段分开。","点击“新建摄影表”时，兼用镜头编号也会清除。"]],
         ["ver1091", "图层移交和重复标记跟随画格", ["拖动编号或动画点，或在命令行中间插入画格时，图层移交箭头、重复标记、编号的○△和动画点文字会一起移动。","读取其他镜头时，会清除上一个镜头的BOOK标签和显示名称。自己写的镜头行会保留形状和倍率。","切换阶段时，原画列数不再改变。"]],
         ["ver1090", "修正图层标记错位", ["移动、插入、删除图层行或改名后，编号的○△、动画点文字、BOOK标签和列顺序都会留在正确的图层上。","编辑时长或拖动编号时，这些标记会跟随画格移动。剪掉一张画的开头后，剩余画格仍保留原编号。","添加动画点不再清除空白区间，更改图层名称也不再让移动过的台词回到原位。","删除镜头行后，修改过的备注和相连的镜头运动会留在正确的行上。"]],
@@ -23185,6 +23189,12 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
 
+    function resetSheetStages() {
+      state.stages = [makeDefaultSheetStage()];
+      state.activeStageId = state.stages[0].id;
+      refreshSheetStageUI();
+    }
+
     function getSheetStages() {
       if (!Array.isArray(state.stages)) state.stages = [];
       if (!state.stages.length) {
@@ -23236,6 +23246,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     function applySheetStageContent(content) {
       const { cellColumnCount, inbetweenColumnCount } = readContentColumns();
       const header = Object.assign({}, content.header, readSheetInputs(SHEET_CUT_INPUTS));
+      if (getSharedCutNumbers().includes(content.header?.cutNo)) header.cutNo = content.header.cutNo;
       applyContentSnapshot(Object.assign({}, content, { header, cellColumnCount, inbetweenColumnCount }), { render:false });
     }
 
@@ -23470,12 +23481,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     function applySheetStagesFromPayload(payload) {
       const raw = payload && payload.stages;
       const rawList = raw && Array.isArray(raw.list) ? raw.list : [];
-      if (!rawList.length) {
-        state.stages = [makeDefaultSheetStage()];
-        state.activeStageId = state.stages[0].id;
-        refreshSheetStageUI();
-        return;
-      }
+      if (!rawList.length) { resetSheetStages(); return; }
       state.stages = rawList.map(function(item){
         const code = normalizeSheetStageCode(item && item.code);
         return {
@@ -26215,6 +26221,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       resetSheetTransientState({ clearMemoContent:true, clearPastedImages:true });
       state.memoMode = false;
       state.positionMode = false;
+      resetSheetStages();
       ['cutNo', 'cutShared', 'seconds', 'frames'].forEach(function(id){
         const input = document.getElementById(id);
         if (input) input.value = '';
@@ -27709,11 +27716,16 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return { title:title, episode:episode, cut:cut, stageName:sheetProcessStageName(process) };
     }
 
-    function createSheetImportIdentitySection(parsedName, app) {
+    function readSharedCutTimelines(reads) {
+      const cuts = Array.from(new Set(reads.map(function(read){ return String(read.timeline.TimeLineName || '').trim(); })));
+      return cuts.length > 1 && cuts.every(function(cut){ return SHEET_NAME_CUT_RE.test(cut); }) ? cuts : [];
+    }
+
+    function createSheetImportIdentitySection(parsedName, app, sharedCuts = []) {
       const identity = {
         title: parsedName.title || getSheetInputValue('title'),
         episode: parsedName.episode || '',
-        cutNo: parsedName.cut || getSheetInputValue('cutNo'),
+        cutNo: sharedCuts.join(',') || parsedName.cut || getSheetInputValue('cutNo'),
         stage: parsedName.stageName || ''
       };
       const idSection = document.createElement('section');
@@ -27741,13 +27753,15 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     function applySheetIdentity(identity) {
       if (!identity) return;
-      [['title', 'title'], ['episode', 'episode'], ['cutNo', 'cutNo']].forEach(function(pair) {
-        if (identity[pair[0]] == null) return;
-        const value = String(identity[pair[0]]).trim();
-        if (!value && pair[0] !== 'episode') return;
-        const node = getSheetInputNode(pair[1]);
-        if (node) node.value = value;
+      const work = function(){ return JSON.stringify(getSheetIdentityValues().slice(0, 2)); }, before = work();
+      ['title', 'episode'].forEach(function(key) {
+        if (identity[key] == null) return;
+        const value = String(identity[key]).trim();
+        if (value || key === 'episode') getSheetInputNode(key).value = value;
       });
+      const cut = String(identity.cutNo == null ? '' : identity.cutNo).trim();
+      if (before === work() && getSharedCutNumbers().includes(cut)) getSheetInputNode('cutNo').value = cut;
+      else if (cut) setCutNumberText(cut);
       saveHeaderMemoryNow();
       const stageName = String(identity.stage == null ? '' : identity.stage).trim().slice(0, SHEET_STAGE_NAME_MAX);
       const stage = getActiveSheetStage();
@@ -27835,7 +27849,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         }
         body.appendChild(tlSection);
 
-        const identityEditor = createSheetImportIdentitySection(parsedName, app);
+        const identityEditor = createSheetImportIdentitySection(parsedName, app, readSharedCutTimelines(reads));
         const identity = identityEditor.identity, idSection = identityEditor.element;
         if (reads.length > 1) {
           const idHint = document.createElement('div');
@@ -28256,6 +28270,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         applySheetIdentity(identity);
         stages.forEach(function(entry, index) {
           if (index > 0) pushNewSheetStage(SHEET_STAGE_CUSTOM_CODE, entry.label);
+          if (getSharedCutNumbers().includes(entry.label)) {
+            getSheetInputNode('cutNo').value = entry.label;
+            if (stages.length > 1) Object.assign(getActiveSheetStage(), { code:SHEET_STAGE_CUSTOM_CODE, customLabel:entry.label });
+          }
           resetImportedTimelineState();
           state.cellColumnPlacement = normalizeCellColumnPlacement(placement);
           state.sheetDirectives = entry.prerolls || [];
