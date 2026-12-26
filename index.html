@@ -2254,7 +2254,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1072';
+    const APP_VERSION = '1073';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -3506,6 +3506,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1073","Camera key names",["Key names of two or more characters, such as 13K, now appear as plain text in the camera column and memo area, without parentheses or ovals. Single-character names keep their circles."]],
         ["ver1072","Every shortcut can be changed",["Reset zoom (Home) and Move the sheet (Space) are now in Shortcut Settings.", "Backspace and Delete can be assigned too. Use Clear to remove a key."]],
         ["ver1071","Set any shortcut you like",["Shortcut Settings now accepts combinations with Ctrl (⌘), Shift and Alt.", "Undo and Redo show their standard keys there, and you can change or clear them.", "Opening a work file no longer replaces your shortcuts."]],
         ["ver1070","Translation updates",["Clarified what importing XDTS replaces, how drawings are counted, and when cel transfers are unavailable. The lip-sync guide now explains closed-mouth defaults and Japanese kana input."]],
@@ -3704,6 +3705,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1073","カメラのキー名の表記",["13Kのような2文字以上のキー名は、カメラ欄とメモ欄でかっこや楕円を付けず、文字だけで表示します。1文字のキー名の丸はそのままです。"]],
         ["ver1072","ショートカットをすべて変更可能に",["倍率を戻す（Home）とシートの移動（スペース）も、ショートカット設定で変えられます。", "BackspaceとDeleteも割り当てられます。キーを消すときは「解除」を押します。"]],
         ["ver1071","ショートカットを自由に設定",["ショートカット設定で、Ctrl（⌘）・Shift・Altとの組み合わせを指定できます。", "「元に戻す」「やり直す」も設定画面に現在のキーを表示し、変更・解除できます。", "作業ファイルを開いても、自分のショートカットは変わりません。"]],
         ["ver1070","操作案内の見直し",["XDTSの読み込みで置き換わる内容、動画枚数の数え方、セル移動ができない条件を明記しました。セリフシートの使い方に閉じ口の初期値とかな入力の説明を追加しました。"]],
@@ -3902,6 +3904,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1073","카메라 키 이름 표기",["13K처럼 두 글자 이상인 키 이름은 카메라 칸과 메모란에서 괄호와 타원 없이 글자만 표시합니다. 한 글자 이름의 동그라미는 그대로입니다."]],
         ["ver1072","모든 단축키를 바꿀 수 있음",["배율 초기화(Home)와 시트 이동(스페이스)도 단축키 설정에서 바꿀 수 있습니다.", "Backspace와 Delete도 지정할 수 있습니다. 키를 없앨 때는 「해제」를 누릅니다."]],
         ["ver1071","단축키를 자유롭게 지정",["단축키 설정에서 Ctrl(⌘)·Shift·Alt 조합도 지정할 수 있습니다.", "「되돌리기」「다시 실행」도 설정 창에 현재 키를 표시하며, 바꾸거나 해제할 수 있습니다.", "작업 파일을 열어도 내 단축키는 바뀌지 않습니다."]],
         ["ver1070","번역과 사용법 정리",["XDTS를 불러올 때 바뀌는 항목, 동화 매수 집계 방식, 셀 이관이 안 되는 조건을 명확히 했습니다. 대사 시트 사용법에 닫힌 입 기본값과 일본어 가나 입력 설명을 추가했습니다."]],
@@ -4100,6 +4103,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1073","摄影关键帧名称的写法",["13K等两个字符以上的关键帧名称，在摄影栏和备注栏中只显示文字，不再加括号或椭圆。单个字符的名称仍带圆圈。"]],
         ["ver1072","所有快捷键均可更改",["重置缩放（Home）和移动摄影表（空格）也可在快捷键设置中更改。", "Backspace和Delete也可以分配。要删除按键请点“清除”。"]],
         ["ver1071","自由设置快捷键",["快捷键设置现在支持与 Ctrl（⌘）、Shift、Alt 的组合。", "“撤销”“重做”也会在设置中显示当前按键，可以更改或清除。", "打开工作文件不再改变自己的快捷键。"]],
         ["ver1070","翻译与操作说明更新",["明确了导入 XDTS 时替换的内容、动画张数的统计方式和无法转移图层内容的条件。口型表使用说明补充了闭口默认值和日文假名输入说明。"]],
@@ -16746,14 +16750,14 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const scale = Math.min(1, Math.max(0.4, gap / (base * 2 + 6)));
         const r = base * scale;
         const single = Array.from(value).length === 1;
-        const clearance = single ? r : Math.max(r, measure('(' + value + ')', endpointTextSize(11) * scale).advance / 2 + 2);
+        const clearance = single ? r : Math.max(r, measure(value, endpointTextSize(11) * scale).advance / 2 + 2);
         const cx = clamp(timesheetCameraKeyX(laneX, gap), x + r + 2, right - r - 2);
         const tip = Math.max(x + 3, cx - clearance);
         const tail = Math.max(x + 1, Math.min(laneX - 8, tip - 3));
         if (hasTick) stroke(tail, mid, tip, mid, 1.6);
         stroke(cx - clearance, mid - r, cx + clearance, mid + r, 1.1);
-        endpoints.push({cx, mid, value, annotation, r, scale, single, hasTick, tail, tip});
-        return { cx, r, scale };
+        endpoints.push({cx, mid, value, annotation, r, scale, single, clearance, hasTick, tail, tip});
+        return { cx, r, scale, clearance };
       }
       function polygon(points, fill = 'rgba(31,111,235,.42)', sw = 1.4) {
         emit('polygon', { points: points.map(p => p.join(',')).join(' '), fill, stroke: '#111',
@@ -16857,7 +16861,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         for (const key of endpoints) {
           if (key.hasTick) emit('line', { x1:key.tail, y1:key.mid, x2:key.tip, y2:key.mid, stroke:'#111', 'stroke-width':1.6 });
         }
-        for (const {cx, mid, value, annotation, r, scale, single} of endpoints) {
+        for (const {cx, mid, value, annotation, r, scale, single, clearance} of endpoints) {
           if (single) {
             const border = 1.1;
             emit('circle', { cx, cy:mid, r, fill:'#fff', stroke:'#111', 'stroke-width':border });
@@ -16868,11 +16872,11 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
               ink = measure(value, size);
             }
             print(characters(ink, cx - (ink.left + ink.right) / 2, mid), '#111', undefined, false);
-          } else label('(' + value + ')', cx, mid, endpointTextSize(11) * scale, 'middle', '#111', undefined, 1);
+          } else label(value, cx, mid, endpointTextSize(11) * scale, 'middle', '#111', undefined, 1);
           if (annotation) {
             const size = endpointTextSize(7) * scale;
-            if (cx + r + measure(annotation, size).right + 3 <= right) label(annotation, cx + r + 2, mid, size, 'start');
-            else label(annotation, cx - r - 2, mid, size, 'end');
+            if (cx + clearance + measure(annotation, size).right + 3 <= right) label(annotation, cx + clearance + 2, mid, size, 'start');
+            else label(annotation, cx - clearance - 2, mid, size, 'end');
           }
         }
       }
@@ -16962,9 +16966,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const text = (value, dx, dy, size, fill, weight) => emit('text', {
         x:x + dx*fit, y:y + dy*fit, fill, 'font-family':TIMESHEET_CAMERA_FONT, 'font-size':size*fit,
         'font-weight':weight, 'text-anchor':'middle', 'dominant-baseline':'central'}, value);
-      const rx = Math.max(8, key.label.length * 4.5 + 2);
-      if (rx === 8) emit('circle', {cx:x, cy:y, r:8*fit, fill:'none', stroke:'#171717', 'stroke-width':fit});
-      else emit('ellipse', {cx:x, cy:y, rx:rx*fit, ry:8*fit, fill:'none', stroke:'#171717', 'stroke-width':fit});
+      if (key.label.length === 1) emit('circle', {cx:x, cy:y, r:8*fit, fill:'none', stroke:'#171717', 'stroke-width':fit});
       text(key.label, 0, 0, 12, '#111', 600);
       if (key.scale) text(key.scale, 0, 14, TIMESHEET_KEY_VALUE_SIZE, '#4c565a', 500);
       if (arrow) text('→', step/2, 0, 14, '#313637', 500);
@@ -17115,15 +17117,13 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         return null;
       }
       const placement = paint.endpoint(guideX, y, value, annotation, rowH, markerStyle === '-');
-      return nameEdit ? makeCameraEndpointNameHit(placement, y, value, rowH, nameEdit) : null;
+      return nameEdit ? makeCameraEndpointNameHit(placement, y, rowH, nameEdit) : null;
     }
 
-    function makeCameraEndpointNameHit({ cx, r, scale }, cy, label, rowH, nameEdit) {
+    function makeCameraEndpointNameHit({ cx, r, scale, clearance }, cy, rowH, nameEdit) {
       const size = cellOutputSize(12) * scale;
-      const width = label.length === 1 ? r * 2 : (label.length + 2) * cellOutputSize(11) * scale * 0.62;
-      const x = cx - width / 2;
       const half = Math.max(r, size * 0.7, rowH * 0.6);
-      const hit = el('rect', { x:x - 2, y:cy - half, width:width + 4, height:half * 2, fill:'transparent', stroke:'none', 'pointer-events':'all', 'font-size':size, 'text-anchor':'start' });
+      const hit = el('rect', { x:cx - clearance - 2, y:cy - half, width:clearance * 2 + 4, height:half * 2, fill:'transparent', stroke:'none', 'pointer-events':'all', 'font-size':size, 'text-anchor':'start' });
       const seg = nameEdit.seg, field = nameEdit.field;
       return attachEditableText(hit, {
         laneMenu:true,
@@ -21014,7 +21014,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         if (c >= 49 && c <= 57) return String.fromCharCode(0x2460 + (c - 49));
         if (c === 48) return '⓪';
       }
-      return str ? '(' + str + ')' : '';
+      return str;
     }
 
     function buildCameraMemoText(parsed) {
@@ -21036,15 +21036,9 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           core = (text ? text + ' ' + dotted : dotted).trim();
         }
       } else {
-        if (text) {
-          const start = /^[ァ-ヿ]$/u.test(label) ? label : circledCameraLabel(label);
-          const end = /^[ァ-ヿ]$/u.test(endLabel) ? endLabel : circledCameraLabel(endLabel);
-          core = start || end ? text + ' ' + start + ' → ' + end : text;
-        } else {
-          const start = circledCameraLabel(label);
-          const end = circledCameraLabel(endLabel);
-          core = start || end ? start + '→' + end : '';
-        }
+        const start = circledCameraLabel(label), end = circledCameraLabel(endLabel);
+        if (text) core = start || end ? text + ' ' + start + ' → ' + end : text;
+        else core = start || end ? start + '→' + end : '';
         core = core.trim();
       }
       return core ? '・' + core : '';
@@ -21069,9 +21063,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       if (lines.every(parsed => !isCameraMemoSpecialShapeLine(parsed) && parsed.label && parsed.endLabel)) {
         const first = lines[0], text = String(first.text || '').trim();
         if (text === 'FIX' || (!text && isCameraFixedHoldSegment(first))) return '';
-        const key = value => text && /^[ァ-ヿ]$/u.test(value) ? value : circledCameraLabel(value);
         const keys = [first.label, ...lines.map(parsed => parsed.endLabel)];
-        return '・' + (text ? text + ' ' : '') + keys.map(key).join('→');
+        return '・' + (text ? text + ' ' : '') + keys.map(circledCameraLabel).join('→');
       }
       const cores = lines.map(function(parsed){
         return String(buildCameraMemoText(parsed) || '').replace(/^・/, '').trim();
