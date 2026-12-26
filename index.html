@@ -2255,7 +2255,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1090';
+    const APP_VERSION = '1091';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -3507,6 +3507,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1091", "Transfers and repeats follow frames", ["Dragging a number or inbetween dot, or inserting frames in the command text, now moves cel-transfer arrows, repeat marks, number shapes and inbetween notes with it.","Loading another cut clears BOOK tags and names left from the previous one. Camera lines you wrote yourself keep their shapes and scales.","The number of key drawing columns stays the same when you switch stages."]],
         ["ver1090", "Marks stay with their cels", ["Moving, inserting, deleting or renaming cel lines keeps number shapes, inbetween notes, BOOK tags and column order with the right cel.","Cutting or stretching time and dragging a number move those marks with their frame. If a cut removes the start of a drawing, the rest keeps its number.","Adding an inbetween dot no longer erases blank stretches, and renaming a cel no longer moves dialogue back to its old position.","Deleting a camera line keeps edited memos and linked camera work on the right lines."]],
         ["ver1089", "Swapping cel names", ["Swapping the names of two cels in cel settings now keeps each cel's transfer arrows, repeat marks and frames before the cut in place."]],
         ["ver1088", "Frames before the cut", ["CLIP files can now show up to five frames before the cut above the first row, numbered 0, -1, -2 and so on. Cel names stay visible underneath. It is off by default; turn on \"Show frames before the cut\" in the paper panel or the export window.", "Renaming a column directly on the sheet or in the cel list now keeps its cel-transfer arrows and repeat marks."]],
@@ -3715,6 +3716,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1091", "セル移動とリピートがコマに追従", ["番号や動画点をドラッグしたり、コマンドの行の途中にコマを足したりすると、セル移動の矢印、リピートの表記、番号の○△、動画点の文字も一緒に動きます。","別のカットを読み込むと、前のカットのBOOKタグと表示名は消えます。自分で書いたカメラの行は、形と倍率が残ります。","段階を切り替えても原画の欄数は変わりません。"]],
         ["ver1090", "セルに付けた表示のずれを修正", ["セルの行を移動・追加・削除したり名前を変えたりしても、番号の○△、動画点の文字、BOOKタグ、列の順番が正しいセルに残ります。","尺の編集や番号のドラッグでも、これらの表示がコマと一緒に動きます。絵の始まりを切っても、残りのコマは元の番号のままです。","動画点を付けても空の区間は消えず、セル名を変えても動かしたセリフは元の位置に戻りません。","カメラの行を消しても、直したメモとつながったカメラワークが正しい行に残ります。"]],
         ["ver1089", "セル名の入れ替え", ["セル設定で2つのセル名を入れ替えても、セル移動の矢印、リピートの表記、カット前のコマがそれぞれのセルに残ります。"]],
         ["ver1088", "カット前のコマを表示", ["CLIPのカットより前のコマを、1コマ目の上に5コマまで書けます。番号は0、-1、-2の順で、セル名は下に透けて見えます。最初は非表示です。用紙欄か書き出し画面の「カット前のコマ」で表示します。", "シート上やセル一覧でセル名を変えても、セル移動の矢印とリピートの表記が残ります。"]],
@@ -3923,6 +3925,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1091", "셀 이관과 리피트가 코마를 따라감", ["번호나 동화점을 끌거나 명령 줄 중간에 코마를 끼우면 셀 이관 화살표, 리피트 표기, 번호의 ○△, 동화점 글자도 함께 움직입니다.","다른 컷을 불러오면 앞 컷의 BOOK 태그와 표시 이름이 지워집니다. 직접 쓴 카메라 줄은 모양과 배율이 남습니다.","단계를 바꿔도 원화 칸 수가 달라지지 않습니다."]],
         ["ver1090", "셀에 붙은 표시가 어긋나던 문제 수정", ["셀 줄을 옮기거나 넣거나 지우거나 이름을 바꿔도 번호의 ○△, 동화점 글자, BOOK 태그, 칸 순서가 제 셀에 남습니다.","길이를 편집하거나 번호를 끌어도 이 표시들이 코마를 따라갑니다. 그림의 시작 부분을 잘라도 남은 코마는 원래 번호를 유지합니다.","동화점을 찍어도 빈 구간이 지워지지 않고, 셀 이름을 바꿔도 옮겨 둔 대사가 원래 자리로 돌아가지 않습니다.","카메라 줄을 지워도 고친 메모와 이어진 카메라 워크가 제 줄에 남습니다."]],
         ["ver1089", "셀 이름 맞바꾸기", ["셀 설정에서 두 셀의 이름을 서로 바꿔도 셀 이관 화살표, 리피트 표기, 컷 시작 전 코마가 각각 제 셀에 남습니다."]],
         ["ver1088", "컷 시작 전 코마 표시", ["CLIP에서 컷보다 앞에 있는 코마를 첫 코마 위에 다섯 칸까지 적을 수 있습니다. 번호는 0, -1, -2 순이고 셀 이름은 아래로 비쳐 보입니다. 처음에는 꺼져 있으며, 용지 영역이나 출력 창의 ‘컷 시작 전 코마’에서 켭니다.", "시트나 셀 목록에서 셀 이름을 바꿔도 셀 이관 화살표와 리피트 표기가 그대로 남습니다."]],
@@ -4131,6 +4134,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1091", "图层移交和重复标记跟随画格", ["拖动编号或动画点，或在命令行中间插入画格时，图层移交箭头、重复标记、编号的○△和动画点文字会一起移动。","读取其他镜头时，会清除上一个镜头的BOOK标签和显示名称。自己写的镜头行会保留形状和倍率。","切换阶段时，原画列数不再改变。"]],
         ["ver1090", "修正图层标记错位", ["移动、插入、删除图层行或改名后，编号的○△、动画点文字、BOOK标签和列顺序都会留在正确的图层上。","编辑时长或拖动编号时，这些标记会跟随画格移动。剪掉一张画的开头后，剩余画格仍保留原编号。","添加动画点不再清除空白区间，更改图层名称也不再让移动过的台词回到原位。","删除镜头行后，修改过的备注和相连的镜头运动会留在正确的行上。"]],
         ["ver1089", "互换图层名称", ["在图层设置中互换两个图层的名称时，移交箭头、重复标记和镜头开始前的画格会各自留在原来的图层上。"]],
         ["ver1088", "显示镜头开始前的画格", ["可以把 CLIP 中镜头开始前的画格写在第 1 格上方，最多五格，编号依次为 0、-1、-2，图层名称会透出来。默认关闭，可在纸张区域或导出窗口的“镜头开始前的画格”中打开。", "在时间表或图层列表中改名后，图层移交箭头和重复标记会保留。"]],
@@ -6280,18 +6284,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const frameNumber = Math.max(1, Math.round(Number(frame || 1)));
       if (state.dotOverrides) delete state.dotOverrides[frameNumber + '::' + uid];
       ['markerOverrides','dotNotes'].forEach(function(field){ setCellFrameValue(field, uid, frameNumber, ''); });
-    }
-
-    function clearTimelineInteractionOverrides() {
-      state.markerOverrides = {};
-      state.cameraPreviewStyles = {};
-      state.cameraEndpointFr = {};
-      state.cameraEndpointDegrees = {};
-      state.cameraEndpointBySeries = {};
-      state.cameraSeries = [];
-      state.dotOverrides = {};
-      state.dotNotes = {};
-      state.sheetDirectives = [];
     }
 
     function findOrCreateCommandLineForEntry(lines, entry) {
@@ -12625,6 +12617,18 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       });
     }
 
+    function keepCameraLineValues(lines) {
+      const labels = new Set(lines.flatMap(function(line){
+        const seg = parseManualBlockLine(line, 0);
+        return seg ? [seg.label, seg.endLabel] : [];
+      }));
+      state.cameraSeries = state.cameraSeries.filter(function(series){ return series.lines.length; });
+      const groups = new Set(state.cameraSeries.map(function(series){ return series.group; }));
+      [['cameraEndpointFr', labels], ['cameraEndpointDegrees', labels], ['cameraEndpointBySeries', groups]].forEach(function([field, names]){
+        state[field] = Object.fromEntries(Object.entries(state[field] || {}).filter(function([name]){ return names.has(name); }));
+      });
+    }
+
     function relinkDialogueLayout(before, after, sourceOf, frameAt) {
       const layout = normalizeDialogueLayout(state.dialogueLayout);
       if (!Object.keys(layout).length) return;
@@ -14027,7 +14031,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         if (target) {
           const merged = mergeCsvGeneratedLines(target.value, state[previousKey], lines);
           target.value = merged.text;
-          if (kind === 'camera') relinkCameraLines(merged.survivors);
+          if (kind === 'camera') {
+            relinkCameraLines(merged.survivors);
+            keepCameraLineValues(splitTextLines(merged.text).filter(function(_, index){ return merged.survivors[index] >= 0; }));
+          }
         }
         state[previousKey] = lines;
       });
@@ -14227,12 +14234,14 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       (sourceOf || before.map(function(_, index){ return index; })).forEach(function(from, to){ if (from >= 0) lineAt.set(from, to); });
       const uids = new Map(oldUids.map(function(uid, from){ return [uid, newUids[lineAt.get(from)] || null]; }));
       const newItems = new Map(getCommandLineItemsFromLines(after).map(function(item){ return [item.lineIndex, item]; }));
-      const names = new Map(), sources = new Map(), orders = new Map();
+      const names = new Map(), sources = new Map(), orders = new Map(), frames = new Map();
+      const tokensOf = function(item){ return readCommandLineInfo(null, [item.cleanLine], 0).tokens; };
       getCommandLineItemsFromLines(before).forEach(function(item){
         const next = newItems.get(lineAt.get(item.lineIndex)), role = normalizeTextCommandRole(item.role);
         if (next && !names.has(item.name)) names.set(item.name, next.name);
         if (next && (role === 'dialog' || role === 'camera')) sources.set(item.sourceToken, { item:item, next:next });
         if (role !== 'cell') return;
+        if (next && next.cleanLine !== item.cleanLine) frames.set(newUids[next.lineIndex], matchTokenFrames(tokensOf(item), tokensOf(next)));
         if (!orders.has(item.name)) orders.set(item.name, []);
         orders.get(item.name).push(next ? next.name : lineAt.has(item.lineIndex) ? item.name : null);
       });
@@ -14244,6 +14253,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         return queue && queue.length ? queue.shift() : name;
       }).filter(function(name){ return name !== null; });
       remapSheetUids(state, uids);
+      if (frames.size) moveCellFrameData(function(frame, uid){ return frames.has(uid) ? frames.get(uid)(frame) : frame; });
       state.serifuRangeSelection = null;
       ['dialogManual', 'cameraManual'].forEach(function(id){
         const lines = splitTextLines(getSheetInputValue(id)), next = lines.map(function(line, index){
@@ -14397,7 +14407,43 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return target;
     }
 
-    function moveCellFrameData(frameAt) {
+    function matchTokenFrames(before, after) {
+      let head = 0, tail = 0;
+      while (head < before.length && before[head] === after[head]) head++;
+      while (tail < Math.min(before.length, after.length) - head && before[before.length - 1 - tail] === after[after.length - 1 - tail]) tail++;
+      const drawings = function(tokens){
+        return tokens.map(function(token, index){ return index >= head && index < tokens.length - tail && isOccupiedCommandToken(token) ? index + 1 : 0; }).filter(Boolean);
+      };
+      const olds = drawings(before), news = drawings(after);
+      return function(frame){
+        if (frame <= head || frame > before.length) return frame;
+        return frame > before.length - tail ? frame + after.length - before.length : news[olds.indexOf(frame)] || null;
+      };
+    }
+
+    function moveSheetDirectives(list, frameAt, cutFrame) {
+      return normalizeSheetDirectives(list).flatMap(function(d){
+        const at = function(frame){ return frameAt(frame, d.to || d.column); };
+        let next = d;
+        if (d.kind === 'celTransfer') {
+          const frame = at(d.frame);
+          next = frame && Object.assign({}, d, { frame:frame });
+        } else if (d.kind === 'celRepeat') {
+          const move = function(pairs){ return pairs.map(function(pair){ return [at(pair[0]), pair[1]]; }); };
+          const keys = move(d.keys), omit = move(d.omit), kept = omit.filter(function(pair){ return pair[0]; });
+          next = keys.every(function(pair){ return pair[0]; }) && (cutFrame || kept.length === omit.length)
+            ? normalizeCelRepeatNotation(Object.assign({}, d, { keys:keys, omit:kept, end:(at(d.end + 1) || cutFrame) - 1 })) : null;
+        }
+        return next || !cutFrame ? [next || d] : [];
+      });
+    }
+
+    function moveCellFrameData(frameAt, cutFrame) {
+      const uids = new Map();
+      getCommandLineItemsFromLines(splitTextLines(getCommandTextValue('text'))).forEach(function(item){
+        if (normalizeTextCommandRole(item.role) === 'cell') uids.set(item.name, uids.has(item.name) ? '' : 'text-' + item.commandIndex);
+      });
+      state.sheetDirectives = moveSheetDirectives(state.sheetDirectives, function(frame, name){ return frameAt(frame, uids.get(name)); }, cutFrame);
       const layout = getSyncedRenderModel().layout;
       ['markerOverrides', 'dotNotes'].forEach(function(field){
         state[field] = Object.fromEntries(Object.entries(state[field] || {}).flatMap(function([key, value]){
@@ -15976,23 +16022,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       if (f < fromFrame) return f;
       if (mode === 'cut' && f < fromFrame + frameCount) return null;
       return f + (mode === 'cut' ? -frameCount : frameCount);
-    }
-
-    function shiftSheetDirectivesForShaku(list, fromFrame, frameCount, mode) {
-      const frameAt = f => shakuFrameAt(f, fromFrame, frameCount, mode);
-      return normalizeSheetDirectives(list).map(function(d){
-        if (d.kind === 'celRepeat') {
-          const movedEnd = frameAt(d.end);
-          const movePairs = pairs => pairs.map(pair => [frameAt(pair[0]), pair[1]]);
-          const keys = movePairs(d.keys);
-          if (keys.some(pair => pair[0] === null)) return null;
-          return normalizeCelRepeatNotation({...d, keys, end:movedEnd ?? fromFrame - 1,
-            omit:movePairs(d.omit).filter(pair => pair[0] !== null)});
-        }
-        if (d.frame === undefined) return d;
-        const frame = frameAt(d.frame);
-        return frame === null ? null : Object.assign({}, d, { frame });
-      }).filter(Boolean);
     }
 
     function renameSheetDirectiveColumns(list, names) {
@@ -17686,8 +17715,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       applyShakuToManualBlocks('dialog', fromFrame, frameCount, mode);
       applyShakuToManualBlocks('camera', fromFrame, frameCount, mode);
       updateDurationByFrameDelta(mode === 'cut' ? -frameCount : frameCount);
-      moveCellFrameData(function(frame, uid){ return carried.get(uid) === frame ? fromFrame : shakuFrameAt(frame, fromFrame, frameCount, mode); });
-      state.sheetDirectives = shiftSheetDirectivesForShaku(state.sheetDirectives, fromFrame, frameCount, mode);
+      moveCellFrameData(function(frame, uid){ return carried.get(uid) === frame ? fromFrame : shakuFrameAt(frame, fromFrame, frameCount, mode); }, fromFrame);
       state.shakuFlash = {
         pageIndex:sel.pageIndex,
         blockKey:sel.blockKey,
@@ -23200,6 +23228,11 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       stageSlotRowEl.appendChild(add);
     }
 
+    function applySheetStageContent(content) {
+      const { cellColumnCount, inbetweenColumnCount } = readContentColumns();
+      applyContentSnapshot(Object.assign({}, content, { cellColumnCount, inbetweenColumnCount }), { render:false });
+    }
+
     function switchSheetStage(stageId) {
       const list = getSheetStages();
       const active = getActiveSheetStage();
@@ -23208,7 +23241,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       commitContentHistory();
       active.content = getContentSnapshot();
       state.activeStageId = target.id;
-      if (target.content) applyContentSnapshot(target.content, { render:false });
+      if (target.content) applySheetStageContent(target.content);
       refreshSheetStageUI();
       render();
     }
@@ -23360,7 +23393,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       if (wasActive) {
         const next = list[0];
         state.activeStageId = next.id;
-        if (next.content) applyContentSnapshot(next.content, { render:false });
+        if (next.content) applySheetStageContent(next.content);
       }
       refreshSheetStageUI();
       render();
@@ -26187,11 +26220,11 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       if (dialogEl) dialogEl.value = '0+00 | 0+00 |  | ';
       const cameraEl = document.getElementById('cameraManual');
       if (cameraEl) cameraEl.value = '0+00 | 0+00 |  |  | ';
-      state.cameraPreviewStyles = {};
+      state.dialogueLayout = {};
       resetImportedTimelineState();
       clearCsvGeneratedTimelineBlocks();
-      state.layerNameTags = [];
-      state.bookNames = {};
+      relinkCameraLines([]);
+      keepCameraLineValues([]);
       state.currentPreviewPage = 0;
       state.totalPages = 1;
       queueSavePaperMemory();
@@ -27050,7 +27083,12 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function resetImportedTimelineState() {
-      clearTimelineInteractionOverrides();
+      state.markerOverrides = {};
+      state.dotOverrides = {};
+      state.dotNotes = {};
+      state.sheetDirectives = [];
+      state.layerNameTags = [];
+      state.bookNames = {};
       state.cellDisplayOrder = [];
       state.cellColumnPlacement = 'letter';
       state.dougaSheetEnabled = false;
