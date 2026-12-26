@@ -2254,7 +2254,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1086';
+    const APP_VERSION = '1087';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -3506,6 +3506,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1087", "Cels that start before the cut", ["When you import a CLIP file, a drawing already showing at the start of the cut now appears on the first frame instead of ×."]],
         ["ver1086", "Lip-sync endings and TVPaint import", ["Placing mouths from dialogue now keeps the last sounds of a line when its length does not divide evenly into 2 or 3 frames, giving the same mouths as MoArt.", "TVPaint files with a layer that starts before frame 0 now load with the correct timing and length."]],
         ["ver1083", "Even line weights on sheets", ["The speaker box now sits directly on the start line, and dialogue lines are as thin as the box. Camera marks, crosses and arrows use the same weight.", "Where a name and the first letter must overlap, the letter stays solid and the name is drawn at half strength."]],
         ["ver1082", "Speaker names no longer hide dialogue", ["When the first letter sits on the starting frame, the speaker name moves above the start line. If there is no room, the name is narrowed and the letter is drawn over it at half strength.", "A two-frame line whose letters would overlap now runs sideways next to the name."]],
@@ -3710,6 +3711,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1087", "カットの前から続くセル", ["CLIPの読み込みで、カットの前から続いている絵の番号を1コマ目に書きます。これまでは×になっていました。"]],
         ["ver1086", "セリフ末尾の口とTVPaintの読み込み", ["「セリフから」で、セリフの長さが2コマ・3コマで割り切れないときも最後の音に口が入ります。MoArtと同じ結果になります。", "0コマより前から始まるレイヤーがあるTVPaintファイルを、正しいタイミングと長さで読み込みます。"]],
         ["ver1083", "シートの線の太さを統一", ["話者名の枠を開始線にくっつけ、セリフの線を枠と同じ細さにしました。カメラの記号、×、矢印も同じ太さです。", "話者名と最初の文字が重なる場所では、文字をそのまま書き、話者名を半透明にします。"]],
         ["ver1082", "話者名でセリフが隠れない表示", ["最初の文字が開始コマにあるとき、話者名を開始線の上に置きます。上が空いていなければ話者名を細くし、文字を半透明で重ねます。", "文字が重なる2コマのセリフは、話者名の横に横書きします。"]],
@@ -3914,6 +3916,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1087", "컷 앞에서부터 이어지는 셀", ["CLIP을 불러올 때 컷 앞에서부터 이어지는 그림의 번호를 첫 코마에 적습니다. 전에는 ×로 나왔습니다."]],
         ["ver1086", "대사 끝의 입 모양과 TVPaint 불러오기", ["「セリフから」에서 대사 길이가 2코마·3코마로 나누어떨어지지 않아도 마지막 소리에 입 모양이 들어갑니다. MoArt와 결과가 같습니다.", "0프레임보다 앞에서 시작하는 레이어가 있는 TVPaint 파일을 올바른 타이밍과 길이로 불러옵니다."]],
         ["ver1083", "시트의 선 굵기 통일", ["화자 상자를 시작선에 붙이고, 대사 선을 상자와 같은 굵기로 얇게 했습니다. 카메라 표시와 ×, 화살표도 같은 굵기입니다.", "화자 이름과 첫 글자가 겹치는 자리에서는 글자를 그대로 쓰고 이름을 반투명으로 씁니다."]],
         ["ver1082", "화자 이름에 대사가 가려지지 않게", ["첫 글자가 시작 코마에 있으면 화자 이름을 시작선 위에 놓습니다. 위에 자리가 없으면 이름을 좁게 쓰고 글자를 반투명으로 겹칩니다.", "글자가 겹치던 2코마 대사는 이름 옆에 가로로 씁니다."]],
@@ -4118,6 +4121,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1087", "从镜头开始前延续的画面", ["导入 CLIP 时，从镜头开始前就在显示的画面会在第 1 格写上编号，不再显示为 ×。"]],
         ["ver1086", "台词末尾的口型与 TVPaint 导入", ["使用「セリフから」时，即使台词长度不能被 2 格或 3 格整除，最后的音也会有口型，结果与 MoArt 一致。", "图层从第 0 帧之前开始的 TVPaint 文件，现在会以正确的时间和长度导入。"]],
         ["ver1083", "统一时间表的线条粗细", ["说话人名的方框紧贴起始线，台词的线与方框同样细。摄影标记、×和箭头也使用相同粗细。", "说话人名与第一个字重叠时，文字保持原样，名字以半透明显示。"]],
         ["ver1082", "说话人名不再遮住台词", ["第一个字位于起始格时，说话人名会放到起始线上方。上方没有空位时，名字会变窄，文字以半透明叠加。", "文字会重叠的两格台词改为在名字旁边横写。"]],
@@ -25546,7 +25550,9 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     function clipSheetKeysToEntries(keys, duration) {
       const total = Math.max(0, Math.round(Number(duration) || 0));
-      const list = (Array.isArray(keys) ? keys : []).filter(function(key) {
+      const list = (Array.isArray(keys) ? keys : []).map(function(key) {
+        return key && key.frame < 0 && key.endFrame > 0 ? Object.assign({}, key, { frame:0 }) : key;
+      }).filter(function(key) {
         const frame = Number(key && key.frame);
         return Number.isFinite(frame) && frame >= 0 && frame < total;
       });
