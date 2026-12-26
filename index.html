@@ -2254,7 +2254,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1078';
+    const APP_VERSION = '1079';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -30464,7 +30464,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           boxes['cell-label-' + block.side] = rect(block.cells[0], block.labels[0], ends(block.cells)[1], block.labels[1]);
           grid.cols[block.side] = fractions(block.cells);
         });
-        SHEET_HEADER_FIELDS.forEach(function(field) { if (layout.header[field]) boxes['header-' + field] = rect(...layout.header[field]); });
+        SHEET_HEADER_FIELDS.forEach(function(field) { if (layout.header[field]) boxes['header-' + field] = rect(...layout.header[field]); else delete boxes['header-' + field]; });
+        const seconds = boxes['header-seconds'], frames = boxes['header-frames'], page = boxes['header-page'], plus = grid.plus, slash = grid.pageDiagonal;
+        if (plus && !(seconds && frames && plus.x > seconds.x + seconds.w / 2 && plus.x < frames.x + frames.w / 2 && plus.y > seconds.y && plus.y < seconds.y + seconds.h)) grid.plus = null;
+        if (slash && !(page && slash.x1 >= page.x && slash.x2 <= page.x + page.w && slash.y2 >= page.y && slash.y1 <= page.y + page.h)) grid.pageDiagonal = null;
         state.layoutBoxes = boxes;
         state.layoutBoxBaseRects = {};
         state.layoutGrid = sanitizeLayoutGrid(grid);
@@ -31024,7 +31027,9 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           const item = camera.find(item => item.frames[0] <= first + block.frames[1] && item.frames[1] >= first + block.frames[0]);
           return item ? { ...block, camera:item.x } : block;
         }) }, source);
-        const snapshot = captureExportSnapshot(), target = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), drawn = [renderPastDurationDimming, renderDurationBoundary];
+        const snapshot = captureExportSnapshot();
+        snapshot.state.pastedImages = {};
+        const target = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), drawn = [renderPastDurationDimming, renderDurationBoundary];
         renderPastDurationDimming = renderDurationBoundary = function() {};
         try { renderPage(target, options.pageIndex, snapshot.model, false, { snapshot, layerFilter:'output' }); }
         finally { [renderPastDurationDimming, renderDurationBoundary] = drawn; }
@@ -31057,7 +31062,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         });
         ctx.putImageData(image, 0, 0);
         const cut = [];
-        let end = null;
+        let end = null, notes = [];
         if (options.marks) {
           const marks = await drawPaperAgentMarks(source, layout, options, { width, height }), marksCtx = marks.getContext('2d', { willReadFrequently:true }), near = Math.max(2, Math.round(height / PAGE_H * 2));
           const drawn = marksCtx.getImageData(0, 0, width, height), pixels = drawn.data, ink = options.ink;
@@ -31085,7 +31090,63 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
             }
           }
         }
-        return { canvas, rects:boxes, items:rects.map(r => r.index), erased, cut, copied, lost, spill, end };
+        if (options.notes) notes = await drawPaperAgentNotes(ctx, options.pageIndex, width, height);
+        return { canvas, rects:boxes, items:rects.map(r => r.index), erased, cut, copied, lost, spill, end, notes };
+      }
+
+      async function drawPaperAgentNotes(ctx, pageIndex, width, height) {
+        const sx = width / PAGE_W, sy = height / PAGE_H, drawn = [];
+        for (const item of getPastedImagePageData(pageIndex)) {
+          const { x, y, w, h } = clampPastedImageBox({ ...item }), picture = new Image();
+          picture.src = item.src;
+          await picture.decode();
+          const fit = Math.min(w * sx / picture.naturalWidth, h * sy / picture.naturalHeight), pw = picture.naturalWidth * fit, ph = picture.naturalHeight * fit;
+          const box = [x * sx + (w * sx - pw) / 2, y * sy + (h * sy - ph) / 2, pw, ph];
+          ctx.drawImage(picture, ...box);
+          drawn.push([box[0], box[1], box[0] + pw, box[1] + ph].map(Math.round));
+        }
+        const strokes = getMemoPageData(pageIndex).strokes, pen = document.createElement('canvas'), penCtx = pen.getContext('2d');
+        if (!strokes.length) return drawn;
+        pen.width = width; pen.height = height;
+        penCtx.scale(sx, sy);
+        renderMemoPageToContext(penCtx, pageIndex);
+        ctx.drawImage(pen, 0, 0);
+        strokes.filter(stroke => stroke.tool !== 'eraser').forEach(function({ points, lineEnd, size }) {
+          const all = points.concat(lineEnd || []), xs = all.map(p => p.x * sx), ys = all.map(p => p.y * sy), r = size * sy / 2;
+          drawn.push([Math.min(...xs) - r, Math.min(...ys) - r, Math.max(...xs) + r, Math.max(...ys) + r].map(Math.round));
+        });
+        return drawn;
+      }
+
+      async function placeSheetAgentNotes(notes, pageIndex, color) {
+        const size = getExportPixelSize(), sx = size.width / PAGE_W, sy = size.height / PAGE_H;
+        const inside = function(index, x1, y1, x2, y2) { if (x1 < 0 || y1 < 0 || x2 > size.width || y2 > size.height) throw new Error('notes ' + (index + 1) + '번이 그림 밖으로 나간다: ' + [x1, y1, x2, y2].map(Math.round) + ' (그림 ' + size.width + '×' + size.height + ')'); };
+        const paste = (src, x, y, w, h) => getPastedImagePageData(pageIndex).push({ id:makePastedImageId(), src, ratio:w / h, x:x / sx, y:y / sy, w:w / sx, h:h / sy });
+        for (const [index, note] of notes.entries()) {
+          const ink = note.color || color || '#111111';
+          if (note.image) {
+            const [x1, y1, x2, y2] = note.box;
+            inside(index, x1, y1, x2, y2);
+            paste(note.image, x1, y1, x2 - x1, y2 - y1);
+          } else if (note.text != null) {
+            const zoom = 2, canvas = document.createElement('canvas'), ctx = canvas.getContext('2d'), font = (note.bold ? '900 ' : '600 ') + note.size * zoom + 'px ' + TIMESHEET_CAMERA_FONT;
+            const lines = note.text.split('\n'), lineHeight = note.size * 1.25, align = note.align || 'left';
+            ctx.font = font;
+            const w = Math.max(...lines.map(line => ctx.measureText(line).width)) / zoom, h = lineHeight * lines.length, padX = Math.max(3, (25 * sx - w) / 2), padY = Math.max(0, (25 * sy - h) / 2);
+            const left = note.at[0] - (align === 'center' ? w / 2 : align === 'right' ? w : 0), top = note.at[1];
+            inside(index, left - padX, top - padY, left + w + padX, top + h + padY);
+            canvas.width = Math.ceil((w + padX * 2) * zoom); canvas.height = Math.ceil((h + padY * 2) * zoom);
+            ctx.font = font; ctx.fillStyle = ink; ctx.textAlign = align; ctx.textBaseline = 'middle';
+            lines.forEach((line, i) => ctx.fillText(line, (note.at[0] - left + padX) * zoom, (padY + (i + 0.5) * lineHeight) * zoom));
+            paste(canvas.toDataURL('image/png'), left - padX, top - padY, canvas.width / zoom, canvas.height / zoom);
+          } else {
+            const [x1, y1, x2, y2] = note.box || note.circle || [], turn = Array.from({ length:73 }, (_, i) => i * Math.PI / 36);
+            const points = note.line || (note.box ? [[x1, y1], [x2, y1], [x2, y2], [x1, y2], [x1, y1]] : turn.map(a => [(x1 + x2) / 2 + Math.cos(a) * (x2 - x1) / 2, (y1 + y2) / 2 + Math.sin(a) * (y2 - y1) / 2]));
+            points.forEach(([x, y]) => inside(index, x, y, x, y));
+            getMemoPageData(pageIndex).strokes.push({ tool:'pen', color:ink, size:(note.width || 3 * sy) / sy, shape:'freehand', points:points.map(([x, y]) => ({ x:x / sx, y:y / sy })), lineEnd:null });
+          }
+        }
+        render();
       }
 
       function setPaperAgentImage(canvas) {
@@ -31097,7 +31158,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
       return {
         directives:{ parse:parseSheetDirectiveText, format:formatSheetDirectiveText, analyze:analyzeSheetDirectives },
-        paper:{ open:openPaperAgentSource, read:readPaperAgentLayout, snap:snapPaperAgentLayout, apply:applyPaperAgentLayout, compose:composePaperAgentPage, setImage:setPaperAgentImage }
+        paper:{ open:openPaperAgentSource, read:readPaperAgentLayout, snap:snapPaperAgentLayout, apply:applyPaperAgentLayout, compose:composePaperAgentPage, setImage:setPaperAgentImage },
+        notes:{ place:placeSheetAgentNotes }
       };
     })();
   </script>
