@@ -2254,7 +2254,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1074';
+    const APP_VERSION = '1075';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -3506,6 +3506,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1075", "Redrawing handwritten sheets", ["AI tools can now correct the paper alignment with pixel positions; rough positions snap to the printed lines.", "Handwriting can be erased while the printed lines, frame numbers and paper color stay.", "New marks are drawn only where you choose, and the rest of the scan stays untouched."]],
         ["ver1074", "Dialogue and font fixes", ["A line that lasts one frame now runs sideways next to the name, instead of stacking its letters.", "Overlapping dialogue and long names stay inside their own lane.", "The dot ・ and Japanese text use one font across the sheet."]],
         ["ver1073","Camera key names",["Key names of two or more characters, such as 13K, now appear as plain text in the camera column and memo area, without parentheses or ovals. Single-character names keep their circles."]],
         ["ver1072","Every shortcut can be changed",["Reset zoom (Home) and Move the sheet (Space) are now in Shortcut Settings.", "Backspace and Delete can be assigned too. Use Clear to remove a key."]],
@@ -3706,6 +3707,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1075", "手書きシートの書き直し", ["AIツールから、用紙の位置をピクセルで直せるようにしました。おおよその値は、印刷された線に合わせます。", "罫線・コマ番号・紙の色を残して、手書きの文字だけを消せます。", "選んだ場所だけに新しい内容を書き、ほかの部分は元のスキャンのままです。"]],
         ["ver1074", "セリフ欄と書体", ["1コマだけのセリフは、文字を重ねずに名前の横へ横書きします。", "重なったセリフと長い名前が、それぞれの列からはみ出さないようにしました。", "「・」と日本語の書体を、シート全体で1つにそろえました。"]],
         ["ver1073","カメラのキー名の表記",["13Kのような2文字以上のキー名は、カメラ欄とメモ欄でかっこや楕円を付けず、文字だけで表示します。1文字のキー名の丸はそのままです。"]],
         ["ver1072","ショートカットをすべて変更可能に",["倍率を戻す（Home）とシートの移動（スペース）も、ショートカット設定で変えられます。", "BackspaceとDeleteも割り当てられます。キーを消すときは「解除」を押します。"]],
@@ -3906,6 +3908,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1075", "손글씨 시트 고쳐 쓰기", ["AI 도구로 용지 정렬을 픽셀 좌표로 고칠 수 있습니다. 어림값은 인쇄된 선에 맞춰집니다.", "칸선·코마 번호·종이색은 남기고 손글씨만 지울 수 있습니다.", "고른 자리에만 새 내용을 그리고 나머지는 스캔 원본 그대로 둡니다."]],
         ["ver1074", "대사 칸과 글꼴", ["1코마짜리 대사는 글자를 겹치지 않고 이름 옆에 가로로 씁니다.", "겹치는 대사와 긴 이름이 자기 줄을 벗어나지 않습니다.", "「・」와 일본어 글꼴을 시트 전체에서 하나로 맞췄습니다."]],
         ["ver1073","카메라 키 이름 표기",["13K처럼 두 글자 이상인 키 이름은 카메라 칸과 메모란에서 괄호와 타원 없이 글자만 표시합니다. 한 글자 이름의 동그라미는 그대로입니다."]],
         ["ver1072","모든 단축키를 바꿀 수 있음",["배율 초기화(Home)와 시트 이동(스페이스)도 단축키 설정에서 바꿀 수 있습니다.", "Backspace와 Delete도 지정할 수 있습니다. 키를 없앨 때는 「해제」를 누릅니다."]],
@@ -4106,6 +4109,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1075", "重写手写时间表", ["AI 工具可以用像素坐标修正纸张对齐，大致的数值会贴合印刷线。", "可以只擦除手写内容，保留格线、格数编号和纸张颜色。", "只在选定的位置绘制新内容，其余部分保持扫描原样。"]],
         ["ver1074", "对白栏与字体", ["只有 1 格的对白改为在姓名旁横排，不再叠字。", "重叠的对白和较长的姓名不会超出各自的列。", "整张时间表的「・」与日文字体已统一。"]],
         ["ver1073","摄影关键帧名称的写法",["13K等两个字符以上的关键帧名称，在摄影栏和备注栏中只显示文字，不再加括号或椭圆。单个字符的名称仍带圆圈。"]],
         ["ver1072","所有快捷键均可更改",["重置缩放（Home）和移动摄影表（空格）也可在快捷键设置中更改。", "Backspace和Delete也可以分配。要删除按键请点“清除”。"]],
@@ -11945,6 +11949,472 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         if (!options.silent) render();
       }
     }
+
+    function readPaperAgentLayout() {
+      const layout = getSyncedRenderModel().layout, size = getExportPixelSize(), boxes = state.layoutBoxes || {};
+      const px = v => Math.round(v * size.scaleX * 10) / 10, py = v => Math.round(v * size.scaleY * 10) / 10;
+      const span = area => [px(area.x), px(area.x + area.w)];
+      const blocks = getBlocksForPage(layout, 0).map(function(raw) {
+        const block = getSheetBlockGeometry(layout, raw), rows = getOutputRowGeometry(block, 'cell'), follow = getInbetweenArea(block), labels = getCellLabelArea(block);
+        const cells = Array.from({ length:getCellColumnCount() }, (_, i) => px(getOutputCellBounds(block, i).x1));
+        cells.push(px(getOutputCellBounds(block, getCellColumnCount() - 1).x2));
+        const n = getInbetweenColumnCount();
+        return { side:getBlockSideKey(block), frames:[block.start, block.end], labels:[py(labels.y), py(labels.y + labels.h)],
+          rows:Array.from({ length:rows.frameCount + 1 }, (_, i) => py(getOutputRowEdge(rows, i))), cells:cells,
+          dialog:span(getDialogArea(block)), follow:Array.from({ length:n + 1 }, (_, i) => px(follow.x + follow.w * i / n)), camera:span(getCameraArea(block)) };
+      });
+      const header = {};
+      SHEET_HEADER_FIELDS.forEach(function(field) {
+        const box = boxes['header-' + field];
+        if (box) header[field] = [px(box.x), py(box.y), px(box.x + box.w), py(box.y + box.h)];
+      });
+      return { size:[size.width, size.height], blocks:blocks, header:header };
+    }
+
+    function applyPaperAgentLayout(layout, source) {
+      const size = getExportPixelSize(), boxes = Object.assign({}, state.layoutBoxes);
+      const rect = (x1, y1, x2, y2) => normalizeRect({ x:x1 / size.scaleX, y:y1 / size.scaleY, w:(x2 - x1) / size.scaleX, h:(y2 - y1) / size.scaleY }, 4, 4);
+      const fractions = list => list.map((v, i) => i === list.length - 1 ? 1 : (v - list[0]) / (list[list.length - 1] - list[0]));
+      const sides = layout.blocks.map(block => block.side);
+      Object.keys(boxes).forEach(function(key) {
+        const side = /-(main|left|right)$/.exec(key);
+        if (side && !sides.includes(side[1])) delete boxes[key];
+      });
+      const grid = Object.assign({}, state.layoutGrid, { rows:fractions(layout.blocks[0].rows), cols:{} });
+      layout.blocks.forEach(function(block) {
+        const top = block.rows[0], bottom = block.rows[block.rows.length - 1], ends = list => [list[0], list[list.length - 1]];
+        [['cell', ends(block.cells)], ['dialog', block.dialog], ['camera', block.camera], ['follow', ends(block.follow)]].forEach(function(item) {
+          boxes[item[0] + '-' + block.side] = rect(item[1][0], top, item[1][1], bottom);
+        });
+        boxes['cell-label-' + block.side] = rect(block.cells[0], block.labels[0], ends(block.cells)[1], block.labels[1]);
+        grid.cols[block.side] = fractions(block.cells);
+      });
+      SHEET_HEADER_FIELDS.forEach(function(field) { if (layout.header[field]) boxes['header-' + field] = rect(...layout.header[field]); });
+      state.layoutBoxes = boxes;
+      state.layoutBoxBaseRects = {};
+      state.layoutGrid = sanitizeLayoutGrid(grid);
+      state.cellColumnCount = clampCellColumnCount(layout.blocks[0].cells.length - 1);
+      state.inbetweenColumnCount = clampInbetweenColumnCount(layout.blocks[0].follow.length - layout.blocks[0].cells.length);
+      state.showTemplate = false;
+      invalidatePaperGeneratedFacts();
+      if (state.paperGeneratedOutput) Object.assign(state.paperGeneratedOutput, measurePaperPrintedNames(source, layout));
+      syncPaperLayoutControls();
+      render();
+      return readPaperAgentLayout();
+    }
+
+    function paperAgentCoverRects(layout, cover, pageIndex) {
+      const rects = [], frameOffset = pageIndex * layout.blocks.reduce((n, block) => n + block.rows.length - 1, 0);
+      cover.forEach(function(item, index) {
+        const push = (x1, y1, x2, y2) => {
+          const m = Number(item.margin) || 0;
+          const box = [Math.max(0, Math.round(x1 - m)), Math.max(0, Math.round(y1 - m)), Math.min(layout.size[0], Math.round(x2 + m)), Math.min(layout.size[1], Math.round(y2 + m))];
+          if (box[2] > box[0] && box[3] > box[1]) rects.push({ index:index, box:box, lines:item.lines !== false });
+        };
+        if (item.rect) { push(...item.rect); return; }
+        if (item.header) { push(...layout.header[item.header]); return; }
+        layout.blocks.forEach(function(block) {
+          const start = block.frames[0] + frameOffset, count = block.rows.length - 1;
+          const from = Math.max(item.frames[0], start), to = Math.min(item.frames[1], start + count - 1);
+          if (to < from) return;
+          const edges = item.area === 'cell' ? block.cells : item.area === 'follow' ? block.follow : block[item.area];
+          const columns = item.columns || [1, edges.length - 1];
+          const x = item.x || [edges[columns[0] - 1], edges[columns[1]]];
+          push(x[0], block.rows[from - start], x[1], block.rows[to - start + 1]);
+        });
+      });
+      return rects;
+    }
+
+    const PAPER_INK = { line:0.12, lineTail:0.035, ink:0.05, overLine:0.15, reach:6, grow:2, inset:4, rowHeight:26.5 };
+
+    function makePaperInkReader(image) {
+      const data = image.data, W = image.width, H = image.height;
+      const percentile = (list, p) => list.length ? list.sort((a, b) => a - b)[Math.min(list.length - 1, Math.floor(list.length * p))] : 255;
+      const colorOf = function(x1, y1, x2, y2, p) {
+        const step = Math.max(1, Math.floor(Math.sqrt((x2 - x1) * (y2 - y1) / 400))), channels = [[], [], []];
+        for (let y = Math.max(0, y1); y < Math.min(H, y2); y += step) for (let x = Math.max(0, x1); x < Math.min(W, x2); x += step) {
+          const o = (y * W + x) * 4;
+          for (let c = 0; c < 3; c++) channels[c].push(data[o + c]);
+        }
+        return channels.map(list => Math.max(1, percentile(list, p)));
+      };
+      const drop = function(x, y, paper) {
+        const o = (y * W + x) * 4;
+        return Math.max((paper[0] - data[o]) / paper[0], (paper[1] - data[o + 1]) / paper[1], (paper[2] - data[o + 2]) / paper[2]);
+      };
+      return { data, W, H, percentile, colorOf, drop };
+    }
+
+    function smoothPaperColors(colors, radius) {
+      return colors.map((_, i) => [0, 1, 2].map(function(c) {
+        const near = colors.slice(Math.max(0, i - radius), i + radius + 1).map(v => v[c]).sort((a, b) => a - b);
+        return near[near.length >> 1];
+      }));
+    }
+
+    function measurePaperTone(reader) {
+      const tile = Math.max(24, Math.round(reader.W / 48)), nx = Math.ceil(reader.W / tile), ny = Math.ceil(reader.H / tile);
+      const raw = Array.from({ length:nx * ny }, (_, i) => reader.colorOf((i % nx) * tile, Math.floor(i / nx) * tile, (i % nx + 1) * tile, (Math.floor(i / nx) + 1) * tile, 0.7));
+      const tone = raw.map((_, i) => [0, 1, 2].map(function(c) {
+        const near = [], cx = i % nx, cy = Math.floor(i / nx);
+        for (let y = Math.max(0, cy - 2); y <= Math.min(ny - 1, cy + 2); y++) for (let x = Math.max(0, cx - 2); x <= Math.min(nx - 1, cx + 2); x++) near.push(raw[y * nx + x][c]);
+        return near.sort((a, b) => a - b)[near.length >> 1];
+      }));
+      return function(x, y) {
+        const u = Math.min(nx - 1, Math.max(0, (x + 0.5) / tile - 0.5)), v = Math.min(ny - 1, Math.max(0, (y + 0.5) / tile - 0.5));
+        const x0 = Math.floor(u), y0 = Math.floor(v), x1 = Math.min(nx - 1, x0 + 1), y1 = Math.min(ny - 1, y0 + 1), fx = u - x0, fy = v - y0;
+        return [0, 1, 2].map(c => (tone[y0 * nx + x0][c] * (1 - fx) + tone[y0 * nx + x1][c] * fx) * (1 - fy) + (tone[y1 * nx + x0][c] * (1 - fx) + tone[y1 * nx + x1][c] * fx) * fy);
+      };
+    }
+
+    function measurePaperSlots(reader, layout) {
+      const slots = [], shade = ratio => 1 - Math.min(ratio[0], ratio[1], ratio[2]);
+      const pick = (list, p) => [0, 1, 2].map(c => list.length ? list.map(v => v[c]).sort((a, b) => a - b)[Math.min(list.length - 1, Math.floor(list.length * p))] : 1);
+      const ratioAt = (x, y, paper) => { const o = (y * reader.W + x) * 4; return [reader.data[o] / paper[0], reader.data[o + 1] / paper[1], reader.data[o + 2] / paper[2]]; };
+      layout.blocks.forEach(function(block, side) {
+        const rows = block.rows.map(Math.round), rowHeight = (rows[rows.length - 1] - rows[0]) / (rows.length - 1);
+        const scale = Math.max(1, rowHeight / PAPER_INK.rowHeight), inset = Math.round(PAPER_INK.inset * scale);
+        [['cell', block.cells], ['dialog', block.dialog], ['follow', block.follow], ['camera', block.camera]].forEach(function([kind, edges]) {
+          const lines = edges.map(Math.round);
+          for (let i = 0; i < lines.length - 1; i++) {
+            const x1 = lines[i], x2 = lines[i + 1];
+            const paper = smoothPaperColors(rows.slice(1).map((y, r) => reader.colorOf(x1 + inset, rows[r] + inset - 1, x2 - inset + 1, y - inset + 2, 0.7)), 3);
+            slots.push({ kind, side, col:i, x1, x2, rows, rowHeight, scale, inset, paper });
+          }
+        });
+      });
+      const kinds = kind => slots.filter(slot => slot.kind === kind);
+      const groupOf = (slot, edge) => slot.kind + (edge === 0 ? 'top' : edge === slot.rows.length - 1 ? 'end' : edge % 24), groups = new Map();
+      slots.forEach(function(slot) {
+        const reach = Math.round(PAPER_INK.reach * slot.scale), chunk = Math.round(6 * slot.scale), step = Math.max(1, Math.floor(slot.scale));
+        slot.reach = reach;
+        slot.printed = slot.rows.map(function(y, edge) {
+          const paper = slot.paper[Math.min(slot.paper.length - 1, edge)], solids = [], dashes = [], lights = [];
+          for (let dy = -reach; dy <= reach; dy++) {
+            const list = [], chunks = new Map();
+            if (y + dy >= 0 && y + dy < reader.H) for (let x = slot.x1 + slot.inset; x < slot.x2 - slot.inset; x += step) {
+              const ratio = ratioAt(x, y + dy, paper), key = Math.floor((x - slot.x1) / chunk);
+              list.push(ratio); chunks.set(key, chunks.get(key) || shade(ratio) > PAPER_INK.line);
+            }
+            const dashed = chunks.size > 2 && [...chunks.values()].filter(Boolean).length >= chunks.size * 0.8 && shade(pick(list, 0.12)) > PAPER_INK.line;
+            solids.push(pick(list, 0.5)); lights.push(pick(list, 0.75)); dashes.push(dashed ? pick(list, 0.05) : pick(list, 0.5));
+          }
+          const profile = solids.some(ratio => shade(ratio) > PAPER_INK.line) ? solids : dashes;
+          const measure = function(shades) {
+            const weights = shades.map(ratio => shade(ratio) > PAPER_INK.lineTail ? shade(ratio) : 0), sum = weights.reduce((n, v) => n + v, 0);
+            return { profile:shades, sum, center:sum > PAPER_INK.line ? weights.reduce((n, v, i) => n + v * i, 0) / sum : null };
+          };
+          const line = Object.assign(measure(profile), { light:measure(lights) }), group = groupOf(slot, edge);
+          if (!groups.has(group)) groups.set(group, []);
+          groups.get(group).push(line);
+          return line;
+        });
+      });
+      groups.forEach((lines, key) => groups.set(key, lines.sort((a, b) => a.sum - b.sum)[Math.floor((lines.length - 1) / 2)]));
+      slots.forEach(function(slot) {
+        const common = slot.printed.map((_, edge) => groups.get(groupOf(slot, edge)));
+        const over = (line, edge) => line.sum > common[edge].sum * 1.35 + 0.35;
+        slot.printed = slot.printed.map((own, edge) => over(own, edge) && !over(own.light, edge) ? own.light : own);
+        const drawn = slot.printed.map(over);
+        slot.rules = slot.printed.map(function(own, edge) {
+          const middle = common[edge].center, rule = new Map();
+          if (middle == null) return rule;
+          const near = slot.printed.map((line, e) => Math.abs(e - edge) <= 6 && !drawn[e] && line.center != null && common[e].center != null ? line.center - common[e].center : null).filter(v => v != null).sort((a, b) => a - b);
+          const offset = near.length ? near[near.length >> 1] : 0, shift = drawn[edge] ? Math.round(offset) : 0;
+          const strokes = function(list) {
+            const runs = [];
+            list.forEach(function(ratio, i) {
+              if (shade(ratio) <= PAPER_INK.line) return;
+              const last = runs[runs.length - 1];
+              if (last && last.to === i - 1) { last.to = i; last.sum += shade(ratio); } else runs.push({ from:i, to:i, sum:shade(ratio) });
+            });
+            return runs;
+          };
+          const printed = strokes(common[edge].profile), shades = (drawn[edge] ? common[edge] : own).profile;
+          const span = Math.max(0, ...printed.flatMap(run => [Math.abs(run.from - middle), Math.abs(run.to - middle)])) + slot.scale + 1;
+          strokes(shades).filter(run => Math.abs((run.from + run.to) / 2 + shift - middle - offset) <= span).sort((a, b) => b.sum - a.sum).slice(0, printed.length).forEach(function(run) {
+            for (let i = run.from - 1; i <= run.to + 1; i++) if (shades[i] && shade(shades[i]) > PAPER_INK.lineTail) rule.set(i - slot.reach + shift, shades[i]);
+          });
+          return rule;
+        });
+        slot.found = [];
+        for (let x = slot.x1 - slot.inset; x <= slot.x2 + slot.inset; x++) {
+          const found = new Uint8Array(slot.paper.length);
+          if (x >= 0 && x < reader.W) slot.paper.forEach(function(paper, r) {
+            for (let y = slot.rows[r] + slot.inset + 1; y < slot.rows[r + 1] - slot.inset && !found[r]; y++) if (reader.drop(x, y, paper) > PAPER_INK.line) found[r] = 1;
+          });
+          slot.found.push(found);
+        }
+        slot.share = slot.found.map(found => found.reduce((n, v) => n + v, 0) / found.length);
+      });
+      slots.forEach(function(slot) {
+        const peers = kinds(slot.kind).filter(other => other !== slot && (slot.kind === 'cell' || slot.kind === 'follow' || other.side !== slot.side));
+        const width = slot.x2 - slot.x1, last = slot.share.length - 1, slack = Math.round(slot.scale), edge = slot.inset * 2;
+        const strong = slot.share.map(function(share, i) {
+          if (share < 0.6) return false;
+          if (i <= edge || i >= last - edge || !peers.length) return true;
+          const agree = peers.filter(function(other) {
+            const at = other.inset + Math.round((i - slot.inset) * (other.x2 - other.x1) / width);
+            return other.share.slice(Math.max(0, at - slack), at + slack + 1).some(v => v >= 0.6);
+          }).length;
+          return agree >= peers.length * 0.6;
+        });
+        slot.posts = strong.map(function(on, i) {
+          const x = slot.x1 - slot.inset + i;
+          if (x < 0 || x >= reader.W || !strong.slice(Math.max(0, i - slack), i + slack + 1).includes(true)) return null;
+          const ratios = slot.paper.map(function(paper, r) {
+            const list = [];
+            for (let y = slot.rows[r] + slot.inset + 1; y < slot.rows[r + 1] - slot.inset; y++) list.push(ratioAt(x, y, paper));
+            return pick(list, 0.3);
+          });
+          const near = ratios.map((_, r) => pick(ratios.slice(Math.max(0, r - 5), r + 6), 0.5));
+          return on || near.some(ratio => shade(ratio) > PAPER_INK.lineTail) ? near : null;
+        });
+      });
+      slots.forEach(function(slot) {
+        const same = kinds(slot.kind).filter(other => other.col === slot.col), size = Math.max(3, Math.round(slot.rowHeight / 4)), starts = { 0:[], 1:[] };
+        for (let i = slot.inset; i + size < slot.found.length - slot.inset; i++) {
+          const seen = [0, 0], all = [0, 0];
+          same.forEach(other => other.paper.forEach(function(_, r) {
+            all[r % 2]++;
+            for (let k = i; k < i + size; k++) if (!other.posts[k] && other.found[k]?.[r]) { seen[r % 2]++; break; }
+          }));
+          const share = seen.map((n, k) => n / Math.max(1, all[k]));
+          [0, 1].forEach(k => { if (share[k] >= 0.7 && share[1 - k] <= share[k] - 0.4) starts[k].push(i); });
+        }
+        const parity = starts[1].length >= starts[0].length ? 1 : 0, list = starts[parity];
+        slot.numbers = list.length ? { parity, x1:slot.x1 - slot.inset + list[0] - 1, x2:slot.x1 - slot.inset + list[list.length - 1] + size + 1 } : null;
+      });
+      return slots;
+    }
+
+    function keepPrintedNumbers(slot, box, ink) {
+      const [x1, y1, x2, y2] = box, w = x2 - x1, h = y2 - y1, seen = new Uint8Array(w * h), band = slot.numbers;
+      if (!band) return;
+      for (let start = 0; start < ink.length; start++) {
+        const sx = start % w + x1;
+        if (!ink[start] || seen[start] || sx < band.x1 || sx > band.x2) continue;
+        const part = [start]; let left = w, right = 0, top = h, bottom = 0;
+        seen[start] = 1;
+        for (let k = 0; k < part.length; k++) {
+          const x = part[k] % w, y = Math.floor(part[k] / w);
+          left = Math.min(left, x); right = Math.max(right, x); top = Math.min(top, y); bottom = Math.max(bottom, y);
+          for (let ny = Math.max(0, y - 1); ny <= Math.min(h - 1, y + 1); ny++) for (let nx = Math.max(0, x - 1); nx <= Math.min(w - 1, x + 1); nx++) {
+            const n = ny * w + nx;
+            if (ink[n] && !seen[n]) { seen[n] = 1; part.push(n); }
+          }
+        }
+        const middle = y1 + (top + bottom) / 2, row = slot.rows.findIndex((y, r) => middle >= y && middle < slot.rows[r + 1]);
+        if (row % 2 === band.parity && left + x1 >= band.x1 - 1 && right + x1 <= band.x2 + 1 && bottom - top < slot.rowHeight * 0.6) part.forEach(n => { ink[n] = 0; });
+      }
+    }
+
+    function cleanPaperInk(image, layout, rects, original) {
+      const reader = makePaperInkReader(original), { data, W, H, drop } = reader, out = image.data;
+      const slots = measurePaperSlots(reader, layout), tone = measurePaperTone(reader), report = rects.map(() => 0);
+      const pageScale = slots[0].scale, both = (a, b) => a && b ? a.map((v, c) => Math.min(v, b[c])) : a || b || null;
+      const fill = function(box, rectIndex, paperAt, ruleAt, steps, scale, slot) {
+        const [x1, y1, x2, y2] = box, w = x2 - x1, h = y2 - y1, ink = new Uint8Array(w * h), rules = new Array(w * h), grow = Math.round(PAPER_INK.grow * scale);
+        for (let y = y1; y < y2; y++) for (let x = x1; x < x2; x++) {
+          const i = (y - y1) * w + x - x1;
+          rules[i] = ruleAt(x, y);
+          if (!rules[i] && Math.abs(drop(x, y, paperAt(x, y))) > PAPER_INK.ink) ink[i] = 1;
+        }
+        if (slot) keepPrintedNumbers(slot, box, ink);
+        const wide = new Uint8Array(w * h);
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (ink[y * w + x]) {
+          for (let ny = Math.max(0, y - grow); ny <= Math.min(h - 1, y + grow); ny++) wide.fill(1, ny * w + Math.max(0, x - grow), ny * w + Math.min(w, x + grow + 1));
+        }
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+          const i = y * w + x, px = x + x1, py = y + y1, o = (py * W + px) * 4;
+          if (!rules[i] && !wide[i]) continue;
+          const paper = paperAt(px, py);
+          if (rules[i]) {
+            const line = rules[i].map((v, c) => Math.min(255, v * paper[c]));
+            const over = line.map((v, c) => (v - data[o + c]) / paper[c]);
+            if (Math.max(...over) > PAPER_INK.overLine || Math.max(...over) - Math.min(...over) > PAPER_INK.overLine * 2) { for (let c = 0; c < 3; c++) out[o + c] = Math.round(line[c]); report[rectIndex]++; }
+            continue;
+          }
+          let grain = null;
+          for (const [sx, sy] of steps) {
+            const qx = px + sx, qy = py + sy;
+            if (qx < 1 || qy < 1 || qx >= W - 1 || qy >= H - 1) continue;
+            const q = paperAt(qx, qy);
+            if (!q || ruleAt(qx, qy) || [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1]].some(d => Math.abs(drop(qx + d[0], qy + d[1], q)) > PAPER_INK.ink)) continue;
+            const s = (qy * W + qx) * 4;
+            grain = [0, 1, 2].map(c => data[s + c] - q[c]);
+            break;
+          }
+          for (let c = 0; c < 3; c++) out[o + c] = Math.max(0, Math.min(255, Math.round(paper[c] + (grain ? grain[c] : 0))));
+          report[rectIndex]++;
+        }
+      };
+      rects.forEach(function(rect, rectIndex) {
+        const [x1, y1, x2, y2] = rect.box, done = [];
+        slots.forEach(function(slot) {
+          const rows = slot.rows, end = rows.length - 1, box = [Math.max(x1, slot.x1), Math.max(y1, rows[0]), Math.min(x2, slot.x2), Math.min(y2, rows[end])];
+          if (box[2] <= box[0] || box[3] <= box[1]) return;
+          done.push(box);
+          const rowOf = new Int16Array(rows[end] - rows[0]);
+          for (let r = 0; r < end; r++) rowOf.fill(r, rows[r] - rows[0], rows[r + 1] - rows[0]);
+          const rowAt = y => y < rows[0] || y >= rows[end] ? -1 : rowOf[y - rows[0]];
+          const paperAt = function(x, y) { const r = rowAt(y); return x < slot.x1 || x >= slot.x2 || r < 0 ? null : slot.paper[r]; };
+          const ruleAt = function(x, y) {
+            const r = rect.lines ? rowAt(y) : -1;
+            if (r < 0) return null;
+            return both(slot.posts[x - slot.x1 + slot.inset]?.[r], both(slot.rules[r].get(y - rows[r]), slot.rules[r + 1].get(y - rows[r + 1])));
+          };
+          const rowH = Math.round(slot.rowHeight), steps = [];
+          for (let k = 1; k <= 12; k++) steps.push([0, k * rowH], [0, -k * rowH]);
+          fill(box, rectIndex, paperAt, ruleAt, steps, slot.scale, rect.lines && slot);
+        });
+        let rest = [[x1, y1, x2, y2]];
+        done.forEach(function(d) {
+          rest = rest.flatMap(function(b) {
+            if (d[0] >= b[2] || d[2] <= b[0] || d[1] >= b[3] || d[3] <= b[1]) return [b];
+            const top = Math.max(b[1], d[1]), bottom = Math.min(b[3], d[3]);
+            return [[b[0], b[1], b[2], top], [b[0], bottom, b[2], b[3]], [b[0], top, d[0], bottom], [d[2], top, b[2], bottom]].filter(p => p[2] > p[0] && p[3] > p[1]);
+          });
+        });
+        rest.forEach(function(box) {
+          const w = box[2] - box[0], h = box[3] - box[1], across = new Map(), along = new Map();
+          const straight = function(lines, from, to, length, at) {
+            const colors = new Map();
+            for (let v = from; v < to; v++) {
+              const list = [[], [], []]; let dark = 0;
+              for (let k = 0; k < length; k++) {
+                const [x, y] = at(v, k), paper = tone(x, y), o = (y * W + x) * 4;
+                if (drop(x, y, paper) > PAPER_INK.line) dark++;
+                list.forEach((values, c) => values.push(data[o + c] / paper[c]));
+              }
+              colors.set(v, { dark:dark > length * 0.5, ratio:list.map(values => reader.percentile(values, 0.5)) });
+            }
+            const near = Math.round(pageScale);
+            colors.forEach((item, v) => { for (let d = -near; d <= near; d++) if (colors.get(v + d)?.dark) lines.set(v, item.ratio); });
+          };
+          if (rect.lines && w > 40 * pageScale && h > 12 * pageScale) {
+            straight(across, box[1], box[3], w, (y, k) => [box[0] + k, y]);
+            straight(along, box[0], box[2], h, (x, k) => [x, box[1] + k]);
+          }
+          const border = function(x, y) {
+            let ratio = null;
+            slots.forEach(function(slot) {
+              const end = slot.rows.length - 1, top = slot.rows[0], bottom = slot.rows[end];
+              if (x < slot.x1 - slot.inset || x > slot.x2 + slot.inset || y < top - slot.reach || y > bottom + slot.reach) return;
+              const r = Math.max(0, Math.min(end - 1, Math.floor((y - top) / slot.rowHeight)));
+              ratio = both(ratio, y >= top && y < bottom ? slot.posts[x - slot.x1 + slot.inset]?.[r] : slot.rules[y < top ? 0 : end].get(y - (y < top ? top : bottom)));
+            });
+            return ratio;
+          };
+          const steps = [];
+          for (let k = 1; k <= 10; k++) for (const [sx, sy] of [[0, 13], [0, -13], [17, 0], [-17, 0]]) steps.push([Math.round(sx * k * pageScale), Math.round(sy * k * pageScale)]);
+          fill(box, rectIndex, tone, (x, y) => rect.lines ? both(both(across.get(y), along.get(x)), border(x, y)) : null, steps, pageScale);
+        });
+      });
+      return report;
+    }
+
+    async function openPaperAgentSource(input) {
+      const source = /\.(psd|clip)$/i.test(input.name) ? await loadPaperAutoAlignImage(state.paperImageDataUrl)
+        : await createImageBitmap(await (await fetch(input.url)).blob(), { colorSpaceConversion:'none' });
+      if (source.width > source.height && PAGE_W < PAGE_H) throw new Error('용지가 누워 있다. photo 로 세운 그림을 쓴다');
+      return source;
+    }
+
+    function drawPaperAgentSource(source) {
+      const size = getExportPixelSize(), canvas = document.createElement('canvas');
+      canvas.width = size.width; canvas.height = size.height;
+      const ctx = canvas.getContext('2d', { willReadFrequently:true });
+      ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+      return { canvas, ctx, original:ctx.getImageData(0, 0, canvas.width, canvas.height) };
+    }
+
+    function snapPaperAgentLayout(source, layout) {
+      const reader = makePaperInkReader(drawPaperAgentSource(source).original), tone = measurePaperTone(reader);
+      const nearest = function(value, reach, length, at) {
+        const darkness = [];
+        for (let v = Math.round(value - reach); v <= value + reach; v++) {
+          let dark = 0;
+          for (let k = 0; k < length; k++) { const [x, y] = at(v, k); if (x >= 0 && y >= 0 && x < reader.W && y < reader.H && reader.drop(x, y, tone(x, y)) > PAPER_INK.line) dark++; }
+          darkness.push({ v, share:dark / length });
+        }
+        const score = item => item.share * (1 - Math.abs(item.v - value) / reach * 0.4), best = darkness.reduce((a, b) => score(b) > score(a) ? b : a);
+        if (best.share < 0.35) return value;
+        const run = [], index = darkness.indexOf(best);
+        for (let i = index; darkness[i]?.share >= best.share * 0.6; i--) run.push(darkness[i]);
+        for (let i = index + 1; darkness[i]?.share >= best.share * 0.6; i++) run.push(darkness[i]);
+        return Math.round(run.reduce((n, item) => n + item.v * item.share, 0) / run.reduce((n, item) => n + item.share, 0) * 10) / 10;
+      };
+      return { ...layout, blocks:layout.blocks.map(function(block) {
+        const left = Math.round(block.cells[0]), width = Math.round(block.cells[block.cells.length - 1]) - left, reach = (block.rows[72] - block.rows[0]) / 72 * 0.45;
+        const rows = block.rows.map(v => nearest(v, reach, width, (y, k) => [left + k, y]));
+        const top = Math.round(rows[0]), height = Math.round(rows[72]) - top, across = list => list.map(v => nearest(v, reach, height, (x, k) => [x, top + k]));
+        return { ...block, rows, cells:across(block.cells), dialog:across(block.dialog), follow:across(block.follow), camera:across(block.camera) };
+      }) };
+    }
+
+    function measurePaperPrintedNames(source, layout) {
+      const reader = makePaperInkReader(drawPaperAgentSource(source).original), tone = measurePaperTone(reader), cells = {};
+      const occupied = function(x1, y1, x2, y2) {
+        const dx = (x2 - x1) * 0.2, dy = (y2 - y1) * 0.2; let dark = 0, all = 0;
+        for (let y = Math.max(0, Math.round(y1 + dy)); y < Math.min(reader.H, y2 - dy); y++) for (let x = Math.max(0, Math.round(x1 + dx)); x < Math.min(reader.W, x2 - dx); x++) { all++; if (reader.drop(x, y, tone(x, y)) > PAPER_INK.line) dark++; }
+        return dark > all * 0.02;
+      };
+      layout.blocks.forEach(function(block) {
+        [['cell', block.cells], ['follow', block.follow]].forEach(function([role, edges]) {
+          cells[role + '-' + block.side] = edges.slice(1).map((x, i) => occupied(edges[i], block.labels[0], x, block.labels[1]) ? 'occupied' : 'confirmedBlank');
+        });
+      });
+      return { titleOccupied:!!layout.header.title && occupied(...layout.header.title), cells };
+    }
+
+    async function composePaperAgentPage(source, options) {
+      const layout = readPaperAgentLayout(), { canvas, ctx, original } = drawPaperAgentSource(source), pageIndex = options.pageIndex || 0;
+      const whole = options.view && { index:0, box:[0, 0, canvas.width, canvas.height], lines:true };
+      if (options.view === 'paper') {
+        const tone = measurePaperTone(makePaperInkReader(original)), image = ctx.createImageData(canvas.width, canvas.height);
+        for (let y = 0, o = 0; y < canvas.height; y++) for (let x = 0; x < canvas.width; x++, o += 4) { image.data.set(tone(x, y).map(Math.round), o); image.data[o + 3] = 255; }
+        ctx.putImageData(image, 0, 0);
+        return { canvas:canvas, rects:[whole.box] };
+      }
+      const rects = options.view === 'grid'
+        ? layout.blocks.map(b => ({ index:0, lines:true, box:[b.cells[0], b.rows[0], b.camera[1], b.rows[b.rows.length - 1]].map(Math.round) }))
+        : paperAgentCoverRects(layout, options.cover, pageIndex);
+      const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const erased = cleanPaperInk(image, layout, rects, original);
+      ctx.putImageData(image, 0, 0);
+      const cut = [];
+      if (options.snapshot) {
+        const target = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        renderPage(target, pageIndex, options.snapshot.model, false, { snapshot:options.snapshot, layerFilter:'output', dimPastEnd:false });
+        const marks = await svgStringToCanvas(serializeSvg(target), { width:canvas.width, height:canvas.height }), marksCtx = marks.getContext('2d', { willReadFrequently:true });
+        const alpha = marksCtx.getImageData(0, 0, canvas.width, canvas.height).data, near = Math.max(2, Math.round(canvas.height / PAGE_H * 2));
+        const inked = (x, y) => x >= 0 && y >= 0 && x < canvas.width && y < canvas.height && alpha[(y * canvas.width + x) * 4 + 3] > 60;
+        const length = getDurationFrameCount() - pageIndex * layout.blocks.reduce((n, block) => n + block.rows.length - 1, 0);
+        const ends = layout.blocks.map(block => block.rows[length - block.frames[0] + 1]).filter(y => y != null), atEnd = y => ends.some(end => Math.abs(end - y) <= near * 2);
+        rects.forEach(function(rect, i) {
+          const [x1, y1, x2, y2] = rect.box, hit = [];
+          const crosses = (from, to, at) => { for (let v = from; v < to; v++) if ([-near, 0, near - 1].every(d => inked(...at(v, d)) && !atEnd(at(v, d)[1]))) return true; return false; };
+          [['left', y1, y2, (v, d) => [x1 + d, v]], ['right', y1, y2, (v, d) => [x2 + d, v]], ['top', x1, x2, (v, d) => [v, y1 + d]], ['bottom', x1, x2, (v, d) => [v, y2 + d]]]
+            .forEach(side => { if (crosses(side[1], side[2], side[3])) hit.push(side[0]); });
+          if (hit.length) cut.push({ rect:i, sides:hit });
+        });
+        ctx.save(); ctx.beginPath();
+        rects.forEach(r => ctx.rect(r.box[0], r.box[1], r.box[2] - r.box[0], r.box[3] - r.box[1]));
+        ctx.clip(); ctx.drawImage(marks, 0, 0); ctx.restore();
+      }
+      return { canvas:canvas, rects:rects.map(r => r.box), items:rects.map(r => r.index), erased:erased, cut:cut };
+    }
+
+    function setPaperAgentImage(canvas) {
+      const page = document.createElement('canvas'); page.width = PAGE_W; page.height = PAGE_H;
+      page.getContext('2d').drawImage(canvas, 0, 0, PAGE_W, PAGE_H);
+      state.paperImageDataUrl = page.toDataURL('image/png');
+      render();
+    }
+
+    const SHEET_PAPER_AGENT_API = { open:openPaperAgentSource, read:readPaperAgentLayout, snap:snapPaperAgentLayout, apply:applyPaperAgentLayout, compose:composePaperAgentPage, setImage:setPaperAgentImage };
 
     function sanitizePaperGeneratedOutput(value) {
       if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
@@ -22881,7 +23351,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const blockCameras = model.cameraBlocks.filter(function(seg){ return !(seg.to < rendered.start || seg.from > rendered.end); });
         renderRangeSegments(rendered, blockDialogs, blockCameras, model.dialogLaneCount, model.cameraLaneCount, isInteractive, model.shootingGrid, model.laneAnnotation);
         renderRepeatContinuations(rendered, model.layout, durationFrame, explicitDurationFrame, isInteractive);
-        renderPastDurationDimming(rendered, durationFrame);
+        if (renderOptions?.dimPastEnd !== false) renderPastDurationDimming(rendered, durationFrame);
         renderDurationBoundary(rendered, durationFrame, isInteractive);
       });
       renderTextMemoHitArea(pageIndex, isInteractive);
