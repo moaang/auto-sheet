@@ -2254,7 +2254,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1082';
+    const APP_VERSION = '1083';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -3506,6 +3506,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1083", "Even line weights on sheets", ["The speaker box now sits directly on the start line, and dialogue lines are as thin as the box. Camera marks, crosses and arrows use the same weight.", "Where a name and the first letter must overlap, the letter stays solid and the name is drawn at half strength."]],
         ["ver1082", "Speaker names no longer hide dialogue", ["When the first letter sits on the starting frame, the speaker name moves above the start line. If there is no room, the name is narrowed and the letter is drawn over it at half strength.", "A two-frame line whose letters would overlap now runs sideways next to the name."]],
         ["ver1081", "Unbroken hold lines", ["Hold lines after a drawing number or × now run as one line instead of being cut at every frame.", "The line after a wavy ~ no longer shows a straight line on top of it."]],
         ["ver1074", "Dialogue and font fixes", ["A line that lasts one frame now runs sideways next to the name, instead of stacking its letters.", "Overlapping dialogue and long names stay inside their own lane.", "The dot ・ and Japanese text use one font across the sheet."]],
@@ -3708,6 +3709,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1083", "シートの線の太さを統一", ["話者名の枠を開始線にくっつけ、セリフの線を枠と同じ細さにしました。カメラの記号、×、矢印も同じ太さです。", "話者名と最初の文字が重なる場所では、文字をそのまま書き、話者名を半透明にします。"]],
         ["ver1082", "話者名でセリフが隠れない表示", ["最初の文字が開始コマにあるとき、話者名を開始線の上に置きます。上が空いていなければ話者名を細くし、文字を半透明で重ねます。", "文字が重なる2コマのセリフは、話者名の横に横書きします。"]],
         ["ver1081", "止めの線をつなげて表示", ["番号や×のあとの線が、コマごとに切れず1本につながります。", "「~」の波線に直線が重なる問題を直しました。"]],
         ["ver1074", "セリフ欄と書体", ["1コマだけのセリフは、文字を重ねずに名前の横へ横書きします。", "重なったセリフと長い名前が、それぞれの列からはみ出さないようにしました。", "「・」と日本語の書体を、シート全体で1つにそろえました。"]],
@@ -3910,6 +3912,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1083", "시트의 선 굵기 통일", ["화자 상자를 시작선에 붙이고, 대사 선을 상자와 같은 굵기로 얇게 했습니다. 카메라 표시와 ×, 화살표도 같은 굵기입니다.", "화자 이름과 첫 글자가 겹치는 자리에서는 글자를 그대로 쓰고 이름을 반투명으로 씁니다."]],
         ["ver1082", "화자 이름에 대사가 가려지지 않게", ["첫 글자가 시작 코마에 있으면 화자 이름을 시작선 위에 놓습니다. 위에 자리가 없으면 이름을 좁게 쓰고 글자를 반투명으로 겹칩니다.", "글자가 겹치던 2코마 대사는 이름 옆에 가로로 씁니다."]],
         ["ver1081", "유지선을 이어서 표시", ["번호나 × 뒤의 선이 코마마다 끊기지 않고 한 줄로 이어집니다.", "「~」 물결선 위에 직선이 겹치던 문제를 고쳤습니다."]],
         ["ver1074", "대사 칸과 글꼴", ["1코마짜리 대사는 글자를 겹치지 않고 이름 옆에 가로로 씁니다.", "겹치는 대사와 긴 이름이 자기 줄을 벗어나지 않습니다.", "「・」와 일본어 글꼴을 시트 전체에서 하나로 맞췄습니다."]],
@@ -4112,6 +4115,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1083", "统一时间表的线条粗细", ["说话人名的方框紧贴起始线，台词的线与方框同样细。摄影标记、×和箭头也使用相同粗细。", "说话人名与第一个字重叠时，文字保持原样，名字以半透明显示。"]],
         ["ver1082", "说话人名不再遮住台词", ["第一个字位于起始格时，说话人名会放到起始线上方。上方没有空位时，名字会变窄，文字以半透明叠加。", "文字会重叠的两格台词改为在名字旁边横写。"]],
         ["ver1081", "停留线连续显示", ["编号或 × 之后的线不再逐格断开，而是连成一条。", "修复了「~」波浪线上重叠直线的问题。"]],
         ["ver1074", "对白栏与字体", ["只有 1 格的对白改为在姓名旁横排，不再叠字。", "重叠的对白和较长的姓名不会超出各自的列。", "整张时间表的「・」与日文字体已统一。"]],
@@ -6760,9 +6764,9 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       cuts.forEach(function(no, index){
         const cx = centerOf(index).x, cy = centerOf(index).y;
         text(cx, cy, no, size, 'middle', '700', '#111');
-        if (no === current) appendSvgNode(el('ellipse', { cx:cx, cy:cy, rx:widthOf(no, size) / 2 + size * 0.42, ry:Math.min(lineH / 2, size * 0.68), fill:'none', stroke:'#111', 'stroke-width':1.5 }));
+        if (no === current) appendSvgNode(el('ellipse', { cx:cx, cy:cy, rx:widthOf(no, size) / 2 + size * 0.42, ry:Math.min(lineH / 2, size * 0.68), fill:'none', stroke:'#111', 'stroke-width':TIMESHEET_MARK_STROKE }));
       });
-      appendSvgNode(el('path', { d:'M' + (left - 3) + ' ' + y0 + ' Q' + (left - 13) + ' ' + mid + ' ' + (left - 3) + ' ' + (y0 + listH), fill:'none', stroke:'#111', 'stroke-width':1.5, 'stroke-linecap':'round' }));
+      appendSvgNode(el('path', { d:'M' + (left - 3) + ' ' + y0 + ' Q' + (left - 13) + ' ' + mid + ' ' + (left - 3) + ' ' + (y0 + listH), fill:'none', stroke:'#111', 'stroke-width':TIMESHEET_MARK_STROKE, 'stroke-linecap':'round' }));
       if (!addHeaderInlineEditHit('cutNo', box, editConfig, 22, 'middle', '700')) return;
       cuts.forEach(function(no, index){
         if (no === current) return;
@@ -16627,7 +16631,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           'text-anchor':'middle','dominant-baseline':'central'},label);
         const mid = y+h*0.66, foot = y+h*0.86;
         emit('path',{d:'M '+start+' '+foot+' V '+mid+' H '+end+' V '+foot,
-          fill:'none',stroke:'#3d484b','stroke-width':1.3,'stroke-linejoin':'round'});
+          fill:'none',stroke:'#3d484b','stroke-width':TIMESHEET_MARK_STROKE,'stroke-linejoin':'round'});
         first = last + 1;
       }
     }
@@ -16688,7 +16692,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         occupied.push({ left: Math.min(x1, x2) - pad, right: Math.max(x1, x2) + pad,
           top: Math.min(y1, y2) - pad, bottom: Math.max(y1, y2) + pad, owner });
       }
-      function guide(x1, y1, x2, y2, w = 1.1) {
+      function guide(x1, y1, x2, y2, w = 1) {
         emit('line', { x1, y1, x2, y2, stroke: '#111', 'stroke-width': w });
         stroke(x1, y1, x2, y2, w);
       }
@@ -16718,12 +16722,12 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const cx = clamp(timesheetCameraKeyX(laneX, gap), x + r + 2, right - r - 2);
         const tip = Math.max(x + 3, cx - clearance);
         const tail = Math.max(x + 1, Math.min(laneX - 8, tip - 3));
-        if (hasTick) stroke(tail, mid, tip, mid, 1.6);
-        stroke(cx - clearance, mid - r, cx + clearance, mid + r, 1.1);
+        if (hasTick) stroke(tail, mid, tip, mid, TIMESHEET_MARK_STROKE);
+        stroke(cx - clearance, mid - r, cx + clearance, mid + r, 1);
         endpoints.push({cx, mid, value, annotation, r, scale, single, clearance, hasTick, tail, tip});
         return { cx, r, scale, clearance };
       }
-      function polygon(points, fill = 'rgba(31,111,235,.42)', sw = 1.4) {
+      function polygon(points, fill = 'rgba(31,111,235,.42)', sw = TIMESHEET_MARK_STROKE) {
         emit('polygon', { points: points.map(p => p.join(',')).join(' '), fill, stroke: '#111',
           'stroke-width': sw, 'pointer-events': 'none' });
         const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
@@ -16750,10 +16754,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const lane = seg.lane || 0, bracket = lane ? rail(lane) - gap / 2 + 4 : x + 4;
         const firstCap = seg.from === from ? bracket + 6 : bracket, lastCap = seg.to === to ? bracket + 6 : bracket;
         emit('path', { d: 'M' + firstCap + ' ' + y0 + 'H' + bracket + 'V' + y1 + 'H' + lastCap,
-          fill: 'none', stroke: '#111', 'stroke-width': 1.5 });
-        stroke(bracket, y0, bracket, y1, 1.5, seg);
-        stroke(bracket, y0, firstCap, y0, 1.5, seg);
-        stroke(bracket, y1, lastCap, y1, 1.5, seg);
+          fill: 'none', stroke: '#111', 'stroke-width': TIMESHEET_MARK_STROKE });
+        stroke(bracket, y0, bracket, y1, TIMESHEET_MARK_STROKE, seg);
+        stroke(bracket, y0, firstCap, y0, TIMESHEET_MARK_STROKE, seg);
+        stroke(bracket, y1, lastCap, y1, TIMESHEET_MARK_STROKE, seg);
         pending.push({ seg, lines, edit, top, bottom, mid: (y0 + y1) / 2, bracket });
       }
       function nearestY(blocked, lo, hi, middle) {
@@ -16823,11 +16827,11 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         pending.sort((a, b) => (a.seg.lane || 0) - (b.seg.lane || 0) || a.seg.from - b.seg.from || a.seg.to - b.seg.to);
         pending.forEach(place);
         for (const key of endpoints) {
-          if (key.hasTick) emit('line', { x1:key.tail, y1:key.mid, x2:key.tip, y2:key.mid, stroke:'#111', 'stroke-width':1.6 });
+          if (key.hasTick) emit('line', { x1:key.tail, y1:key.mid, x2:key.tip, y2:key.mid, stroke:'#111', 'stroke-width':TIMESHEET_MARK_STROKE });
         }
         for (const {cx, mid, value, annotation, r, scale, single, clearance} of endpoints) {
           if (single) {
-            const border = 1.1;
+            const border = 1;
             emit('circle', { cx, cy:mid, r, fill:'#fff', stroke:'#111', 'stroke-width':border });
             let size = endpointTextSize(12) * scale;
             let ink = measure(value, size);
@@ -17051,9 +17055,11 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return { marks, hidden };
     }
 
+    const TIMESHEET_MARK_STROKE = 1.4;
+
     const CELL_HOLD_LINE = { stroke: '#111', width: 1, minBlanks: 3 };
 
-    const CELL_EMPTY_LINE = { stroke: '#111', width: 1.4, minBlanks: 3, wave: true };
+    const CELL_EMPTY_LINE = { stroke: '#111', width: TIMESHEET_MARK_STROKE, minBlanks: 3, wave: true };
 
     const CELL_REPEAT_LINE = { stroke: '#111', width: 1, minBlanks: 1 };
 
@@ -17121,7 +17127,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         paint.polygon([[guideX - 7.5, edgeY], [guideX + 7.5, edgeY], [guideX, tip]], '#111', 1);
       } else if (markerStyle !== '-') return null;
       if (!value) {
-        if (markerStyle === '-') paint.guide(guideX - 8, y, guideX + 10, y, 1.6);
+        if (markerStyle === '-') paint.guide(guideX - 8, y, guideX + 10, y, TIMESHEET_MARK_STROKE);
         return null;
       }
       const placement = paint.endpoint(guideX, y, value, annotation, rowH, markerStyle === '-');
@@ -18429,7 +18435,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     function renderLayerNameTagShape(tag, box, interactive, container) {
       const group = el('g', { 'pointer-events':interactive ? 'all' : 'none' });
       const shape = layerNameTagShape(box);
-      group.appendChild(el('path', { d:shape.path, fill:'rgba(255,255,255,.92)', stroke:'#111', 'stroke-width':1.2 }));
+      group.appendChild(el('path', { d:shape.path, fill:'rgba(255,255,255,.92)', stroke:'#111', 'stroke-width':TIMESHEET_MARK_STROKE }));
       group.setAttribute('data-layer-tag-ids', box.members.map(function(item){ return item.id; }).join(' '));
       const title = el('title', {}, box.members.map(function(item){ return item.text; }).join(' / ')); group.appendChild(title);
       shape.texts.forEach(function(text){
@@ -19058,13 +19064,13 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         }));
       }
       if (kind === 'cross') {
-        markerLine(x1 + markerPad, y1 + markerPad, x2 - markerPad, y2 - markerPad, RED, cellOutputStroke(1.6));
-        markerLine(x1 + markerPad, y2 - markerPad, x2 - markerPad, y1 + markerPad, RED, cellOutputStroke(1.6));
+        markerLine(x1 + markerPad, y1 + markerPad, x2 - markerPad, y2 - markerPad, RED, cellOutputStroke(TIMESHEET_MARK_STROKE));
+        markerLine(x1 + markerPad, y2 - markerPad, x2 - markerPad, y1 + markerPad, RED, cellOutputStroke(TIMESHEET_MARK_STROKE));
         return;
       }
       if (kind === 'black-cross') {
-        markerLine(x1 + markerPad, y1 + markerPad, x2 - markerPad, y2 - markerPad, '#111', cellOutputStroke(1.4));
-        markerLine(x1 + markerPad, y2 - markerPad, x2 - markerPad, y1 + markerPad, '#111', cellOutputStroke(1.4));
+        markerLine(x1 + markerPad, y1 + markerPad, x2 - markerPad, y2 - markerPad, '#111', cellOutputStroke(TIMESHEET_MARK_STROKE));
+        markerLine(x1 + markerPad, y2 - markerPad, x2 - markerPad, y1 + markerPad, '#111', cellOutputStroke(TIMESHEET_MARK_STROKE));
         return;
       }
       const cx = (x1 + x2) / 2;
@@ -19135,42 +19141,42 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     function drawTimesheetDialogSegment(seg, color, emit) {
       const { lane, top, height, rowH } = seg, right = lane.x + lane.w;
       const ctx = document.createElement('canvas').getContext('2d');
-      const rule = (x1, y1, x2, y2, width) => emit('line', { x1, y1, x2, y2, stroke: color, 'stroke-width': width });
+      const rule = (x1, y1, x2, y2) => emit('line', { x1, y1, x2, y2, stroke: color, 'stroke-width': TIMESHEET_MARK_STROKE });
       const put = (value, x, y, size, weight, fill, anchor, room, role, squeeze, opacity) => {
         const attrs = { x, y, fill, 'font-size': size, 'font-family': TIMESHEET_CAMERA_FONT, 'font-weight': weight, 'text-anchor': anchor, 'dominant-baseline': 'middle' };
         if (squeeze) Object.assign(attrs, { x: 0, y: 0, 'letter-spacing': '-0.4px', transform: 'translate(' + x + ' ' + y + ') scale(' + squeeze + ' 1)' });
         const limit = room / (squeeze || 1);
         const natural = measureTimesheetCameraText(ctx, value, size, weight).width - (squeeze ? 0.4 * value.length : 0);
-        if (opacity) attrs['fill-opacity'] = opacity;
+        if (opacity) attrs.opacity = opacity;
         if (natural > limit) Object.assign(attrs, { textLength: Math.max(1, limit), lengthAdjust: 'spacingAndGlyphs' });
         emit('text', attrs, value, role);
       };
-      if (seg.showsStart) rule(lane.x, top, right, top, 2.6);
-      if (seg.showsEnd) rule(lane.x, top + height, right, top + height, 2.6);
+      if (seg.showsStart) rule(lane.x, top, right, top);
+      if (seg.showsEnd) rule(lane.x, top + height, right, top + height);
       const size = Math.min(22, right - lane.textX - lane.pad);
       const stacked = seg.chars.length > 1 && seg.chars[1].localOffset - seg.chars[0].localOffset < size * 0.8;
       const cue = seg.from === seg.to || (seg.to === seg.from + 1 && stacked) ? String(seg.text || '').trim() : '';
-      if (!cue) rule(lane.textX, top, lane.textX, top + height, 1.1);
       const roomW = lane.w - lane.pad * 2, label = seg.showsStart ? String(seg.label || '') : '';
-      const crowded = label && !cue && seg.chars.length > 0 && seg.chars[0].localOffset < rowH * 1.25;
+      const boxH = Math.max(16, Math.min(24, rowH - 4));
+      const crowded = label && !cue && seg.chars.length > 0 && seg.chars[0].localOffset < boxH + size / 2;
       const above = crowded && seg.labelFitsAbove, overlaid = crowded && !above;
-      const boxH = Math.max(16, Math.min(24, rowH - 4)), boxY = top + Math.max(2, (rowH - boxH) / 2) - (above ? rowH : 0);
+      const boxY = above ? top - boxH : top, opacity = overlaid ? 0.5 : 1;
       const boxW = label ? Math.min(cue || (above && seg.suffix) ? roomW / 2 : overlaid ? 18 : roomW, Math.max(22, Math.min(lane.w - 8, 16 + label.length * 7))) : 0;
       if (cue) {
         const x = lane.x + lane.pad + (boxW ? boxW + lane.pad : 0);
         put(cue, x, top + rowH / 2, Math.min(22, rowH * 0.58), 600, '#111', 'start', right - lane.pad - x, 'text');
       } else {
-        for (const item of overlaid ? seg.chars.slice(1) : seg.chars) put(item.ch, lane.textX, top + item.localOffset, size, 600, '#111', 'start', Infinity, 'text');
+        rule(lane.textX, label && !above ? top + boxH : top, lane.textX, top + height);
+        for (const item of seg.chars) put(item.ch, lane.textX, top + item.localOffset, size, 600, '#111', 'start', Infinity, 'text');
       }
       if (!label) return;
       const x = lane.x + lane.pad, middle = x + boxW / 2;
-      emit('rect', { x, y: boxY, width: boxW, height: boxH, fill: 'white', stroke: color, 'stroke-width': 1.4 }, undefined, 'label-box');
-      put(label, middle, boxY + boxH / 2 + 0.5, Math.min(14, boxH - 5), 800, color, 'middle', boxW - 2, 'label', 0.6667);
-      if (overlaid) put(seg.chars[0].ch, lane.textX, top + seg.chars[0].localOffset, size, 600, '#111', 'start', Infinity, 'first-char', 0, 0.5);
+      emit('rect', { x, y: boxY, width: boxW, height: boxH, fill: 'white', 'fill-opacity': overlaid ? 0 : 1, stroke: color, 'stroke-width': TIMESHEET_MARK_STROKE, opacity }, undefined, 'label-box');
+      put(label, middle, boxY + boxH / 2 + 0.5, Math.min(14, boxH - 5), 800, color, 'middle', boxW - 2, 'label', 0.6667, opacity);
       if (!seg.suffix) return;
       const mark = '(' + seg.suffix + ')', markW = Math.min(roomW, Math.max(26, mark.length * 6 + 10)), besideX = x + boxW + lane.pad;
       if (above) { put(mark, besideX, boxY + boxH / 2 + 0.5, 11, 900, color, 'start', right - lane.pad - besideX, 'suffix'); return; }
-      put(mark, Math.max(lane.x + lane.pad + markW / 2, middle), Math.max(top - 12, boxY - 14) + 7, 11, 900, color, 'middle', markW, 'suffix');
+      put(mark, Math.max(lane.x + lane.pad + markW / 2, middle), top - 7, 11, 900, color, 'middle', markW, 'suffix');
     }
 
     function renderHeader(offsetY, pageIndex, pageCount, drawingCounts, generatedDisplay) {
@@ -19300,7 +19306,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const node = el('line', {
         x1:x1, y1:y, x2:x2, y2:y,
         stroke:RED,
-        'stroke-width':2.6,
+        'stroke-width':TIMESHEET_MARK_STROKE,
         class:'timeline-edge-guide',
         'pointer-events':'none'
       });
@@ -19412,7 +19418,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         labelNodes.forEach(function(item){
           appendSvgNode(item[0]);
           if (item[1] === 'label-box') attachSpeakerSuffixMenuTarget(item[0], labelEdit);
-          else attachEditableText(item[0], item[1] === 'first-char' ? textEdit : labelEdit);
+          else attachEditableText(item[0], labelEdit);
         });
       });
 
@@ -20038,7 +20044,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           const from = columns.get(d.from), to = columns.get(d.to);
           if (!from || !to || from === to) return;
           const g = getSheetDirectiveArrowGeometry(block, from.index, to.index, to.layer || {}, d.frame);
-          drawSheetArrow(g.sx, g.sy, g.ex, g.ey, g.ux, g.uy, Math.max(5, g.rowH * 0.32), '#111', 1.3);
+          drawSheetArrow(g.sx, g.sy, g.ex, g.ey, g.ux, g.uy, Math.max(5, g.rowH * 0.32), '#111', TIMESHEET_MARK_STROKE);
           const size = cellOutputSize(9), lines = [d.from + 'セル', d.to + 'セルへ'];
           const textW = Math.max.apply(null, lines.map(function(v){ return Array.from(v).length; })) * size;
           const right = Math.max(g.fromBounds.x2, g.toBounds.x2) + 3, left = Math.min(g.fromBounds.x1, g.toBounds.x1) - 3;
