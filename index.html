@@ -2254,7 +2254,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1079';
+    const APP_VERSION = '1080';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -30425,6 +30425,67 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         }).join('\n');
       }
 
+      const MARK_SHAPES = { plain:'none', triangle:'triangle', circle:'circle' };
+
+      function resolveSheetMarks(text, layers, dialogText) {
+        const items = [], errors = [], blocks = getRenderableDialogBlocks(parseManualBlocks(dialogText));
+        String(text || '').replace(/\r/g, '').split('\n').forEach(function(raw, index) {
+          const line = raw.trim(), fail = message => errors.push({ line:index + 1, message, text:line });
+          if (!line) return;
+          const [kind, name, value, places] = line.split('|').map(part => part.trim());
+          const frames = String(places || '').split(/\s+/).filter(Boolean).map(parseTimecode);
+          if (!['shape', 'note', 'dialog'].includes(kind) || !value || !frames.length || !frames.every(Boolean)) return fail('종류(shape note dialog) | 이름 | 값 | 위치 … 순으로 쓴다');
+          if (kind === 'dialog') {
+            const from = parseTimecode(value), found = blocks.filter(seg => seg.from === from && seg.label === name), chars = frames.map(frame => frame - from);
+            if (found.length !== 1) return fail('그 화자와 시작 위치의 대사가 하나여야 한다');
+            const count = dialogCharsFromText(found[0].text).length, fitted = fitDialogueChars(chars, count, found[0].to - from + 1);
+            if (!fitted || fitted.some((v, i) => v !== chars[i])) return fail('대사 ' + count + '글자의 위치를 대사 안에서 앞에서부터 하나씩 쓴다');
+            items.push({ kind, key:dialogueLayoutKey(found[0]), chars });
+            return;
+          }
+          const found = layers.filter(layer => layer.name === name), shape = Object.prototype.hasOwnProperty.call(MARK_SHAPES, value) && MARK_SHAPES[value];
+          if (found.length !== 1) return fail('그 이름의 셀 열이 하나여야 한다');
+          if (kind === 'shape' && !shape) return fail('번호 모양은 plain triangle circle 이다');
+          const wrong = frames.filter(frame => !(kind === 'shape' ? ['key'] : ['dot', 'dot-in-empty']).includes(getSheetDirectiveCellState(found[0], frame).state));
+          if (wrong.length) return fail((kind === 'shape' ? '번호' : '동화점') + ' 없는 위치: ' + wrong.map(frameToShakuPosition).join(' '));
+          items.push({ kind, uid:found[0].uid, value:shape || value, frames });
+        });
+        return { items, errors };
+      }
+
+      function applySheetMarks(text) {
+        const layout = getSyncedRenderModel().layout, read = resolveSheetMarks(text, layout.layers, getSheetInputValue('dialogManual'));
+        if (read.errors.length) return read.errors;
+        read.items.forEach(function(item) {
+          if (item.kind === 'dialog') { state.dialogueLayout = { ...state.dialogueLayout, [item.key]:{ ...state.dialogueLayout?.[item.key], chars:item.chars } }; return; }
+          item.frames.forEach(function(frame) {
+            const key = getCellMarkerOverrideKey(layout, item.uid, frame);
+            if (item.kind === 'shape') setCellMarkerOverrideValue(key, item.value);
+            else state.dotNotes = { ...state.dotNotes, [key]:item.value };
+          });
+        });
+        render();
+        return [];
+      }
+
+      function formatSheetMarks() {
+        const layers = getSyncedRenderModel().layout.layers, lines = new Map();
+        [['shape', state.markerOverrides, value => Object.keys(MARK_SHAPES).find(name => MARK_SHAPES[name] === value)], ['note', state.dotNotes, value => value]].forEach(function([kind, values, nameOf]) {
+          Object.keys(values || {}).forEach(function(key) {
+            const [, frame, uid] = /^\d+-(\d+)-(.+)$/.exec(key) || [], layer = layers.find(item => item.uid === uid), value = nameOf(values[key]);
+            if (!layer || !value) return;
+            const head = [kind, layer.name, value].join(' | ');
+            lines.set(head, (lines.get(head) || []).concat(Number(frame)));
+          });
+        });
+        const dialogs = pruneDialogueLayout(state.dialogueLayout, getSheetInputValue('dialogManual'));
+        Object.keys(dialogs).filter(key => dialogs[key].chars).forEach(function(key) {
+          const [from, , label] = JSON.parse(key);
+          lines.set(['dialog', label, frameToShakuPosition(from)].join(' | '), dialogs[key].chars.map(v => v + from));
+        });
+        return [...lines].map(([head, frames]) => head + ' | ' + frames.sort((a, b) => a - b).map(frameToShakuPosition).join(' ')).filter(line => !resolveSheetMarks(line, layers, getSheetInputValue('dialogManual')).errors.length).join('\n');
+      }
+
       function readPaperAgentLayout() {
         const layout = getSyncedRenderModel().layout, size = getExportPixelSize(), boxes = state.layoutBoxes || {};
         const px = v => Math.round(v * size.scaleX * 10) / 10, py = v => Math.round(v * size.scaleY * 10) / 10;
@@ -30483,12 +30544,12 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
       function paperAgentCoverRects(layout, cover, pageIndex) {
         const rects = [], frameOffset = pageIndex * layout.blocks.reduce((n, block) => n + block.rows.length - 1, 0);
-        cover.forEach(function(item, index) {
+        cover.forEach(function(item) {
           if (item.keep || item.copy || item.end) return;
           const push = (x1, y1, x2, y2) => {
             const m = Number(item.margin) || 0;
             const box = [Math.max(0, Math.round(x1 - m)), Math.max(0, Math.round(y1 - m)), Math.min(layout.size[0], Math.round(x2 + m)), Math.min(layout.size[1], Math.round(y2 + m))];
-            if (box[2] > box[0] && box[3] > box[1]) rects.push({ index:index, box:box, lines:item.lines !== false });
+            if (box[2] > box[0] && box[3] > box[1]) rects.push({ box:box, lines:item.lines !== false });
           };
           if (item.rect) { push(...item.rect); return; }
           if (item.header) { push(...layout.header[item.header]); return; }
@@ -30571,7 +30632,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           return darkest < reader.percentile(levels.slice(), 0.5) * (1 - PAPER_INK.ink) ? y + levels.indexOf(darkest) - reach - row : null;
         });
         if (shifts.filter(v => v != null).length < rows.length / 2) return null;
-        return rows.map((_, r) => reader.percentile(shifts.slice(Math.max(0, r - 6), r + 7).filter(v => v != null), 0.5)).map((v, r, all) => v === 255 ? all.find(other => other !== 255) : v);
+        const middles = rows.map((_, r) => shifts.slice(Math.max(0, r - 6), r + 7).filter(v => v != null)).map(near => near.length ? reader.percentile(near, 0.5) : null), known = middles.find(v => v != null);
+        return middles.map(v => v ?? known);
       }
 
       function measurePaperSlots(reader, layout) {
@@ -31091,7 +31153,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           }
         }
         if (options.notes) notes = await drawPaperAgentNotes(ctx, options.pageIndex, width, height);
-        return { canvas, rects:boxes, items:rects.map(r => r.index), erased, cut, copied, lost, spill, end, notes };
+        return { canvas, rects:boxes, erased, cut, copied, lost, spill, end, notes };
       }
 
       async function drawPaperAgentNotes(ctx, pageIndex, width, height) {
@@ -31140,8 +31202,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
             lines.forEach((line, i) => ctx.fillText(line, (note.at[0] - left + padX) * zoom, (padY + (i + 0.5) * lineHeight) * zoom));
             paste(canvas.toDataURL('image/png'), left - padX, top - padY, canvas.width / zoom, canvas.height / zoom);
           } else {
-            const [x1, y1, x2, y2] = note.box || note.circle || [], turn = Array.from({ length:73 }, (_, i) => i * Math.PI / 36);
-            const points = note.line || (note.box ? [[x1, y1], [x2, y1], [x2, y2], [x1, y2], [x1, y1]] : turn.map(a => [(x1 + x2) / 2 + Math.cos(a) * (x2 - x1) / 2, (y1 + y2) / 2 + Math.sin(a) * (y2 - y1) / 2]));
+            const [x1, y1, x2, y2] = note.box || note.circle || [];
+            const points = note.line || (note.box ? [[x1, y1], [x2, y1], [x2, y2], [x1, y2], [x1, y1]] : Array.from({ length:73 }, (_, i) => [(x1 + x2) / 2 + Math.cos(i * Math.PI / 36) * (x2 - x1) / 2, (y1 + y2) / 2 + Math.sin(i * Math.PI / 36) * (y2 - y1) / 2]));
             points.forEach(([x, y]) => inside(index, x, y, x, y));
             getMemoPageData(pageIndex).strokes.push({ tool:'pen', color:ink, size:(note.width || 3 * sy) / sy, shape:'freehand', points:points.map(([x, y]) => ({ x:x / sx, y:y / sy })), lineEnd:null });
           }
@@ -31158,6 +31220,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
       return {
         directives:{ parse:parseSheetDirectiveText, format:formatSheetDirectiveText, analyze:analyzeSheetDirectives },
+        marks:{ resolve:resolveSheetMarks, apply:applySheetMarks, format:formatSheetMarks },
         paper:{ open:openPaperAgentSource, read:readPaperAgentLayout, snap:snapPaperAgentLayout, apply:applyPaperAgentLayout, compose:composePaperAgentPage, setImage:setPaperAgentImage },
         notes:{ place:placeSheetAgentNotes }
       };
