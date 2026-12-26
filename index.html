@@ -2254,7 +2254,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1083';
+    const APP_VERSION = '1084';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -16637,10 +16637,9 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function makeTimesheetCameraPainter(area, emit) {
-      const { x, width, count, first, last, edge, track } = area;
+      const { x, width, count, first, last, edge, track, overlapText, endpointTextSize = size => size } = area;
       const right = x + width, family = TIMESHEET_CAMERA_FONT, weight = 600;
       let ctx;
-      const endpointTextSize = area.endpointTextSize || (size => size);
       const occupied = [], pending = [], endpoints = [], measures = new Map();
       const rail = lane => timesheetCameraRail(x,width,count,lane);
       const gap = count > 1 ? rail(1) - rail(0) : width - (rail(0) - x);
@@ -16682,9 +16681,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         print(characters(m, clamp(at, x + 2 - m.left * scale, right - 2 - m.right * scale), cy, scale), fill, edit, backing);
       }
       function warn(x, y, seg, value, edit) {
-        const warning = getUiText('cameraOverlap') + ' (' + seg.from + '–' + seg.to + 'F): ' + value;
         emit('text', { x, y, fill: '#a52920', 'font-size': 12,
-          'dominant-baseline': 'central', 'aria-label': warning }, '⚠', edit);
+          'dominant-baseline': 'central', 'aria-label': overlapText(seg.from, seg.to, value) }, '⚠', edit);
       }
       function stroke(x1, y1, x2, y2, w, owner) {
         if (!track) return;
@@ -16762,19 +16760,17 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       }
       function nearestY(blocked, lo, hi, middle) {
         let answer, edge = lo;
+        function consider(end) {
+          const y = clamp(middle, edge, end);
+          if (answer === undefined || Math.abs(y - middle) < Math.abs(answer - middle)) answer = y;
+        }
         for (const [a, b] of blocked.sort((x1, x2) => x1[0] - x2[0])) {
           if (b <= edge) continue;
           if (a >= hi) break;
-          if (a >= edge) {
-            const y = clamp(middle, edge, a);
-            if (answer === undefined || Math.abs(y - middle) < Math.abs(answer - middle)) answer = y;
-          }
+          if (a >= edge) consider(a);
           edge = b;
         }
-        if (edge <= hi) {
-          const y = clamp(middle, edge, hi);
-          if (answer === undefined || Math.abs(y - middle) < Math.abs(answer - middle)) answer = y;
-        }
+        if (edge <= hi) consider(hi);
         return answer;
       }
       function place({ seg, lines, edit, top, bottom, mid, bracket }) {
@@ -16974,7 +16970,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           if (x + wide > gap.x + gap.w || y + high > gap.y + gap.h ||
               obstacles.some(box => x < box.x + box.w + 8 && x + wide > box.x - 8 &&
                 y < box.y + box.h + 8 && y + high > box.y - 8)) continue;
-          return {...grid, x, y, family, scaleSize, subjectW, step, w:wide, h:high, fit};
+          return {...grid, x, y, family, subjectW, step, w:wide, h:high, fit};
         }
       }
       return null;
@@ -19425,7 +19421,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       if (!shouldDrawCurrentLayer()) return;
       const paint = makeTimesheetCameraPainter({ x: cameraArea.x, width: cameraArea.w, count: cameraLaneCount,
         first: block.start, last: block.end,
-        endpointTextSize:cellOutputSize, track: cameraSegs.some(s => s.to >= block.start && s.from <= block.end && cameraInstructionLines(s).length > 1),
+        endpointTextSize:cellOutputSize, overlapText:(from, to, value) => getUiText('cameraOverlap') + ' (' + from + '–' + to + 'F): ' + value,
+        track: cameraSegs.some(s => s.to >= block.start && s.from <= block.end && cameraInstructionLines(s).length > 1),
         edge: f => getOutputRowEdge(cameraRows, f - block.start) }, (type, attrs, value, edit) => {
           const item = el(type, attrs, value);
           appendSvgNode(item);
