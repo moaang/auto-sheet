@@ -2254,7 +2254,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1080';
+    const APP_VERSION = '1081';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -3506,6 +3506,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1081", "Unbroken hold lines", ["Hold lines after a drawing number or × now run as one line instead of being cut at every frame.", "The line after a wavy ~ no longer shows a straight line on top of it."]],
         ["ver1074", "Dialogue and font fixes", ["A line that lasts one frame now runs sideways next to the name, instead of stacking its letters.", "Overlapping dialogue and long names stay inside their own lane.", "The dot ・ and Japanese text use one font across the sheet."]],
         ["ver1073","Camera key names",["Key names of two or more characters, such as 13K, now appear as plain text in the camera column and memo area, without parentheses or ovals. Single-character names keep their circles."]],
         ["ver1072","Every shortcut can be changed",["Reset zoom (Home) and Move the sheet (Space) are now in Shortcut Settings.", "Backspace and Delete can be assigned too. Use Clear to remove a key."]],
@@ -3706,6 +3707,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1081", "止めの線をつなげて表示", ["番号や×のあとの線が、コマごとに切れず1本につながります。", "「~」の波線に直線が重なる問題を直しました。"]],
         ["ver1074", "セリフ欄と書体", ["1コマだけのセリフは、文字を重ねずに名前の横へ横書きします。", "重なったセリフと長い名前が、それぞれの列からはみ出さないようにしました。", "「・」と日本語の書体を、シート全体で1つにそろえました。"]],
         ["ver1073","カメラのキー名の表記",["13Kのような2文字以上のキー名は、カメラ欄とメモ欄でかっこや楕円を付けず、文字だけで表示します。1文字のキー名の丸はそのままです。"]],
         ["ver1072","ショートカットをすべて変更可能に",["倍率を戻す（Home）とシートの移動（スペース）も、ショートカット設定で変えられます。", "BackspaceとDeleteも割り当てられます。キーを消すときは「解除」を押します。"]],
@@ -3906,6 +3908,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1081", "유지선을 이어서 표시", ["번호나 × 뒤의 선이 코마마다 끊기지 않고 한 줄로 이어집니다.", "「~」 물결선 위에 직선이 겹치던 문제를 고쳤습니다."]],
         ["ver1074", "대사 칸과 글꼴", ["1코마짜리 대사는 글자를 겹치지 않고 이름 옆에 가로로 씁니다.", "겹치는 대사와 긴 이름이 자기 줄을 벗어나지 않습니다.", "「・」와 일본어 글꼴을 시트 전체에서 하나로 맞췄습니다."]],
         ["ver1073","카메라 키 이름 표기",["13K처럼 두 글자 이상인 키 이름은 카메라 칸과 메모란에서 괄호와 타원 없이 글자만 표시합니다. 한 글자 이름의 동그라미는 그대로입니다."]],
         ["ver1072","모든 단축키를 바꿀 수 있음",["배율 초기화(Home)와 시트 이동(스페이스)도 단축키 설정에서 바꿀 수 있습니다.", "Backspace와 Delete도 지정할 수 있습니다. 키를 없앨 때는 「해제」를 누릅니다."]],
@@ -4106,6 +4109,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1081", "停留线连续显示", ["编号或 × 之后的线不再逐格断开，而是连成一条。", "修复了「~」波浪线上重叠直线的问题。"]],
         ["ver1074", "对白栏与字体", ["只有 1 格的对白改为在姓名旁横排，不再叠字。", "重叠的对白和较长的姓名不会超出各自的列。", "整张时间表的「・」与日文字体已统一。"]],
         ["ver1073","摄影关键帧名称的写法",["13K等两个字符以上的关键帧名称，在摄影栏和备注栏中只显示文字，不再加括号或椭圆。单个字符的名称仍带圆圈。"]],
         ["ver1072","所有快捷键均可更改",["重置缩放（Home）和移动摄影表（空格）也可在快捷键设置中更改。", "Backspace和Delete也可以分配。要删除按键请点“清除”。"]],
@@ -17043,6 +17047,50 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return { marks, hidden };
     }
 
+    const CELL_HOLD_LINE = { stroke: '#111', width: 1, minBlanks: 3 };
+
+    const CELL_EMPTY_LINE = { stroke: '#111', width: 1.4, minBlanks: 3, wave: true };
+
+    const CELL_REPEAT_LINE = { stroke: '#111', width: 1, minBlanks: 1 };
+
+    const CELL_WAVE_LINE = { stroke: '#111', width: 1, minBlanks: Infinity, wave: true };
+
+    function cellLineRows(events, repeatMarks, stopFrame) {
+      const lines = events.map(function(event) { return event === CELL_WAVE_LINE ? event : null; });
+      let line = null;
+      for (let from = 0, to; from < events.length; from = to) {
+        to = from + 1;
+        const event = events[from];
+        if (event) {
+          if (event !== 'keep') line = event === 'stop' ? null : event;
+          continue;
+        }
+        while (to < events.length && !events[to]) to += 1;
+        if (line && to - from >= line.minBlanks) lines.fill(line, from, to);
+      }
+      if (stopFrame) lines[stopFrame - 1] = null;
+      repeatMarks?.forEach(function(mark, frame) { lines[frame - 1] = mark.label ? null : CELL_REPEAT_LINE; });
+      return lines;
+    }
+
+    function drawCellLines(lines, x, edge, emit) {
+      for (let from = 0, to; from < lines.length; from = to) {
+        const line = lines[from];
+        to = from + 1;
+        if (!line) continue;
+        while (lines[to] === line) to += 1;
+        const bottom = edge(to);
+        let y = edge(from), d = 'M ' + x + ' ' + y;
+        for (let side = 4; line.wave && y < bottom; side = -side) {
+          const next = Math.min(y + 8, bottom);
+          d += ' Q ' + (x + side) + ' ' + (y + next) / 2 + ' ' + x + ' ' + next;
+          y = next;
+        }
+        if (!line.wave) d += ' V ' + bottom;
+        emit('path', { d, fill: 'none', stroke: line.stroke, 'stroke-width': line.width });
+      }
+    }
+
     function getCameraSegmentDisplayText(seg) {
       return isCameraFixedHoldSegment(seg) ? 'FIX' : String(seg && seg.text || '');
     }
@@ -18776,28 +18824,20 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       };
     }
 
-    function getDougaRepeatTargetEnd(repeat, block) {
-      const baseTarget = block.durationFrame ? Math.min(block.durationFrame, block.end) : block.end;
+    function getDougaRepeatTargetEnd(repeat, end) {
       const stopFrame = Math.max(0, Math.round(Number(repeat && repeat.stopFrame) || 0));
-      return stopFrame ? Math.min(baseTarget, stopFrame - 1) : baseTarget;
+      return stopFrame ? Math.min(end, stopFrame - 1) : end;
     }
 
     function isDougaCrossEntry(entry) {
       return String(entry && entry.value || '').trim().toLowerCase() === 'x';
     }
 
-    function getNextDougaHoldEntry(events, index) {
-      for (let i = index + 1; i < events.length; i++) {
-        if (events[i]) return events[i];
-      }
-      return null;
-    }
-
-    function expandDougaEntriesForBlock(layerData, block) {
+    function expandDougaEntries(layerData, end) {
       const normalized = normalizeDougaLayerData(layerData);
       const out = normalized.entries.map(function(entry){ return Object.assign({}, entry, { generated:false }); });
       (normalized.repeats || []).forEach(function(repeat){
-        const targetEnd = getDougaRepeatTargetEnd(repeat, block);
+        const targetEnd = getDougaRepeatTargetEnd(repeat, end);
         const startFrame = Math.max(1, Math.round(Number(repeat.startFrame) || 1));
         const cycleLength = Math.max(1, Math.round(Number(repeat.cycleLength) || 0));
         const pattern = Array.isArray(repeat.pattern) ? repeat.pattern : [];
@@ -18844,74 +18884,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
     function line(x1, y1, x2, y2, stroke, width) {
       appendSvgNode(el('line', { x1:x1, y1:y1, x2:x2, y2:y2, stroke:stroke || '#111', 'stroke-width': width || 1 }));
-    }
-    function wavyVerticalLine(x, y1, y2, stroke, width) {
-      if (y2 <= y1) return;
-      const amp = 4;
-      const step = 8;
-      let y = y1;
-      let dir = 1;
-      let d = 'M ' + x + ' ' + y1;
-      while (y < y2) {
-        const nextY = Math.min(y + step, y2);
-        const midY = (y + nextY) / 2;
-        d += ' Q ' + (x + amp * dir) + ' ' + midY + ' ' + x + ' ' + nextY;
-        y = nextY;
-        dir *= -1;
-      }
-      appendSvgNode(el('path', { d:d, fill:'none', stroke:stroke || '#111', 'stroke-width': width || 1, 'stroke-linecap':'round', 'stroke-linejoin':'round' }));
-    }
-    function getCellHoldBoundaryFrames(layer) {
-      const frames = [];
-      (layer && layer.segments || []).forEach(function(seg){
-        const frame = Math.max(1, Math.round(Number(seg && seg.from) || 0));
-        if (frame) frames.push(frame);
-      });
-      (layer && layer.marks || []).forEach(function(mark){
-        if (!mark || (mark.type !== 'dot' && mark.type !== 'cross' && mark.type !== 'repeat')) return;
-        const frame = Math.max(1, Math.round(Number(mark.frame) || 0));
-        if (frame) frames.push(frame);
-      });
-      return Array.from(new Set(frames)).sort(function(a, b){ return a - b; });
-    }
-    function findCellHoldBoundaryIndex(boundaryFrames, frame) {
-      let low = 0, high = boundaryFrames.length;
-      while (low < high) {
-        const middle = Math.floor((low + high) / 2);
-        if (boundaryFrames[middle] <= frame) low = middle + 1;
-        else high = middle;
-      }
-      return low;
-    }
-
-    function getCellHoldLineInfoAtFrame(boundaryFrames, seg, frame, targetEnd) {
-      if (!seg) return null;
-      const currentFrame = Math.max(1, Math.round(Number(frame) || 0));
-      const segFrom = Math.max(1, Math.round(Number(seg.from) || 1));
-      const segTo = Math.max(segFrom, Math.round(Number(seg.to) || segFrom));
-      if (currentFrame <= segFrom) return null;
-      const boundaries = boundaryFrames || [];
-      const beforeIndex = findCellHoldBoundaryIndex(boundaries, currentFrame - 1) - 1;
-      const previous = Math.max(segFrom, beforeIndex >= 0 ? boundaries[beforeIndex] : segFrom);
-      const next = boundaries[findCellHoldBoundaryIndex(boundaries, previous)] || 0;
-      const fallbackEnd = Math.max(segTo, Math.round(Number(targetEnd) || 0));
-      const holdEnd = next ? Math.max(previous, next - 1) : fallbackEnd;
-      if (currentFrame > holdEnd) return null;
-      return { previous:previous, end:holdEnd, blankCount:Math.max(0, holdEnd - previous) };
-    }
-    const CELL_HOLD_LINE_MIN_BLANKS = 3;
-    function shouldRenderCellHoldLineAtFrame(boundaryFrames, seg, frame, targetEnd) {
-      const info = getCellHoldLineInfoAtFrame(boundaryFrames, seg, frame, targetEnd);
-      return !!(info && info.blankCount >= CELL_HOLD_LINE_MIN_BLANKS);
-    }
-    function shouldRenderCellEndHoldLine(boundaryFrames, seg, targetEnd) {
-      if (!seg) return false;
-      const segTo = Math.max(1, Math.round(Number(seg.to) || 1));
-      return shouldRenderCellHoldLineAtFrame(boundaryFrames, seg, segTo + 1, targetEnd);
-    }
-    function renderCellContinuationLine(x, y1, y2, stroke, width, wavy) {
-      if (wavy) wavyVerticalLine(x, y1, y2, stroke, width);
-      else line(x, y1, x, y2, stroke, width);
     }
     function rect(x, y, w, h, width, fill, stroke) {
       appendSvgNode(el('rect', { x:x, y:y, width:w, height:h, fill:fill || 'none', stroke:stroke || '#111', 'stroke-width': width || 1 }));
@@ -19503,39 +19475,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       });
     }
 
-    function getDougaHoldEnd(entry, nextEntry, targetEnd) {
-      const frame = Math.max(1, Math.round(Number(entry && entry.frame) || 1));
-      if (isDougaCrossEntry(entry)) return nextEntry ? Math.max(frame, Math.round(Number(nextEntry.frame) || frame) - 1) : targetEnd;
-      if (nextEntry) return Math.max(frame, Math.round(Number(nextEntry.frame) || frame) - 1);
-      if (entry && entry.generated) return targetEnd;
-      return Math.max(frame, Math.round(Number(entry && entry.to) || frame));
-    }
-
-    function renderDougaHoldLine(x, fromFrame, toFrame, block, rows, wavy) {
-      const start = Math.max(block.start, Math.round(Number(fromFrame) || 0));
-      const end = Math.min(block.end, Math.round(Number(toFrame) || 0));
-      if (end < start) return;
-      const y1 = getOutputRowEdge(rows, start - block.start) + 1.5;
-      const y2 = getOutputRowEdge(rows, end + 1 - block.start) - 1.5;
-      if (y2 > y1) renderCellContinuationLine(x, y1, y2, '#111', cellOutputStroke(1), wavy);
-    }
-
-    function renderDougaHoldLineSkippingFrames(x, fromFrame, toFrame, block, rows, skipFrames, wavy) {
-      const start = Math.max(block.start, Math.round(Number(fromFrame) || 0));
-      const end = Math.min(block.end, Math.round(Number(toFrame) || 0));
-      if (end < start) return;
-      let segmentStart = start;
-      for (let frame = start; frame <= end + 1; frame++) {
-        const shouldBreak = frame > end || (skipFrames && skipFrames.has(frame));
-        if (!shouldBreak) continue;
-        const segmentEnd = frame - 1;
-        if (segmentEnd >= segmentStart) {
-          renderDougaHoldLine(x, segmentStart, segmentEnd, block, rows, wavy);
-        }
-        segmentStart = frame + 1;
-      }
-    }
-
     function renderDougaSheet(block, originalEntries, dougaData) {
       if (!state.dougaSheetEnabled || !dougaData || !originalEntries || !originalEntries.length) return;
       const area = getInbetweenArea(block);
@@ -19546,25 +19485,12 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         originalEntries.forEach(function(entry, colIndex){
           if (!entry) return;
           const layerData = (dougaData.byUid && dougaData.byUid[String(entry.uid || '')]) || (dougaData.byLabel && dougaData.byLabel[String(entry.label || '')]) || null;
-          const events = expandDougaEntriesForBlock(layerData, block);
+          const end = block.durationFrame || block.end, events = expandDougaEntries(layerData, end);
           if (!events.length) return;
           const x = area.x + colIndex * colW + colW / 2;
-          const targetEnd = block.durationFrame ? Math.min(block.durationFrame, block.end) : block.end;
-          const crossFrames = new Set(events.filter(isDougaCrossEntry).map(function(eventValue){
-            return Math.max(1, Math.round(Number(eventValue.frame) || 1));
-          }));
-          events.forEach(function(eventValue, index){
-            const eventFrame = Math.round(Number(eventValue.frame) || 0);
-            const holdEnd = getDougaHoldEnd(eventValue, getNextDougaHoldEntry(events, index), targetEnd);
-            if (holdEnd - eventFrame >= 3) renderDougaHoldLineSkippingFrames(x, eventFrame + 1, holdEnd, block, rows, crossFrames, isDougaCrossEntry(eventValue));
-          });
-          const lastEvent = events.length ? events[events.length - 1] : null;
-          if (lastEvent) {
-            const lastEventIndex = events.indexOf(lastEvent);
-            const lastHoldEnd = getDougaHoldEnd(lastEvent, getNextDougaHoldEntry(events, lastEventIndex), targetEnd);
-            const lastEventFrame = Math.round(Number(lastEvent.frame) || 0);
-            if (lastHoldEnd < targetEnd && targetEnd - lastEventFrame >= 3) renderDougaHoldLineSkippingFrames(x, lastHoldEnd + 1, targetEnd, block, rows, crossFrames, isDougaCrossEntry(lastEvent));
-          }
+          const lineEvents = new Array(Math.max(end, events[events.length - 1].frame)).fill(null);
+          events.forEach(function(eventValue){ lineEvents[eventValue.frame - 1] = isDougaCrossEntry(eventValue) ? CELL_EMPTY_LINE : CELL_HOLD_LINE; });
+          renderCellLines(cellLineRows(lineEvents), block, x, row => getOutputRowEdge(rows, row));
           events.forEach(function(eventValue){
             const frame = Math.round(Number(eventValue.frame) || 0);
             if (frame < block.start || frame > block.end) return;
@@ -19595,6 +19521,30 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         if (!row[mark.type]) row[mark.type] = mark;
       });
       return rows;
+    }
+
+    const CELL_LEADING_EMPTY_LINE = { ...CELL_EMPTY_LINE, stroke:RED };
+
+    function getCellLineRows(layer, celRepeat, durationFrame, blockEnd) {
+      const segments = layer.segments || [], marks = layer.marks || [];
+      const lastSegmentEnd = Math.max(0, ...segments.map(seg => seg.to));
+      const contentEnd = Math.ceil(Math.max(lastSegmentEnd, ...marks.map(mark => mark.frame)));
+      const events = new Array(contentEnd).fill(null);
+      segments.forEach(function(seg){
+        events[seg.from - 1] = seg.kind !== 'cross' ? CELL_HOLD_LINE : seg.autoLeadingCross ? CELL_LEADING_EMPTY_LINE : CELL_EMPTY_LINE;
+      });
+      marks.forEach(function(mark){
+        events[mark.frame - 1] = mark.type === 'wavy' ? CELL_WAVE_LINE : mark.type === 'cross' ? CELL_EMPTY_LINE
+          : mark.type !== 'repeat' ? 'keep' : isValidLayerRepeatMark(layer, mark) ? CELL_REPEAT_LINE : 'stop';
+      });
+      segments.forEach(function(seg){ if (seg.to < lastSegmentEnd) events[seg.to] ||= 'stop'; });
+      const end = durationFrame || (events[contentEnd - 1] === CELL_REPEAT_LINE ? blockEnd : 0);
+      while (events.length < end) events.push(null);
+      return cellLineRows(events, celRepeat?.marks, layer.previewEndFrame);
+    }
+
+    function renderCellLines(lines, block, x, edge) {
+      drawCellLines(lines.slice(block.start - 1, block.start - 1 + block.frameCount), x, edge, (type, attrs) => appendSvgNode(el(type, attrs)));
     }
 
     function renderCameraColumnHeading(x, w, y, h, shootingGrid) {
@@ -19756,27 +19706,23 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       }
 
       withStaticLayer(function(){ withDrawLayer('output', function(){
-      const holdTargetEnd = Math.max(0, Math.round(Number(params.durationFrame) || 0));
       params.originalEntries.forEach(function(entry, colIndex){
         const layer = params.layersById.get(entry.uid);
         const baseLayer = params.baseLayersById.get(entry.uid);
-        const holdBoundaryFrames = getCellHoldBoundaryFrames(layer);
         const frameRows = prepareCellBlockFrames(layer, params.startFrame, params.frameCount);
         const column = String(entry.label || '').trim();
         const celRepeat = params.celRepeats?.get(column);
         const bounds = getOutputCellBounds(templateBlock, colIndex);
         const x1 = bounds.x1, x2 = bounds.x2;
-        const previewEndFrame = Math.max(0, Math.round(Number(layer && layer.previewEndFrame) || 0));
+        const lines = layer ? getCellLineRows(layer, celRepeat, params.durationFrame, params.startFrame + params.frameCount - 1) : [];
+        renderCellLines(lines, templateBlock, (x1 + x2) / 2, row => getOutputRowTop(templateBlock, params.startFrame + row, 'cell'));
         for (let i = 0; i < params.frameCount; i++) {
           const absFrame = params.startFrame + i;
           const y1 = getOutputRowTop(templateBlock, absFrame, 'cell');
           const y2 = getOutputRowTop(templateBlock, absFrame + 1, 'cell');
           const frameRow = frameRows[i];
           const repeatNotation = celRepeat?.marks.get(absFrame);
-          if (repeatNotation && !repeatNotation.label && !repeatNotation.nativeRepeat) {
-            renderCellContinuationLine((x1 + x2) / 2, y1 + 1.5, y2 - 1.5, '#111', 1, false);
-            continue;
-          }
+          if (repeatNotation && !repeatNotation.label && !repeatNotation.nativeRepeat) continue;
           const raw = frameRow.seg;
           const suppressed = repeatNotation?.label && !repeatNotation.nativeRepeat ||
             (raw && absFrame <= (celRepeat?.hidden.get(raw.from) || 0));
@@ -19787,17 +19733,18 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           const crossMark = frameRow.cross;
           const isAutoLeadingCrossSeg = !!(seg && seg.kind === 'cross' && seg.autoLeadingCross);
           const isExplicitCrossSeg = !!(seg && seg.kind === 'cross' && !seg.autoLeadingCross);
-          const isPreviewEndFrame = !!(layer && previewEndFrame === absFrame);
-          if (params.interactive && !repeatNotation && (!seg || isAutoLeadingCrossSeg) && !dotMark && !repeatMark && !wavyMark && !crossMark) {
+          const dotHit = { x:x1, y:y1, width:x2 - x1, height:y2 - y1 };
+          const dotRange = { minFrame:params.startFrame, maxFrame:params.startFrame + params.frameCount - 1 };
+          if (params.interactive && !seg && lines[absFrame - 1] === CELL_REPEAT_LINE) {
+            addDotToggleHit(entry, baseLayer, absFrame, dotHit, dotRange, { block:templateBlock, colIndex:colIndex });
+          } else if (params.interactive && !repeatNotation && (!seg || isAutoLeadingCrossSeg) && !dotMark && !repeatMark && !wavyMark && !crossMark) {
             addEmptyCellInlineEditHit(entry, absFrame, { x1:x1, y1:y1, x2:x2, y2:y2 }, { dragRange:{ minFrame:params.startFrame, maxFrame:params.startFrame + params.frameCount - 1 }, block:templateBlock, colIndex:colIndex });
           }
           if (!layer && !seg && !dotMark && !repeatMark && !repeatNotation && !wavyMark && !crossMark) continue;
           if (seg) {
-            const shouldDrawSegmentHoldLine = shouldRenderCellHoldLineAtFrame(holdBoundaryFrames, seg, absFrame, holdTargetEnd);
             if (absFrame > seg.from) {
-              if (shouldDrawSegmentHoldLine && !dotMark && !wavyMark && !crossMark && !isPreviewEndFrame) renderCellContinuationLine((x1 + x2) / 2, y1 + 1.5, y2 - 1.5, seg.kind === 'cross' ? (isExplicitCrossSeg ? '#111' : RED) : '#111', seg.kind === 'cross' ? 1.4 : 1, seg.kind === 'cross');
               if ((params.interactive && seg.kind !== 'cross') || (params.interactive && isExplicitCrossSeg && !dotMark && !crossMark)) {
-                addDotToggleHit(entry, baseLayer, absFrame, { x:x1, y:y1, width:x2 - x1, height:y2 - y1 }, { minFrame:params.startFrame, maxFrame:params.startFrame + params.frameCount - 1 }, { block:templateBlock, colIndex:colIndex });
+                addDotToggleHit(entry, baseLayer, absFrame, dotHit, dotRange, { block:templateBlock, colIndex:colIndex });
               }
             } else {
               const key = params.pageIndex + '-' + absFrame + '-' + entry.uid;
@@ -19813,10 +19760,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
                 });
               }
               drawMarker(markerKind, x1, y1, x2, y2);
-              if (shouldRenderCellHoldLineAtFrame(holdBoundaryFrames, seg, absFrame + 1, holdTargetEnd) && seg.kind === 'cross' && !isExplicitCrossSeg && !dotMark && Math.round(Number(seg.to) || 0) > Math.round(Number(seg.from) || 0)) {
-                const redLineStart = seg.showCrossMarker === false ? (y1 + 1.5) : ((y1 + y2) / 2 + 7);
-                renderCellContinuationLine((x1 + x2) / 2, redLineStart, y2 - 1.5, isExplicitCrossSeg ? '#111' : RED, 1.4, true);
-              }
               if (seg.label) {
                 const labelEditConfig = { get:function(){ return seg.label || ''; }, set:function(v){ updateCommandSegmentLabelByUid(entry.uid, seg.from, v); } };
                 const numSize = cellOutputSize(12);
@@ -19868,11 +19811,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
               }
             }
             if (params.interactive) {
-              addDotToggleHit(entry, baseLayer, absFrame, { x:x1, y:y1, width:x2 - x1, height:y2 - y1 }, { minFrame:params.startFrame, maxFrame:params.startFrame + params.frameCount - 1 }, { tokenDragCursor:true, block:templateBlock, colIndex:colIndex });
+              addDotToggleHit(entry, baseLayer, absFrame, dotHit, dotRange, { tokenDragCursor:true, block:templateBlock, colIndex:colIndex });
             }
           }
           if (wavyMark) {
-            renderCellContinuationLine((x1 + x2) / 2, y1 + 1.5, y2 - 1.5, '#111', cellOutputStroke(1), true);
             if (params.interactive) {
               addCellFrameEditHit(entry, absFrame, { x1:x1, y1:y1, x2:x2, y2:y2 }, {
                 initialValue:'~',
@@ -19900,7 +19842,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
       const returnedBlock = {...templateBlock, end:params.startFrame + params.frameCount - 1, durationFrame:params.durationFrame || 0};
       renderDougaSheet(returnedBlock, params.originalEntries, state.dougaSheetData);
-      renderDurationHoldExtensions(returnedBlock, params.originalEntries, params.layersById, params.durationFrame || 0, params.celRepeats);
       renderPreviewEndMarkers(returnedBlock, params.originalEntries, params.layersById, params.celRepeats);
       renderSheetDirectiveArrows(returnedBlock, params.originalEntries, params.layersById);
       withDrawLayer('output', function(){
@@ -19979,33 +19920,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return candidate;
     }
 
-    function isLayerLastRepeatMark(layer, mark) {
-      const frame = Math.max(1, Math.round(Number(mark && mark.frame) || 1));
-      const hasLaterSegment = (layer && layer.segments || []).some(function(seg){
-        return seg && Math.max(Math.round(Number(seg.from) || 0), Math.round(Number(seg.to) || 0)) > frame;
-      });
-      if (hasLaterSegment) return false;
-      return !(layer && layer.marks || []).some(function(other){
-        return other && other !== mark && other.type === 'repeat' && isValidLayerRepeatMark(layer, other) && Math.round(Number(other.frame) || 0) > frame;
-      });
-    }
-
-    function getNextExplicitCellInputFrameAfter(layer, frame) {
-      let next = 0;
-      (layer && layer.segments || []).forEach(function(seg){
-        if (!seg) return;
-        if (seg.kind === 'cross' && !seg.explicitCross) return;
-        const segFrame = Math.max(1, Math.round(Number(seg.from) || 1));
-        if (segFrame > frame && (!next || segFrame < next)) next = segFrame;
-      });
-      (layer && layer.marks || []).forEach(function(mark){
-        if (!mark || mark.type !== 'dot') return;
-        const markFrame = Math.max(1, Math.round(Number(mark.frame) || 1));
-        if (markFrame > frame && (!next || markFrame < next)) next = markFrame;
-      });
-      return next;
-    }
-
     function addDotToggleHit(entry, baseLayer, frame, rect, dragRange, dragOptions) {
       const hit = el('rect', Object.assign({}, rect, { fill:'transparent', stroke:'transparent', 'pointer-events':'all' }));
       hit.style.cursor = 'pointer';
@@ -20022,47 +19936,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         openCellFrameTextEditor(hit, entry, frame, '', event, false);
       });
       appendSvgNode(hit);
-    }
-
-    function addRepeatContinuationDotHit(entry, baseLayer, frame, bounds, block, columnIndex, geometry) {
-      if (!entry || !baseLayer || currentSvgTarget !== svg || state.memoMode || state.positionMode || state.textMemoEditMode || state.shakuMode) return;
-      const rowTop = getOutputRowEdge(geometry, frame - block.start);
-      const rowH = getOutputRowEdge(geometry, frame + 1 - block.start) - rowTop;
-      addDotToggleHit(entry, baseLayer, frame, { x:bounds.x1, y:rowTop, width:bounds.x2 - bounds.x1, height:rowH }, { minFrame:block.start, maxFrame:block.end }, { block:block, colIndex:columnIndex });
-    }
-
-    function renderRepeatContinuations(block, layout, durationFrame, explicitDurationFrame, interactive) {
-      withDrawLayer('output', function(){
-      const geometry = getOutputRowGeometry(block, 'cell');
-      layout.layers.forEach(function(layer){
-        const columnIndex = layout.originalEntries.findIndex(function(entry){ return entry.uid === layer.uid; });
-        if (columnIndex === -1) return;
-        const entry = layout.originalEntries[columnIndex];
-        const baseLayer = (layout.baseLayers || []).find(function(base){ return base && base.uid === layer.uid; }) || layer;
-        const repeatMarks = (layer.marks || []).filter(function(mark){ return mark.type === 'repeat'; });
-        if (!repeatMarks.length) return;
-        const bounds = getOutputCellBounds(block, columnIndex);
-        const xCenter = (bounds.x1 + bounds.x2) / 2;
-        repeatMarks.forEach(function(mark){
-          if (!isValidLayerRepeatMark(layer, mark)) return;
-          const isLastRepeat = isLayerLastRepeatMark(layer, mark);
-          const nextExplicitFrame = getNextExplicitCellInputFrameAfter(layer, mark.frame);
-          const baseTargetFrame = explicitDurationFrame ? explicitDurationFrame : (isLastRepeat ? block.end : durationFrame);
-          const targetFrame = nextExplicitFrame ? Math.min(baseTargetFrame || block.end, nextExplicitFrame - 1) : baseTargetFrame;
-          const fromFrame = Math.max(mark.frame + 1, block.start);
-          const toFrame = Math.min(targetFrame || 0, block.end);
-          if (toFrame < fromFrame) return;
-          const y1 = getOutputRowEdge(geometry, fromFrame - block.start) + 1.5;
-          const y2 = getOutputRowEdge(geometry, toFrame + 1 - block.start) - 1.5;
-          line(xCenter, y1, xCenter, y2, '#111', 1);
-          if (interactive !== false) {
-            for (let frame = fromFrame; frame <= toFrame; frame++) {
-              addRepeatContinuationDotHit(entry, baseLayer, frame, bounds, block, columnIndex, geometry);
-            }
-          }
-        });
-      });
-      });
     }
 
     function renderPreviewEndMarkers(block, originalEntries, layersById, celRepeats) {
@@ -20182,51 +20055,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         }
       });
       return last;
-    }
-
-    function getNextRepeatFrameAfter(layer, frame) {
-      let next = 0;
-      (layer && layer.marks ? layer.marks : []).forEach(function(mark){
-        if (!mark || mark.type !== 'repeat') return;
-        if (!isValidLayerRepeatMark(layer, mark)) return;
-        const repeatFrame = Math.max(1, Math.round(Number(mark.frame) || 1));
-        if (repeatFrame > frame && (!next || repeatFrame < next)) next = repeatFrame;
-      });
-      return next;
-    }
-
-    function renderDurationHoldExtensions(block, originalEntries, layersById, durationFrame, celRepeats) {
-      const targetDuration = Math.round(Number(durationFrame) || 0);
-      if (!targetDuration || targetDuration < block.start) return;
-      withDrawLayer('output', function(){
-        const geometry = getOutputRowGeometry(block, 'cell');
-        (originalEntries || []).forEach(function(entry, columnIndex){
-          if (!entry || !entry.isActual || !layersById || !layersById.has(entry.uid)) return;
-          const layer = layersById.get(entry.uid);
-          const lastSeg = getLayerLastExposureSegment(layer);
-          if (!lastSeg || targetDuration <= lastSeg.to) return;
-          const nextRepeatFrame = getNextRepeatFrameAfter(layer, lastSeg.to);
-          const targetLimit = nextRepeatFrame ? Math.min(targetDuration, nextRepeatFrame - 1) : targetDuration;
-          const holdBoundaryFrames = getCellHoldBoundaryFrames(layer);
-          if (!shouldRenderCellEndHoldLine(holdBoundaryFrames, lastSeg, targetLimit)) return;
-          const lastIsExplicitCross = lastSeg.kind === 'cross' && !lastSeg.autoLeadingCross;
-          const repeat = celRepeats?.get(String(entry.label || '').trim());
-          const fromFrame = Math.max(block.start, lastSeg.to + 1, (repeat?.hidden.get(lastSeg.from) || 0) + 1);
-          const toFrame = Math.min(block.end, targetLimit);
-          if (toFrame < fromFrame) return;
-          const previewEndFrame = Math.max(0, Math.round(Number(layer.previewEndFrame) || 0));
-          const bounds = getOutputCellBounds(block, columnIndex);
-          const xCenter = (bounds.x1 + bounds.x2) / 2;
-          const strokeColor = lastSeg.kind === 'cross' ? (lastIsExplicitCross ? '#111' : RED) : '#111';
-          const strokeWidth = lastSeg.kind === 'cross' ? 1.4 : 1;
-          for (let frame = fromFrame; frame <= toFrame; frame++) {
-            if (previewEndFrame && frame === previewEndFrame) continue;
-            const y1 = getOutputRowEdge(geometry, frame - block.start) + 1.5;
-            const y2 = getOutputRowEdge(geometry, frame + 1 - block.start) - 1.5;
-            if (y2 > y1) renderCellContinuationLine(xCenter, y1, y2, strokeColor, strokeWidth, lastSeg.kind === 'cross');
-          }
-        });
-      });
     }
 
     function computeLayout(layers, baseLayers, maxFrame) {
@@ -22830,7 +22658,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const blockDialogs = model.dialogBlocks.filter(function(seg){ return !(seg.to < rendered.start || seg.from > rendered.end); });
         const blockCameras = model.cameraBlocks.filter(function(seg){ return !(seg.to < rendered.start || seg.from > rendered.end); });
         renderRangeSegments(rendered, blockDialogs, blockCameras, model.dialogLaneCount, model.cameraLaneCount, isInteractive, model.shootingGrid, model.laneAnnotation);
-        renderRepeatContinuations(rendered, model.layout, durationFrame, explicitDurationFrame, isInteractive);
         renderPastDurationDimming(rendered, durationFrame);
         renderDurationBoundary(rendered, durationFrame, isInteractive);
       });
