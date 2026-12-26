@@ -2254,7 +2254,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1085';
+    const APP_VERSION = '1086';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -3506,6 +3506,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1086", "Lip-sync endings and TVPaint import", ["Placing mouths from dialogue now keeps the last sounds of a line when its length does not divide evenly into 2 or 3 frames, giving the same mouths as MoArt.", "TVPaint files with a layer that starts before frame 0 now load with the correct timing and length."]],
         ["ver1083", "Even line weights on sheets", ["The speaker box now sits directly on the start line, and dialogue lines are as thin as the box. Camera marks, crosses and arrows use the same weight.", "Where a name and the first letter must overlap, the letter stays solid and the name is drawn at half strength."]],
         ["ver1082", "Speaker names no longer hide dialogue", ["When the first letter sits on the starting frame, the speaker name moves above the start line. If there is no room, the name is narrowed and the letter is drawn over it at half strength.", "A two-frame line whose letters would overlap now runs sideways next to the name."]],
         ["ver1081", "Unbroken hold lines", ["Hold lines after a drawing number or × now run as one line instead of being cut at every frame.", "The line after a wavy ~ no longer shows a straight line on top of it."]],
@@ -3709,6 +3710,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1086", "セリフ末尾の口とTVPaintの読み込み", ["「セリフから」で、セリフの長さが2コマ・3コマで割り切れないときも最後の音に口が入ります。MoArtと同じ結果になります。", "0コマより前から始まるレイヤーがあるTVPaintファイルを、正しいタイミングと長さで読み込みます。"]],
         ["ver1083", "シートの線の太さを統一", ["話者名の枠を開始線にくっつけ、セリフの線を枠と同じ細さにしました。カメラの記号、×、矢印も同じ太さです。", "話者名と最初の文字が重なる場所では、文字をそのまま書き、話者名を半透明にします。"]],
         ["ver1082", "話者名でセリフが隠れない表示", ["最初の文字が開始コマにあるとき、話者名を開始線の上に置きます。上が空いていなければ話者名を細くし、文字を半透明で重ねます。", "文字が重なる2コマのセリフは、話者名の横に横書きします。"]],
         ["ver1081", "止めの線をつなげて表示", ["番号や×のあとの線が、コマごとに切れず1本につながります。", "「~」の波線に直線が重なる問題を直しました。"]],
@@ -3912,6 +3914,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1086", "대사 끝의 입 모양과 TVPaint 불러오기", ["「セリフから」에서 대사 길이가 2코마·3코마로 나누어떨어지지 않아도 마지막 소리에 입 모양이 들어갑니다. MoArt와 결과가 같습니다.", "0프레임보다 앞에서 시작하는 레이어가 있는 TVPaint 파일을 올바른 타이밍과 길이로 불러옵니다."]],
         ["ver1083", "시트의 선 굵기 통일", ["화자 상자를 시작선에 붙이고, 대사 선을 상자와 같은 굵기로 얇게 했습니다. 카메라 표시와 ×, 화살표도 같은 굵기입니다.", "화자 이름과 첫 글자가 겹치는 자리에서는 글자를 그대로 쓰고 이름을 반투명으로 씁니다."]],
         ["ver1082", "화자 이름에 대사가 가려지지 않게", ["첫 글자가 시작 코마에 있으면 화자 이름을 시작선 위에 놓습니다. 위에 자리가 없으면 이름을 좁게 쓰고 글자를 반투명으로 겹칩니다.", "글자가 겹치던 2코마 대사는 이름 옆에 가로로 씁니다."]],
         ["ver1081", "유지선을 이어서 표시", ["번호나 × 뒤의 선이 코마마다 끊기지 않고 한 줄로 이어집니다.", "「~」 물결선 위에 직선이 겹치던 문제를 고쳤습니다."]],
@@ -4115,6 +4118,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1086", "台词末尾的口型与 TVPaint 导入", ["使用「セリフから」时，即使台词长度不能被 2 格或 3 格整除，最后的音也会有口型，结果与 MoArt 一致。", "图层从第 0 帧之前开始的 TVPaint 文件，现在会以正确的时间和长度导入。"]],
         ["ver1083", "统一时间表的线条粗细", ["说话人名的方框紧贴起始线，台词的线与方框同样细。摄影标记、×和箭头也使用相同粗细。", "说话人名与第一个字重叠时，文字保持原样，名字以半透明显示。"]],
         ["ver1082", "说话人名不再遮住台词", ["第一个字位于起始格时，说话人名会放到起始线上方。上方没有空位时，名字会变窄，文字以半透明叠加。", "文字会重叠的两格台词改为在名字旁边横写。"]],
         ["ver1081", "停留线连续显示", ["编号或 × 之后的线不再逐格断开，而是连成一条。", "修复了「~」波浪线上重叠直线的问题。"]],
@@ -14942,159 +14946,214 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       if (hadState && opts.render !== false) requestPreviewOverlay('range');
     }
 
-    const SERIFU_KANA_VOWEL = (function(){
-      const rows = { a:'あかさたなはまやらわがざだばぱぁゃゎ', i:'いきしちにひみりぎじぢびぴぃゐ', u:'うくすつぬふむゆるぐずづぶぷぅゅゔ', e:'えけせてねへめれげぜでべぺぇゑ', o:'おこそとのほもよろをごぞどぼぽぉょ' };
-      const map = new Map();
-      Object.keys(rows).forEach(function(v){ Array.from(rows[v]).forEach(function(ch){ map.set(ch, v); }); });
-      return map;
-    })();
-    const SERIFU_VOWEL_SHAPE = { a:'open', o:'open', i:'mid', e:'mid', u:'closed' };
-    const SERIFU_OPEN_RANK = { closed:0, mid:1, open:2 };
-    const SERIFU_BILABIAL = new Set(Array.from('まみむめもばびぶべぼぱぴぷぺぽ'));
-    const SERIFU_SMALL_KANA = new Set(Array.from('ぁぃぅぇぉゃゅょゎ'));
-    const SERIFU_LONG_MARK = new Set(['ー', '〜', '~']);
-    const SERIFU_BARE_VOWEL = new Set(Array.from('あいうえお'));
-    const SERIFU_STRETCH_MIN = 3, SERIFU_ORDER_MONO = 0.6, SERIFU_FLAP_FREE = 4, SERIFU_FLAP_STEP = 0.4, SERIFU_BILABIAL_BONUS = 0.9;
+    const LIPSYNC_KANA_VOWEL = new Map(Object.entries({ a: 'あかさたなはまやらわがざだばぱぁゃゎ', i: 'いきしちにひみりぎじぢびぴぃゐ', u: 'うくすつぬふむゆるぐずづぶぷぅゅゔ', e: 'えけせてねへめれげぜでべぺぇゑ', o: 'おこそとのほもよろをごぞどぼぽぉょ' }).flatMap(([vowel, kana]) => Array.from(kana, ch => [ch, vowel])));
+    const LIPSYNC_VOWEL_SHAPE = { a: 'open', o: 'open', i: 'mid', e: 'mid', u: 'closed' };
+    const LIPSYNC_OPEN_RANK = { closed: 0, mid: 1, open: 2 };
+    const LIPSYNC_BILABIAL = new Set('まみむめもばびぶべぼぱぴぷぺぽ');
+    const LIPSYNC_SMALL_KANA = new Set('ぁぃぅぇぉゃゅょゎ');
+    const LIPSYNC_LONG_MARK = new Set('ー〜~');
+    const LIPSYNC_BARE_VOWEL = new Set('あいうえお');
+    const LIPSYNC_STRETCH_MIN = 3;
+    const LIPSYNC_ORDER_MONO = 0.6;
+    const LIPSYNC_ORDER_EXTRA = 1;
+    const LIPSYNC_FLAP_FREE = 4;
+    const LIPSYNC_FLAP_STEP = 0.4;
+    const LIPSYNC_BILABIAL_BONUS = 0.9;
 
-    function serifuHira(ch) {
-      const c = String(ch || '').normalize('NFKC');
-      const code = c.charCodeAt(0);
-      return (c.length === 1 && code >= 0x30A1 && code <= 0x30F6) ? String.fromCharCode(code - 0x60) : c;
+    function lipsyncHira(ch) {
+      const c = String(ch || '').normalize('NFKC'), code = c.charCodeAt(0);
+      return c.length === 1 && code >= 0x30A1 && code <= 0x30F6 ? String.fromCharCode(code - 0x60) : c;
     }
 
-    function serifuIsMark(raw) { return !SERIFU_LONG_MARK.has(serifuHira(raw)) && /^[\p{P}\p{S}\p{Z}\s]$/u.test(raw); }
+    function lipsyncIsMark(raw) {
+      return !LIPSYNC_LONG_MARK.has(lipsyncHira(raw)) && /^[\p{P}\p{S}\p{Z}\s]$/u.test(raw);
+    }
 
-    function serifuExtendsMora(prevVowel, c) {
-      if (SERIFU_LONG_MARK.has(c)) return true;
-      if (!prevVowel || !SERIFU_BARE_VOWEL.has(c)) return false;
-      const v = SERIFU_KANA_VOWEL.get(c);
+    function lipsyncExtendsMora(prevVowel, c) {
+      if (LIPSYNC_LONG_MARK.has(c)) return true;
+      if (!prevVowel || !LIPSYNC_BARE_VOWEL.has(c)) return false;
+      const v = LIPSYNC_KANA_VOWEL.get(c);
       return v === prevVowel || (prevVowel === 'o' && v === 'u') || (prevVowel === 'e' && v === 'i');
     }
 
-    function buildSerifuKanaTrack(text, len, step, charFrames) {
-      const chars = dialogCharsFromText(text), layout = getTimelineTextLayout(len, 1, chars.length), moras = [];
+    function lipsyncMoras(chars, offsets) {
+      const moras = [];
       let cut = false;
-      chars.forEach(function(raw, i){
-        const off = charFrames ? charFrames[i] : layout.startOffset - 0.5 + layout.step * i;
-        if (serifuIsMark(raw)) { cut = true; return; }
-        const c = serifuHira(raw), last = cut ? null : moras[moras.length - 1];
+      chars.forEach(function(raw, i) {
+        if (lipsyncIsMark(raw)) { cut = true; return; }
+        const c = lipsyncHira(raw), last = cut ? null : moras[moras.length - 1], off = offsets[i];
         cut = false;
-        if (SERIFU_SMALL_KANA.has(c) && last) {
-          const v = SERIFU_KANA_VOWEL.get(c);
-          if (v) { last.vowel = v; last.shape = SERIFU_VOWEL_SHAPE[v]; }
+        if (LIPSYNC_SMALL_KANA.has(c) && last) {
+          last.vowel = LIPSYNC_KANA_VOWEL.get(c);
+          last.shape = LIPSYNC_VOWEL_SHAPE[last.vowel];
           last.tail = off;
           return;
         }
-        const cont = !!last && serifuExtendsMora(last.vowel, c);
+        const long = LIPSYNC_LONG_MARK.has(c), cont = Boolean(last) && lipsyncExtendsMora(last.vowel, c);
         let shape = 'mid', vowel = null;
-        if (SERIFU_LONG_MARK.has(c) || cont) { shape = last ? last.shape : 'mid'; vowel = last ? last.vowel : null; }
+        if (cont) { shape = last.shape; vowel = last.vowel; }
         else if (c === 'っ' || c === 'ん') shape = 'closed';
-        else if (SERIFU_KANA_VOWEL.has(c)) { vowel = SERIFU_KANA_VOWEL.get(c); shape = SERIFU_VOWEL_SHAPE[vowel]; }
-        moras.push({ off:off, tail:off, shape:shape, vowel:vowel, bilabial:SERIFU_BILABIAL.has(c),
-          bare:SERIFU_LONG_MARK.has(c) || SERIFU_BARE_VOWEL.has(c), run:cont ? last.run : moras.length + 1 });
+        else if (LIPSYNC_KANA_VOWEL.has(c)) { vowel = LIPSYNC_KANA_VOWEL.get(c); shape = LIPSYNC_VOWEL_SHAPE[vowel]; }
+        moras.push({
+          off: off,
+          tail: off,
+          shape: shape,
+          vowel: vowel,
+          bilabial: LIPSYNC_BILABIAL.has(c),
+          bare: long || LIPSYNC_BARE_VOWEL.has(c),
+          run: cont ? last.run : moras.length + 1
+        });
       });
-      const arr = new Array(len).fill('closed'), speak = new Array(len).fill(false), stretch = new Array(len).fill(0), lips = new Set();
-      const runSize = new Map();
-      moras.forEach(function(m){ runSize.set(m.run, (runSize.get(m.run) || 0) + 1); });
-      const starts = moras.map(function(m){ return Math.max(0, Math.min(len - 1, Math.round(m.off) - 1)); });
-      moras.forEach(function(m, k){
+      return moras;
+    }
+
+    function lipsyncKanaTrack(chars, offsets, len, maxStep, edgeShape) {
+      const shapes = new Array(len).fill('closed'), talk = new Array(len).fill(false), stretch = new Array(len).fill(0), lips = new Set();
+      const moras = lipsyncMoras(chars, offsets), runSize = new Map();
+      moras.forEach(function(m) { runSize.set(m.run, (runSize.get(m.run) || 0) + 1); });
+      const starts = moras.map(function(m) { return Math.max(0, Math.min(len - 1, Math.round(m.off) - 1)); });
+      const ends = moras.map(function(m, k) {
         const next = k + 1 < moras.length ? Math.max(starts[k] + 1, starts[k + 1]) : len;
-        const end = Math.min(next, Math.max(starts[k], Math.round(m.tail) - 1) + step, len);
-        const run = (runSize.get(m.run) || 0) >= SERIFU_STRETCH_MIN ? m.run : 0;
-        const head = run > 0 && m.run === k + 1 && !m.bare && SERIFU_VOWEL_SHAPE[m.vowel] === 'open';
-        const shape = head ? 'mid' : m.vowel ? SERIFU_VOWEL_SHAPE[m.vowel] : m.shape;
-        for (let f = starts[k]; f < end; f++) { arr[f] = shape; speak[f] = true; stretch[f] = run; }
+        return Math.min(next, Math.max(starts[k], Math.round(m.tail) - 1) + maxStep, len);
+      });
+      moras.forEach(function(m, k) {
+        const run = runSize.get(m.run) >= LIPSYNC_STRETCH_MIN ? m.run : 0;
+        const edge = run > 0 || k === 0 || ends[k - 1] < starts[k] || k + 1 === moras.length || ends[k] < starts[k + 1];
+        const head = run > 0 && m.run === k + 1 && !m.bare && LIPSYNC_VOWEL_SHAPE[m.vowel] === 'open';
+        const shape = head ? 'mid' : m.vowel && edge ? edgeShape(m.vowel) : m.shape;
+        for (let f = starts[k]; f < ends[k]; f++) {
+          shapes[f] = shape;
+          talk[f] = true;
+          stretch[f] = run;
+        }
         if (m.bilabial && shape !== 'closed') lips.add(starts[k]);
       });
-      return { arr:arr, speak:speak, stretch:stretch, lips:lips };
+      return { shapes: shapes, talk: talk, stretch: stretch, lips: lips };
     }
 
-    function alignSerifuKanaTrack(track, step) {
-      const out = track.arr.slice(), len = out.length, talk = track.speak.slice(), str = track.stretch.slice();
+    function lipsyncJoinGaps(track, minStep) {
+      const { shapes, talk, stretch } = track, len = shapes.length;
       for (let i = 0; i < len;) {
-        if (talk[i] || out[i] !== 'closed') { i++; continue; }
-        let j = i; while (j < len && !talk[j] && out[j] === 'closed') j++;
-        if (i > 0 && talk[i - 1] && j < len && j - i < step) for (let k = i; k < j; k++) { out[k] = out[i - 1]; talk[k] = true; str[k] = str[i - 1]; }
+        if (talk[i] || shapes[i] !== 'closed') { i++; continue; }
+        let j = i;
+        while (j < len && !talk[j] && shapes[j] === 'closed') j++;
+        if (i > 0 && talk[i - 1] && j < len && j - i < minStep) {
+          shapes.fill(shapes[i - 1], i, j);
+          talk.fill(true, i, j);
+          stretch.fill(stretch[i - 1], i, j);
+        }
         i = j;
       }
-      const res = new Array(len).fill('closed'), cells = [];
-      for (let start = 0; start < len; start += step) cells.push([start, Math.min(len, start + step)]);
-      if (cells.length > 1 && cells[cells.length - 1][1] - cells[cells.length - 1][0] < step) { cells[cells.length - 2][1] = len; cells.pop(); }
-      cells.forEach(function(c){
-        const count = new Map(); let n = 0, best = 'closed', bestN = 0, at = c[0];
-        for (let k = c[0]; k < c[1]; k++) if (talk[k]) { n++; const v = (count.get(out[k]) || 0) + 1; count.set(out[k], v); if (v > bestN) { best = out[k]; bestN = v; at = k; } }
-        const on = n * 2 >= c[1] - c[0];
-        for (let k = c[0]; k < c[1]; k++) { res[k] = on ? best : 'closed'; talk[k] = on; str[k] = on ? str[at] : 0; }
-      });
-      return avoidSerifuRepeat(res, talk, step, str, track.lips);
     }
 
-    function avoidSerifuRepeat(res, talk, step, stretch, lips) {
-      const len = res.length, ev = [];
+    function lipsyncAlignGrid(track, grid) {
+      const { shapes, talk, stretch } = track, len = shapes.length, cells = [];
+      for (let s = 0; s < len; s += grid) cells.push([s, Math.min(len, s + grid)]);
+      if (cells.length > 1 && len % grid) {
+        const tail = cells[cells.length - 1], prev = cells[cells.length - 2];
+        const speaks = function(from, to) { return talk.slice(from, to).filter(Boolean).length * 2 >= grid; };
+        if (!speaks(prev[0], prev[1])) { if (speaks(len - grid, len)) prev[1] = tail[0] = len - grid; }
+        else if (talk[tail[0] - 1] && talk[tail[0]]) { prev[1] = len; cells.pop(); }
+      }
+      cells.forEach(function([from, to]) {
+        const count = new Map();
+        let n = 0, best = 'closed', bestN = 0, at = from;
+        for (let k = from; k < to; k++) if (talk[k]) {
+          n++;
+          const v = (count.get(shapes[k]) || 0) + 1;
+          count.set(shapes[k], v);
+          if (v > bestN) { best = shapes[k]; bestN = v; at = k; }
+        }
+        const on = n * 2 >= Math.min(grid, len), run = on ? stretch[at] : 0;
+        shapes.fill(on ? best : 'closed', from, to);
+        talk.fill(on, from, to);
+        stretch.fill(run, from, to);
+      });
+    }
+
+    function lipsyncAvoidRepeat(track, step, minStep, rank) {
+      const { shapes, talk, stretch, lips } = track, len = shapes.length, events = [], out = shapes.slice();
       for (let i = 0; i < len;) {
-        let j = i; while (j < len && res[j] === res[i] && talk[j] === talk[i]) j++;
+        let j = i;
+        while (j < len && shapes[j] === shapes[i] && talk[j] === talk[i]) j++;
         for (let a = i; a < j;) {
           let b = Math.min(j, a + step);
-          if (j - b < step) b = j;
-          ev.push({ a:a, b:b, shape:res[i], talk:talk[i], run:stretch[a] && stretch[a] === stretch[b - 1] ? stretch[a] : 0 });
+          if (j - b < minStep) b = j;
+          events.push({ a: a, b: b, shape: shapes[i], talk: talk[i], run: stretch[a] === stretch[b - 1] ? stretch[a] : 0 });
           a = b;
         }
         i = j;
       }
-      const out = res.slice();
-      for (let i = 0; i < ev.length;) {
-        if (!ev[i].talk) { i++; continue; }
-        let j = i; while (j < ev.length && ev[j].talk) j++;
-        const seg = ev.slice(i, j);
-        const hold = seg.map(function(e, n){ return n > 0 && e.run > 0 && seg[n - 1].run === e.run; });
-        const fixed = seg.map(function(e, n){
-          if (!hold[n] || n + 1 < seg.length) return null;
-          return SERIFU_OPEN_RANK[e.shape] === 2 ? 'mid' : SERIFU_OPEN_RANK[e.shape] === 1 ? 'closed' : null;
-        });
-        const bilab = seg.map(function(e){ return lips.has(e.b); });
-        const shapes = orderSerifuShapes(seg.map(function(e, n){ return fixed[n] || e.shape; }), hold, fixed, bilab);
-        seg.forEach(function(e, n){ for (let k = e.a; k < e.b; k++) out[k] = shapes[n]; });
+      for (let i = 0; i < events.length;) {
+        if (!events[i].talk) { i++; continue; }
+        let j = i;
+        while (j < events.length && events[j].talk) j++;
+        const seg = events.slice(i, j);
+        const hold = seg.map(function(e, n) { return n > 0 && e.run > 0 && seg[n - 1].run === e.run; });
+        const last = seg.length - 1, lastRank = rank(seg[last].shape);
+        const fixed = hold[last] && lastRank ? (lastRank === 2 ? 'mid' : 'closed') : null;
+        const want = seg.map(function(e, n) { return n === last && fixed ? fixed : e.shape; });
+        const ordered = lipsyncOrderShapes(want, hold, fixed, seg.map(function(e) { return lips.has(e.b); }), rank);
+        seg.forEach(function(e, n) { out.fill(ordered[n], e.a, e.b); });
         i = j;
       }
       return out;
     }
 
-    function orderSerifuShapes(want, hold, fixed, bilab) {
-      const R = SERIFU_OPEN_RANK, n = want.length;
-      const cands = function(i){ return fixed[i] ? [fixed[i]] : i === 0 ? ['mid', 'open'] : ['mid', 'open', 'closed']; };
-      const local = function(i, sh){
-        if (sh === want[i]) return 0;
-        const bonus = sh === 'closed' && bilab[i] ? SERIFU_BILABIAL_BONUS : 0;
-        return Math.max(0, Math.abs(R[sh] - R[want[i]]) * (1 + 0.001 * (n - i)) + (sh === 'closed' ? 0.01 : 0) - bonus);
+    function lipsyncOrderShapes(want, hold, lastShape, bilabial, rank) {
+      const R = LIPSYNC_OPEN_RANK, n = want.length, stages = [];
+      const candidates = function(i) {
+        if (i === n - 1 && lastShape) return [lastShape];
+        const basic = i === 0 ? ['mid', 'open'] : ['mid', 'open', 'closed'];
+        return R[want[i]] === undefined ? basic.concat([want[i]]) : basic;
       };
-      const streakOf = function(prev, i, c){ return c === 'closed' ? 0 : (hold[i] ? prev : Math.min(prev + 1, 64)); };
-      const flap = function(st){ return st > SERIFU_FLAP_FREE ? (st - SERIFU_FLAP_FREE) * SERIFU_FLAP_STEP : 0; };
-      const stages = [];
-      let dp = new Map();
-      cands(0).forEach(function(c){ const s0 = streakOf(0, 0, c); dp.set('|' + c + '|' + s0, { cost:local(0, c) + flap(s0), back:null, p:null, c:c, s:s0 }); });
-      stages.push(dp);
+      const local = function(i, shape) {
+        if (shape === want[i]) return 0;
+        const extra = R[want[i]] === undefined ? LIPSYNC_ORDER_EXTRA : 0;
+        const bonus = shape === 'closed' && bilabial[i] ? LIPSYNC_BILABIAL_BONUS : 0;
+        return Math.max(0, (Math.abs(rank(shape) - rank(want[i])) + extra) * (1 + 0.001 * (n - i)) + (shape === 'closed' ? 0.01 : 0) - bonus);
+      };
+      const streakOf = function(prev, i, c) { return c === 'closed' ? 0 : hold[i] ? prev : Math.min(prev + 1, 64); };
+      const flap = function(s) { return s > LIPSYNC_FLAP_FREE ? (s - LIPSYNC_FLAP_FREE) * LIPSYNC_FLAP_STEP : 0; };
+      let states = new Map();
+      candidates(0).forEach(function(c) {
+        const s = streakOf(0, 0, c);
+        states.set('|' + c + '|' + s, { cost: local(0, c) + flap(s), back: null, p: null, c: c, s: s });
+      });
+      stages.push(states);
       for (let i = 1; i < n; i++) {
         const next = new Map();
-        dp.forEach(function(st, key){
-          cands(i).forEach(function(c){
-            if (c === st.c && !hold[i]) return;
-            const s1 = streakOf(st.s, i, c);
-            let cost = st.cost + local(i, c) + (hold[i] ? 0 : flap(s1));
-            if (st.p !== null) {
-              const a = R[st.p], b = R[st.c], x = R[c];
-              if ((a < b && b < x) || (a > b && b > x)) cost += SERIFU_ORDER_MONO;
-            }
-            const k = st.c + '|' + c + '|' + s1, cur = next.get(k);
-            if (!cur || cost < cur.cost - 1e-9) next.set(k, { cost:cost, back:key, p:st.c, c:c, s:s1 });
+        states.forEach(function(state, key) {
+          candidates(i).forEach(function(c) {
+            if (c === state.c && !hold[i]) return;
+            const s = streakOf(state.s, i, c), a = R[state.p], b = R[state.c], x = R[c];
+            let cost = state.cost + local(i, c) + (hold[i] ? 0 : flap(s));
+            if ((a < b && b < x) || (a > b && b > x)) cost += LIPSYNC_ORDER_MONO;
+            const k = state.c + '|' + c + '|' + s, cur = next.get(k);
+            if (!cur || cost < cur.cost - 1e-9) next.set(k, { cost: cost, back: key, p: state.c, c: c, s: s });
           });
         });
-        dp = next; stages.push(dp);
+        states = next;
+        stages.push(states);
       }
       let key = null, best = Infinity;
-      dp.forEach(function(st, k){ if (st.cost < best - 1e-9) { best = st.cost; key = k; } });
+      states.forEach(function(state, k) { if (state.cost < best - 1e-9) { best = state.cost; key = k; } });
       const shapes = new Array(n);
-      for (let i = n - 1; i >= 0; i--) { const st = stages[i].get(key); shapes[i] = st.c; key = st.back; }
+      for (let i = n - 1; i >= 0; i--) {
+        const state = stages[i].get(key);
+        shapes[i] = state.c;
+        key = state.back;
+      }
       return shapes;
+    }
+
+    function buildSerifuKanaShapes(text, len, step, charFrames) {
+      const chars = dialogCharsFromText(text), layout = getTimelineTextLayout(len, 1, chars.length);
+      const offsets = charFrames || chars.map(function(ch, i){ return layout.startOffset - 0.5 + layout.step * i; });
+      const track = lipsyncKanaTrack(chars, offsets, len, step, function(vowel){ return LIPSYNC_VOWEL_SHAPE[vowel]; });
+      lipsyncJoinGaps(track, step);
+      lipsyncAlignGrid(track, step);
+      return lipsyncAvoidRepeat(track, step, step, function(shape){ return LIPSYNC_OPEN_RANK[shape]; });
     }
 
     function getSerifuDialogueBlocks(from, to) {
@@ -15107,7 +15166,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       if (!blocks.length) return null;
       const shapes = new Array(to - from + 1).fill('closed');
       blocks.forEach(function(b){
-        const track = alignSerifuKanaTrack(buildSerifuKanaTrack(String(b.text || ''), b.to - b.from + 1, step, b.chars), step);
+        const track = buildSerifuKanaShapes(String(b.text || ''), b.to - b.from + 1, step, b.chars);
         for (let f = Math.max(from, b.from); f <= Math.min(to, b.to); f++) shapes[f - from] = track[f - b.from];
       });
       return shapes;
@@ -24538,24 +24597,22 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function clipParseBlockGrid(u8, start, end) {
-      var dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+      const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength), blocks = [];
       if (start < 0 || end > u8.length || end < start) throw new Error('Invalid CLIP bitmap extent');
-      var ii = start, blocks = [], blockCount1 = 0;
+      let ii = start;
       while (ii < end) {
-        if (clipEqAt(u8, ii + 4, CLIP_STATUS_TAG) && u8[ii] === 0 && u8[ii + 1] === 0 && u8[ii + 2] === 0 && u8[ii + 3] === 0x0b) {
-          ii += blockCount1 * 4 + 12 + (CLIP_STATUS_TAG.length + 4);
-        } else if (clipEqAt(u8, ii + 4, CLIP_CHECKSUM_TAG) && u8[ii] === 0 && u8[ii + 1] === 0 && u8[ii + 2] === 0 && u8[ii + 3] === 0x0d) {
-          ii += 4 + CLIP_CHECKSUM_TAG.length + 12 + blockCount1 * 4;
+        if (clipEqAt(u8, ii + 4, CLIP_STATUS_TAG) && dv.getUint32(ii, false) === 0x0b) {
+          ii += blocks.length * 4 + 12 + (CLIP_STATUS_TAG.length + 4);
+        } else if (clipEqAt(u8, ii + 4, CLIP_CHECKSUM_TAG) && dv.getUint32(ii, false) === 0x0d) {
+          ii += 4 + CLIP_CHECKSUM_TAG.length + 12 + blocks.length * 4;
         } else if (clipEqAt(u8, ii + 8, CLIP_BLOCK_DATA_BEGIN)) {
-          var blockSize = dv.getUint32(ii, false);
+          const blockSize = dv.getUint32(ii, false);
           if (blockSize < 100 || ii + blockSize > end) throw new Error('Invalid CLIP tile extent');
-          var hasData = dv.getUint32(ii + 8 + CLIP_BLOCK_DATA_BEGIN.length + 4 * 4, false);
-          if (hasData === 1) {
-            var subOff = ii + 8 + CLIP_BLOCK_DATA_BEGIN.length + 7 * 4;
-            var subEnd = ii + blockSize - (4 + CLIP_BLOCK_DATA_END.length);
-            blocks.push(u8.subarray(subOff, subEnd));
-          } else if (hasData === 0) blocks.push(null); else throw new Error('Invalid CLIP tile flag');
-          blockCount1 += 1; ii += blockSize;
+          const hasData = dv.getUint32(ii + 8 + CLIP_BLOCK_DATA_BEGIN.length + 4 * 4, false);
+          if (hasData > 1) throw new Error('Invalid CLIP tile flag');
+          const dataStart = ii + 8 + CLIP_BLOCK_DATA_BEGIN.length + 7 * 4;
+          blocks.push(hasData ? u8.subarray(dataStart, ii + blockSize - (4 + CLIP_BLOCK_DATA_END.length)) : null);
+          ii += blockSize;
         } else {
           throw new Error('cannot parse block grid at ' + ii);
         }
@@ -24565,26 +24622,39 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function clipParseOffscreenAttribute(attr) {
-      var dv = new DataView(attr.buffer, attr.byteOffset, attr.byteLength);
-      var p = 0;
-      function u32() { var v = dv.getUint32(p, false); p += 4; return v; }
-      function str() { var n = u32(); var s = new TextDecoder('utf-16be').decode(attr.subarray(p, p + n * 2)); p += n * 2; return s; }
-      var headerSize = u32(); if (headerSize !== 16) throw new Error('unexpected offscreen attribute header size ' + headerSize);
-      var infoSize = u32(); if (infoSize !== 102) throw new Error('unexpected offscreen attribute info size ' + infoSize);
-      var extraSize = u32(); if (extraSize !== 42 && extraSize !== 58) throw new Error('unexpected offscreen attribute extra size ' + extraSize);
+      const dv = new DataView(attr.buffer, attr.byteOffset, attr.byteLength);
+      let p = 0;
+      const u32 = function() {
+        p += 4;
+        return dv.getUint32(p - 4, false);
+      };
+      const str = function() {
+        const size = u32() * 2;
+        p += size;
+        return new TextDecoder('utf-16be').decode(attr.subarray(p - size, p));
+      };
+      const headerSize = u32();
+      if (headerSize !== 16) throw new Error('unexpected offscreen attribute header size ' + headerSize);
+      const infoSize = u32();
+      if (infoSize !== 102) throw new Error('unexpected offscreen attribute info size ' + infoSize);
+      const extraSize = u32();
+      if (extraSize !== 42 && extraSize !== 58) throw new Error('unexpected offscreen attribute extra size ' + extraSize);
       u32();
-      var tag = str(); if (tag !== 'Parameter') throw new Error('expected Parameter tag');
-      var width = u32(), height = u32(), gridW = u32(), gridH = u32();
-      if (!width || !height || width * height > 67108864 || gridW !== Math.ceil(width / 256) || gridH !== Math.ceil(height / 256)) throw new Error('Invalid CLIP bitmap dimensions');
-      var attributesArrays = [];
-      for (var i = 0; i < 16; i++) attributesArrays.push(u32());
-      var channelPacking = [attributesArrays[1], attributesArrays[2]];
-      var isLayerImage = (channelPacking[0] === 1 && channelPacking[1] === 4);
-      var initColorTag = str(); if (initColorTag !== 'InitColor') throw new Error('expected InitColor tag');
+      if (str() !== 'Parameter') throw new Error('expected Parameter tag');
+      const width = u32(), height = u32(), gridW = u32(), gridH = u32();
+      const fields = Array.from({ length: 16 }, u32);
+      if (str() !== 'InitColor') throw new Error('expected InitColor tag');
       u32();
-      var defaultFillWhite = u32();
-      return { width: width, height: height, gridW: gridW, gridH: gridH, defaultFillWhite: !!defaultFillWhite,
-               isLayerImage: isLayerImage, channelPacking: channelPacking };
+      return {
+        width: width,
+        height: height,
+        gridW: gridW,
+        gridH: gridH,
+        defaultFillWhite: u32() !== 0,
+        isLayerImage: fields[1] === 1 && fields[2] === 4,
+        alphaOnly: fields[2] === 0 && fields[3] === 1 && fields[7] === 1,
+        channelPacking: [fields[1], fields[2]]
+      };
     }
 
     async function clipDecodeTileToRgba(compressed) {
@@ -24607,11 +24677,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const layers = table('Layer'), mips = table('Mipmap'), infos = table('MipmapInfo'), offscreens = table('Offscreen');
       const root = layers.get(canvasInfo.CanvasRootFolder);
       if (!root) throw new Error(clipSheetText('paperFullMissing'));
-      const u8 = new Uint8Array(arrayBuffer), chunks = new Map();
-      for (const chunk of clipIterateChunks(u8)) {
-        if (chunk.name !== 'Exta') continue;
-        const exta = clipParseExtaChunk(u8, chunk.off, chunk.size); chunks.set(exta.chunkId, exta);
-      }
+      const u8 = new Uint8Array(arrayBuffer), chunks = clipReadExtaChunks(u8);
       function newCanvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
       async function bitmap(layer) {
         const mip = mips.get(layer.LayerRenderMipmap), info = mip && infos.get(mip.BaseMipmapInfo);
@@ -24620,6 +24686,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const exta = chunks.get(new TextDecoder().decode(os.BlockData));
         if (!exta || !exta.isBitmap) return null;
         const attr = clipParseOffscreenAttribute(os.Attribute);
+        if (!attr.width || !attr.height || attr.width * attr.height > 67108864 || attr.gridW !== Math.ceil(attr.width / 256) || attr.gridH !== Math.ceil(attr.height / 256)) throw new Error('Invalid CLIP bitmap dimensions');
         if (!attr.isLayerImage) throw new Error(clipSheetText('paperFullMissing'));
         const tiles = clipParseBlockGrid(u8, exta.binOff, exta.binOff + exta.binLen);
         if (tiles.length !== attr.gridW * attr.gridH) throw new Error('Incomplete CLIP canvas tiles');
@@ -25117,9 +25184,13 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
 
-    function clipUtf16be(s) {
-      var out = new Uint8Array(s.length * 2);
-      for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); out[i * 2] = (c >> 8) & 0xff; out[i * 2 + 1] = c & 0xff; }
+    function formatWriteUtf16be(s) {
+      const out = new Uint8Array(s.length * 2);
+      for (let i = 0; i < s.length; i++) {
+        const c = s.charCodeAt(i);
+        out[i * 2] = (c >> 8) & 0xff;
+        out[i * 2 + 1] = c & 0xff;
+      }
       return out;
     }
     async function clipInflateDeflate(bytes) {
@@ -25127,162 +25198,202 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return new Uint8Array(await new Response(stream).arrayBuffer());
     }
     function clipIterateChunks(u8) {
-      var dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+      const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength), out = [];
       if (String.fromCharCode.apply(null, u8.subarray(0, 8)) !== 'CSFCHUNK') throw new Error('not a .clip file');
-      var off = 24, out = [];
+      let off = 24;
       while (off < u8.length) {
         if (String.fromCharCode.apply(null, u8.subarray(off, off + 4)) !== 'CHNK') break;
-        var name = String.fromCharCode.apply(null, u8.subarray(off + 4, off + 8));
-        var size = dv.getUint32(off + 12, false);
+        const name = String.fromCharCode.apply(null, u8.subarray(off + 4, off + 8));
+        const size = dv.getUint32(off + 12, false);
+        if (dv.getUint32(off + 8, false) !== 0 || size > u8.length - off - 16) throw new Error('Invalid CLIP chunk size: ' + name);
         out.push({ name: name, off: off + 16, size: size });
         off += 16 + size;
       }
       return out;
     }
     function clipParseExtaChunk(u8, extaOff, extaSize) {
-      var dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
-      var nameLen = Number(dv.getBigUint64(extaOff, false));
-      var chunkId = String.fromCharCode.apply(null, u8.subarray(extaOff + 8, extaOff + 8 + nameLen));
-      var binOff = extaOff + 8 + nameLen + 8;
-      var isBitmap = clipEqAt(u8, binOff + 8, CLIP_BLOCK_DATA_BEGIN);
+      const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+      const nameLen = Number(dv.getBigUint64(extaOff, false));
+      const chunkId = String.fromCharCode.apply(null, u8.subarray(extaOff + 8, extaOff + 8 + nameLen));
+      const binOff = extaOff + 8 + nameLen + 8;
+      const isBitmap = clipEqAt(u8, binOff + 8, CLIP_BLOCK_DATA_BEGIN);
       return { chunkId: chunkId, isBitmap: isBitmap, binOff: binOff, binLen: extaOff + extaSize - binOff };
     }
     function clipBincField(node, name, type) {
-      var fields = node ? node.children.filter(function(n) { return n.name === name; }) : [];
+      const fields = node ? node.children.filter(function(n) { return n.name === name; }) : [];
       if (fields.length > 1) throw new Error('Duplicate BINC field: ' + name);
       return fields.length && (!type || fields[0].type === type) ? fields[0].value : null;
     }
     function clipParseCmtBincTree(bytes) {
-      var dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), p = 0;
-      function take(n) {
+      const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+      let p = 0;
+      const take = function(n) {
         if (!Number.isSafeInteger(n) || n < 0 || n > bytes.length - p) throw new Error('Truncated BINC');
-        var at = p; p += n; return at;
-      }
-      function uint() { return dv.getUint32(take(4), true); }
-      var magic = new TextDecoder().decode(bytes.subarray(take(12), p));
+        p += n;
+        return p - n;
+      };
+      const uint = function() { return dv.getUint32(take(4), true); };
+      const magic = new TextDecoder().decode(bytes.subarray(take(12), p));
       if (magic !== 'cmt 0100binc' && magic !== 'cmt 0110binc') throw new Error('Unsupported BINC signature');
-      var secondary = magic === 'cmt 0110binc', checksum = uint(), count = uint(), strings = [];
+      const secondary = magic === 'cmt 0110binc', checksum = uint(), count = uint(), strings = [];
       if (count > bytes.length - p) throw new Error('BINC string count');
-      var utf8 = new TextDecoder('utf-8', { fatal: true });
-      for (var i = 0; i < count; i++) {
-        var size = 0, shift = 0, b;
+      const utf8 = new TextDecoder('utf-8', { fatal: true });
+      for (let i = 0; i < count; i++) {
+        let size = 0, shift = 0, b;
         do {
           if (shift > 28) throw new Error('BINC string length');
-          b = dv.getUint8(take(1)); size += (b & 127) * Math.pow(2, shift); shift += 7;
+          b = dv.getUint8(take(1));
+          size += (b & 127) * Math.pow(2, shift);
+          shift += 7;
         } while (b & 128);
         strings.push(utf8.decode(bytes.subarray(take(size), p)));
       }
-      function str() {
-        var id = uint(); if (id >= strings.length) throw new Error('BINC string index');
+      const str = function() {
+        const id = uint();
+        if (id >= strings.length) throw new Error('BINC string index');
         return strings[id];
-      }
-      function value(type) {
+      };
+      const numbers = {
+        Byte: ['getUint8', 1],
+        SByte: ['getInt8', 1],
+        UInt16: ['getUint16', 2],
+        Int16: ['getInt16', 2],
+        UInt32: ['getUint32', 4],
+        Int32: ['getInt32', 4],
+        Single: ['getFloat32', 4],
+        Double: ['getFloat64', 8]
+      };
+      const vectors = {
+        Float2: ['Single', 2],
+        Float3: ['Single', 3],
+        Double2: ['Double', 2],
+        Double3: ['Double', 3],
+        Quat: [secondary ? 'Double' : 'Single', 4],
+        Matrix44: [secondary ? 'Double' : 'Single', 16]
+      };
+      const value = function(type) {
         if (type === 'null') return null;
         if (type.endsWith('[]')) {
-          var n = uint(); if (n > bytes.length - p) throw new Error('BINC array count');
-          var out = []; for (var j = 0; j < n; j++) out.push(value(type.slice(0, -2))); return out;
+          const n = uint(), out = [];
+          if (n > bytes.length - p) throw new Error('BINC array count');
+          for (let i = 0; i < n; i++) out.push(value(type.slice(0, -2)));
+          return out;
         }
         if (type === 'String') return str();
-        var numeric = {Byte:['getUint8',1], SByte:['getInt8',1], UInt16:['getUint16',2], Int16:['getInt16',2],
-          UInt32:['getUint32',4], Int32:['getInt32',4], Single:['getFloat32',4], Double:['getFloat64',8]}[type];
-        if (numeric) {
-          var number = dv[numeric[0]](take(numeric[1]), true);
+        if (numbers[type]) {
+          const number = dv[numbers[type][0]](take(numbers[type][1]), true);
           if (!Number.isFinite(number)) throw new Error('Non-finite BINC value');
           return number;
         }
-        var vector = {Float2:['Single',2], Float3:['Single',3], Double2:['Double',2], Double3:['Double',3],
-          Quat:[secondary ? 'Double' : 'Single',4], Matrix44:[secondary ? 'Double' : 'Single',16]}[type];
-        if (!vector) throw new Error('Unsupported BINC value type: ' + type);
-        var components = []; for (var k = 0; k < vector[1]; k++) components.push(value(vector[0])); return components;
-      }
-      var nodes = [], treeStart = p;
-      function node(depth, owner) {
+        if (!vectors[type]) throw new Error('Unsupported BINC value type: ' + type);
+        return Array.from({ length: vectors[type][1] }, function() { return value(vectors[type][0]); });
+      };
+      const nodes = [], treeStart = p;
+      const node = function(depth, owner) {
         if (depth > 256 || nodes.length >= 200000) throw new Error('BINC tree limit');
-        var offset = p, metadata = secondary ? [uint(), uint(), uint()] : null;
-        var name = str(), typeOffset = p, type = str(), v = value(type), propertyOffset = p;
-        var propertyCount = uint(), properties = Object.create(null);
+        const offset = p, metadata = secondary ? [uint(), uint(), uint()] : null;
+        const name = str(), typeOffset = p, type = str(), v = value(type), propertyOffset = p;
+        const propertyCount = uint(), properties = Object.create(null);
         if (propertyCount > (bytes.length - p) / 8) throw new Error('BINC property count');
-        for (var j = 0; j < propertyCount; j++) {
-          var key = str(); if (Object.hasOwn(properties, key)) throw new Error('Duplicate BINC property');
+        for (let i = 0; i < propertyCount; i++) {
+          const key = str();
+          if (Object.hasOwn(properties, key)) throw new Error('Duplicate BINC property');
           properties[key] = str();
         }
-        var childrenOffset = p, childCount = uint();
+        const childrenOffset = p, childCount = uint();
         if (childCount > (bytes.length - p) / 16) throw new Error('BINC child count');
-        if (metadata && (metadata[0] !== typeOffset-offset || metadata[1] !== propertyOffset-offset || metadata[2] !== childrenOffset-offset)) throw new Error('BINC metadata offsets');
-        if (name === 'ActionNodeClip') owner = offset;
-        var n = {offset:offset, name:name, type:type, value:v, properties:properties, children:[], clipOffset:owner};
+        if (metadata && (metadata[0] !== typeOffset - offset || metadata[1] !== propertyOffset - offset || metadata[2] !== childrenOffset - offset)) throw new Error('BINC metadata offsets');
+        const clipOffset = name === 'ActionNodeClip' ? offset : owner;
+        const n = { offset: offset, name: name, type: type, value: v, properties: properties, children: [], clipOffset: clipOffset };
         nodes.push(n);
-        for (var k = 0; k < childCount; k++) n.children.push(node(depth+1, owner));
-        n.end = p; return n;
-      }
-      var tree = node(0, null);
+        for (let i = 0; i < childCount; i++) n.children.push(node(depth + 1, clipOffset));
+        n.end = p;
+        return n;
+      };
+      const tree = node(0, null);
       if (p !== bytes.length) throw new Error('Trailing BINC data');
-      return {tree:tree, nodes:nodes, magic:magic, checksum:checksum, strings:strings, treeStart:treeStart};
+      return { tree: tree, nodes: nodes, magic: magic, checksum: checksum, strings: strings, treeStart: treeStart };
     }
+    async function clipReadCurveTree(raw, inflate) {
+      if (raw.length < 4) throw new Error('Truncated TrackActionMixer');
+      const size = new DataView(raw.buffer, raw.byteOffset, raw.byteLength).getUint32(0, true);
+      if (size !== raw.length - 4) throw new Error('TrackActionMixer compressed length');
+      return clipParseCmtBincTree(await inflate(raw.subarray(4)));
+    }
+
+    function clipTimeRange(clip) {
+      const time = clip.children.find(function(n) { return n.name === 'TimeClip'; });
+      const start = clipBincField(time, 'Start', 'Double'), end = clipBincField(time, 'End', 'Double');
+      const rate = clipBincField(time, 'Rate', 'Double');
+      return rate > 0 && Number.isFinite(start) && Number.isFinite(end) && end > start ? { start: start, end: end, rate: rate } : null;
+    }
+
     function clipTimeClipMapAt(clip, fps) {
-      var time = clip.children.find(function(n) { return n.name === 'TimeClip'; });
-      var motion = clip.children.find(function(n) { return n.name === 'MotionClip'; });
-      var clipStart = clipBincField(time, 'Start', 'Double'), clipEnd = clipBincField(time, 'End', 'Double');
-      var srcStart = clipBincField(motion, 'Start', 'Double'), srcEnd = clipBincField(motion, 'End', 'Double');
-      var rate = clipBincField(time, 'Rate', 'Double');
-      if (!(rate > 0) || clipStart == null || clipEnd == null || srcStart == null || srcEnd == null) return null;
-      var srcSpan = srcEnd - srcStart, scale = srcSpan ? (clipEnd - clipStart) / srcSpan : 1;
-      return {toFrame:function(tick) { return (clipStart + (tick - srcStart) * scale) * fps / rate; }, clipEndFrame:clipEnd * fps / rate};
+      const range = clipTimeRange(clip);
+      if (!range) return null;
+      const { start: clipStart, end: clipEnd, rate } = range;
+      const motion = clip.children.find(function(n) { return n.name === 'MotionClip'; });
+      const srcStart = clipBincField(motion, 'Start', 'Double'), srcEnd = clipBincField(motion, 'End', 'Double');
+      if (srcStart == null || srcEnd == null) return null;
+      const srcSpan = srcEnd - srcStart, scale = srcSpan ? (clipEnd - clipStart) / srcSpan : 1;
+      return {
+        toFrame: function(tick) { return (clipStart + (tick - srcStart) * scale) * fps / rate; },
+        toTick: function(frame) { return srcStart + (frame * rate / fps - clipStart) / scale; },
+        clipEndFrame: clipEnd * fps / rate,
+        clipStartFrame: clipStart * fps / rate
+      };
     }
-    async function clipTrackCurveTree(u8, track, extaList) {
-      var ref = track && (track.TrackActionMixer && track.TrackActionMixer.length ? track.TrackActionMixer : track.TrackActionMixer2);
-      if (!ref || !ref.length) return null;
-      var externalId = new TextDecoder().decode(new Uint8Array(ref));
-      for (var i = 0; i < extaList.length; i++) {
-        var info = clipParseExtaChunk(u8, extaList[i].off, extaList[i].size);
-        if (info.chunkId !== externalId) continue;
-        var raw = u8.subarray(info.binOff, info.binOff + info.binLen);
-        if (raw.length < 4) throw new Error('Truncated TrackActionMixer');
-        var size = new DataView(raw.buffer, raw.byteOffset, raw.byteLength).getUint32(0, true);
-        if (size !== raw.length - 4) throw new Error('TrackActionMixer compressed length');
-        return clipParseCmtBincTree(await clipInflateDeflate(raw.subarray(4)));
-      }
-      return null;
+    function clipReadExtaChunks(u8) {
+      return new Map(clipIterateChunks(u8).filter(function(chunk) { return chunk.name === 'Exta'; }).map(function(chunk) {
+        const exta = clipParseExtaChunk(u8, chunk.off, chunk.size);
+        return [exta.chunkId, exta];
+      }));
+    }
+
+    async function clipTrackCurveTree(ctx, track) {
+      const ref = track && (track.TrackActionMixer && track.TrackActionMixer.length ? track.TrackActionMixer : track.TrackActionMixer2);
+      const exta = ref && ref.length ? ctx.extaChunks.get(new TextDecoder().decode(new Uint8Array(ref))) : null;
+      return exta ? clipReadCurveTree(ctx.u8.subarray(exta.binOff, exta.binOff + exta.binLen), clipInflateDeflate) : null;
     }
     function clipBincCurve(tree, clip, type, axis) {
-      var matches = tree.nodes.filter(function(n) {
-        return n.clipOffset === clip.offset && n.name === 'FCurve' && n.properties.Type === type &&
-          (axis == null || n.properties.Axis === axis);
+      const matches = tree.nodes.filter(function(n) {
+        return n.clipOffset === clip.offset && n.name === 'FCurve' && n.properties.Type === type && (axis == null || n.properties.Axis === axis);
       });
       if (!matches.length) return null;
       if (matches.length > 1) throw new Error('Ambiguous BINC curve: ' + type);
-      var n = matches[0], ticks = clipBincField(n, 'Frame'), values = clipBincField(n, 'Value');
+      const n = matches[0], ticks = clipBincField(n, 'Frame'), values = clipBincField(n, 'Value');
       if (!Array.isArray(ticks) || !Array.isArray(values) || ticks.length !== values.length ||
-          ticks.some(function(t,i) { return !Number.isFinite(t) || (i > 0 && t < ticks[i-1]); }) ||
+          ticks.some(function(t, i) { return !Number.isFinite(t) || (i > 0 && t < ticks[i - 1]); }) ||
           values.some(function(v) { return !Number.isFinite(v); })) throw new Error('Invalid BINC curve: ' + type);
-      var tags = clipBincField(n, 'Tag'), interps = clipBincField(n, 'Interp');
-      if ((tags && (!Array.isArray(tags) || tags.length !== ticks.length)) ||
-          (interps && (!Array.isArray(interps) || interps.length !== ticks.length))) throw new Error('BINC curve metadata count');
-      return {ticks:ticks, values:values, tags:tags, interps:interps};
+      const tags = clipBincField(n, 'Tag'), interps = clipBincField(n, 'Interp');
+      const left = clipBincField(n, 'LeftSlope'), right = clipBincField(n, 'RightSlope');
+      if ([tags, interps, left, right].some(function(list) { return list && (!Array.isArray(list) || list.length !== ticks.length); })) throw new Error('BINC curve metadata count');
+      return { ticks: ticks, values: values, tags: tags, interps: interps, left: left, right: right };
     }
-    async function clipReadCelKeyframes(u8, tracksByUuid, extaList, layerUuid, fps) {
-      var tree = await clipTrackCurveTree(u8, tracksByUuid[String(layerUuid || '').toLowerCase()], extaList);
+    function clipReadCelKeyframes(tree, fps) {
       if (!tree) return null;
-      var keys = [];
+      const keys = [];
       tree.nodes.filter(function(n) { return n.name === 'ActionNodeClip'; }).forEach(function(clip) {
-        var span = clipTimeClipMapAt(clip, fps), curve = clipBincCurve(tree, clip, 'ImageCelName');
+        const span = clipTimeClipMapAt(clip, fps), curve = clipBincCurve(tree, clip, 'ImageCelName');
         if (!span || !curve || !curve.tags) return;
         if (curve.interps && curve.interps.some(function(v) { return v !== 'Constant'; })) console.warn('[clip import] Cel interpolation approximated as Constant');
         curve.ticks.forEach(function(tick, i) {
-          keys.push({frame:span.toFrame(tick), endFrame:i+1 < curve.ticks.length ? span.toFrame(curve.ticks[i+1]) : span.clipEndFrame, komaName:String(curve.tags[i])});
+          const next = i + 1 < curve.ticks.length ? span.toFrame(curve.ticks[i + 1]) : span.clipEndFrame;
+          const frame = Math.max(span.clipStartFrame, span.toFrame(tick)), endFrame = Math.min(span.clipEndFrame, next);
+          if (endFrame > frame) keys.push({ frame: frame, endFrame: endFrame, komaName: String(curve.tags[i]) });
         });
       });
-      return keys.length ? keys.sort(function(a,b) { return a.frame-b.frame; }) : null;
+      return keys.length ? keys.sort(function(a, b) { return a.frame - b.frame; }) : null;
     }
     function clipEqAt(u8, off, needle) {
       if (off + needle.length > u8.length) return false;
-      for (var i = 0; i < needle.length; i++) if (u8[off + i] !== needle[i]) return false;
+      for (let i = 0; i < needle.length; i++) if (u8[off + i] !== needle[i]) return false;
       return true;
     }
-    const CLIP_BLOCK_DATA_BEGIN = clipUtf16be('BlockDataBeginChunk');
-    const CLIP_BLOCK_DATA_END = clipUtf16be('BlockDataEndChunk');
-    const CLIP_STATUS_TAG = clipUtf16be('BlockStatus');
-    const CLIP_CHECKSUM_TAG = clipUtf16be('BlockCheckSum');
+    const CLIP_BLOCK_DATA_BEGIN = formatWriteUtf16be('BlockDataBeginChunk');
+    const CLIP_BLOCK_DATA_END = formatWriteUtf16be('BlockDataEndChunk');
+    const CLIP_STATUS_TAG = formatWriteUtf16be('BlockStatus');
+    const CLIP_CHECKSUM_TAG = formatWriteUtf16be('BlockCheckSum');
 
     function clipSqliteColumnNames(sql) {
       const open = String(sql || '').indexOf('(');
@@ -25529,7 +25640,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       let id = track && track.TrackLabelFirstIndex;
       while (id) {
         const label = labelsById[id];
-        if (!label || seen.has(id) || label.TrackId !== track.MainId) throw new Error('Invalid CLIP track label chain');
+        if (!label || seen.has(id) || label.TrackId !== track.MainId) throw new Error('Invalid CLIP track label chain: ' + id);
         seen.add(id);
         if (label.LabelType === 1) {
           if (!Number.isSafeInteger(label.LabelFrame)) throw new Error('Invalid CLIP inbetween frame');
@@ -25537,7 +25648,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         }
         id = label.LabelNextIndex;
       }
-      return Array.from(frames).sort(function(a,b){ return a-b; });
+      return Array.from(frames).sort(function(a, b) { return a - b; });
     }
 
     function clipSheetOpenFile(arrayBuffer) {
@@ -25549,7 +25660,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         timelineLabelsById: timelineLabelsById,
         db: db,
         u8: u8,
-        extaList: clipIterateChunks(u8).filter(function(c) { return c.name === 'Exta'; }),
+        extaChunks: clipReadExtaChunks(u8),
         timelines: clipSheetTimelines(db)
       };
     }
@@ -25566,10 +25677,11 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         item.failure = '';
         if (item.kind !== 'cel') continue;
         try {
-          const keys = await clipReadCelKeyframes(ctx.u8, tracksByUuid, ctx.extaList, item.uuid, fps);
+          const track = tracksByUuid[String(item.uuid || '').toLowerCase()];
+          const keys = clipReadCelKeyframes(await clipTrackCurveTree(ctx, track), fps);
           if (keys) {
             item.keys = keys;
-            item.inbetweenFrames = clipReadInbetweenFrames(ctx.timelineLabelsById, tracksByUuid[String(item.uuid || '').toLowerCase()]);
+            item.inbetweenFrames = clipReadInbetweenFrames(ctx.timelineLabelsById, track);
           } else item.failure = 'empty';
         } catch (err) {
           item.failure = String((err && err.message) || err);
@@ -27167,33 +27279,43 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     const TVPP_MARK_ROW = 12;
     const TVPP_CONT = { FORM: 1, LIST: 1, 'CAT ': 1, PROP: 1 };
 
-    function tvppU32(dv, o) { return dv.getUint32(o, false); }
-    async function tvppUnczmp(buf, off, size) {
-      const dv = new DataView(buf, off, size);
-      const nblk = tvppU32(dv, 16);
+    function tvppU32(dv, off) {
+      return dv.getUint32(off, false);
+    }
+    async function tvppUnczmp(buf, off, size, inflate) {
+      const dv = new DataView(buf, off, size), blocks = tvppU32(dv, 16), parts = [];
       let p = 20, total = 0;
-      const parts = [];
-      for (let i = 0; i < nblk; i++) {
-        const csz = tvppU32(dv, p + 8); p += 12;
-        const chunk = await clipInflateDeflate(new Uint8Array(buf, off + p, csz));
-        parts.push(chunk); total += chunk.length; p += csz;
+      for (let i = 0; i < blocks; i++) {
+        if (p + 12 > size) throw new Error('Truncated TVPaint ZCHK block header');
+        const packed = tvppU32(dv, p + 8);
+        p += 12;
+        if (p + packed > size) throw new Error('Truncated TVPaint ZCHK block');
+        const part = await inflate(new Uint8Array(buf, off + p, packed), total);
+        parts.push(part);
+        total += part.length;
+        p += packed;
       }
+      if (parts.length === 1) return parts[0];
       const out = new Uint8Array(total);
-      let q = 0;
-      parts.forEach(function(c) { out.set(c, q); q += c.length; });
+      let at = 0;
+      parts.forEach(function(part) {
+        out.set(part, at);
+        at += part.length;
+      });
       return out;
     }
     function tvppParseContainer(buf) {
       const dv = new DataView(buf), outer = [];
-      (function walk(off, end) {
+      const walk = function(off, end) {
         while (off + 24 <= end) {
           const size = tvppU32(dv, off + 20);
           if (size <= 0 || off + 24 + size > end) break;
-          outer.push({ off: off + 24, size: size });
+          outer.push({ guid: new Uint8Array(buf, off, 16), off: off + 24, size: size });
           walk(off + 24, off + 24 + size);
           off += 24 + size;
         }
-      })(0, buf.byteLength);
+      };
+      walk(0, buf.byteLength);
       return outer;
     }
     function tvppFourcc(dv, off) {
@@ -27201,25 +27323,23 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
     function tvppParseIff(buf, start) {
       const dv = new DataView(buf), chunks = [];
-      (function walk(off, end) {
+      const formEnd = start + 8 + tvppU32(dv, start + 4);
+      if (formEnd > buf.byteLength) throw new Error('TVPP: truncated file (FORM ends past the file)');
+      const walk = function(off, end) {
         while (off + 8 <= end) {
           const id = tvppFourcc(dv, off), size = tvppU32(dv, off + 4), body = off + 8;
-          if (body + size > end) break;
+          if (body + size > end) throw new Error('TVPP: truncated chunk ' + id);
           if (TVPP_CONT[id]) walk(body + 4, body + size);
           else chunks.push({ id: id, off: body, size: size });
           off = body + size + (size & 1);
         }
-      })(start, start + 8 + tvppU32(dv, start + 4));
+      };
+      walk(start, formEnd);
       return chunks;
     }
     function tvppDecodeName(buf, ch, isWide) {
       const raw = new Uint8Array(buf, ch.off, ch.size), z = raw.indexOf(0);
-      const body = raw.subarray(0, z < 0 ? raw.length : z);
-      if (!body.length) return '';
-      if (isWide) return new TextDecoder('utf-8').decode(body).trim();
-      try {
-        return new TextDecoder('shift_jis').decode(body).trim();
-      } catch (e) { return new TextDecoder('utf-8').decode(body).trim(); }
+      return new TextDecoder(isWide ? 'utf-8' : 'shift_jis').decode(raw.subarray(0, z < 0 ? raw.length : z)).trim();
     }
 
     function tvppParseImageNames(buf, ch) {
@@ -27261,7 +27381,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       chunks.forEach(function(ch) {
         if (ch.id === 'IMRK') {
           for (let p = 0; p + TVPP_MARK_ROW <= ch.size; p += TVPP_MARK_ROW) {
-            if (tvppU32(dv, ch.off + p + 8)) markRows.push([tvppU32(dv, ch.off + p), tvppU32(dv, ch.off + p + 4)]);
+            if (tvppU32(dv, ch.off + p + 8)) markRows.push([tvppU32(dv, ch.off + p), dv.getInt32(ch.off + p + 4, false)]);
           }
         } else if (ch.id === 'LNAM') {
           cur = { name: tvppDecodeName(arrayBuffer, ch, false), frames: [], start: 0, visible: null, names: null, marks: null };
@@ -27271,17 +27391,19 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           if (wide) cur.name = wide;
         } else if (cur && (ch.id === 'ZCHK' || ch.id === 'DBOD' || ch.id === 'SRAW')) cur.frames.push(ch);
         else if (cur && ch.id === 'LRHD') {
-          cur.start = tvppU32(dv, ch.off + 4);
+          cur.start = dv.getInt32(ch.off + 4, false);
           const hidden = ch.size >= 32 ? tvppU32(dv, ch.off + 28) : null;
           cur.visible = hidden === 0 ? true : hidden === 1 ? false : null;
         }
         else if (cur && ch.id === 'LEXT') cur.names = tvppParseImageNames(arrayBuffer, ch);
       });
+      const first = Math.min.apply(null, [0].concat(layers.map(function(layer) { return layer.start; })));
+      layers.forEach(function(layer) { layer.start -= first; });
       markRows.forEach(function(row) {
         const layer = layers[row[0]];
         if (!layer) return;
         if (!layer.marks) layer.marks = {};
-        layer.marks[row[1]] = true;
+        layer.marks[row[1] - first] = true;
       });
       return { buf: arrayBuffer, fps: fps, layers: layers };
     }
@@ -27305,7 +27427,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         if (ch.id === 'SRAW' && ch.size === TVPP_STUB_USIZE) {
           stubView = new DataView(tv.buf, ch.off, ch.size);
         } else if (ch.id === 'ZCHK' && tvppFourcc(dv, ch.off) === 'SRAW' && tvppU32(dv, ch.off + 4) === TVPP_STUB_USIZE) {
-          const stub = await tvppUnczmp(tv.buf, ch.off, ch.size);
+          const stub = await tvppUnczmp(tv.buf, ch.off, ch.size, clipInflateDeflate);
           stubView = new DataView(stub.buffer, stub.byteOffset, stub.length);
           stubOffset = 8;
         }
