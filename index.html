@@ -1278,7 +1278,7 @@
       outline: none;
       resize: none;
       overflow: hidden;
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: Arial, "Yu Gothic", "Hiragino Sans", sans-serif;
       font-weight: 600;
       line-height: 1.25;
       white-space: pre-wrap;
@@ -1302,7 +1302,7 @@
       outline: none;
       resize: both;
       overflow: auto;
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: Arial, "Yu Gothic", "Hiragino Sans", sans-serif;
       line-height: 1.15;
       white-space: pre-wrap;
     }
@@ -2254,7 +2254,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1073';
+    const APP_VERSION = '1074';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -3506,6 +3506,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1074", "Dialogue and font fixes", ["A line that lasts one frame now runs sideways next to the name, instead of stacking its letters.", "Overlapping dialogue and long names stay inside their own lane.", "The dot ・ and Japanese text use one font across the sheet."]],
         ["ver1073","Camera key names",["Key names of two or more characters, such as 13K, now appear as plain text in the camera column and memo area, without parentheses or ovals. Single-character names keep their circles."]],
         ["ver1072","Every shortcut can be changed",["Reset zoom (Home) and Move the sheet (Space) are now in Shortcut Settings.", "Backspace and Delete can be assigned too. Use Clear to remove a key."]],
         ["ver1071","Set any shortcut you like",["Shortcut Settings now accepts combinations with Ctrl (⌘), Shift and Alt.", "Undo and Redo show their standard keys there, and you can change or clear them.", "Opening a work file no longer replaces your shortcuts."]],
@@ -3705,6 +3706,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1074", "セリフ欄と書体", ["1コマだけのセリフは、文字を重ねずに名前の横へ横書きします。", "重なったセリフと長い名前が、それぞれの列からはみ出さないようにしました。", "「・」と日本語の書体を、シート全体で1つにそろえました。"]],
         ["ver1073","カメラのキー名の表記",["13Kのような2文字以上のキー名は、カメラ欄とメモ欄でかっこや楕円を付けず、文字だけで表示します。1文字のキー名の丸はそのままです。"]],
         ["ver1072","ショートカットをすべて変更可能に",["倍率を戻す（Home）とシートの移動（スペース）も、ショートカット設定で変えられます。", "BackspaceとDeleteも割り当てられます。キーを消すときは「解除」を押します。"]],
         ["ver1071","ショートカットを自由に設定",["ショートカット設定で、Ctrl（⌘）・Shift・Altとの組み合わせを指定できます。", "「元に戻す」「やり直す」も設定画面に現在のキーを表示し、変更・解除できます。", "作業ファイルを開いても、自分のショートカットは変わりません。"]],
@@ -3904,6 +3906,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1074", "대사 칸과 글꼴", ["1코마짜리 대사는 글자를 겹치지 않고 이름 옆에 가로로 씁니다.", "겹치는 대사와 긴 이름이 자기 줄을 벗어나지 않습니다.", "「・」와 일본어 글꼴을 시트 전체에서 하나로 맞췄습니다."]],
         ["ver1073","카메라 키 이름 표기",["13K처럼 두 글자 이상인 키 이름은 카메라 칸과 메모란에서 괄호와 타원 없이 글자만 표시합니다. 한 글자 이름의 동그라미는 그대로입니다."]],
         ["ver1072","모든 단축키를 바꿀 수 있음",["배율 초기화(Home)와 시트 이동(스페이스)도 단축키 설정에서 바꿀 수 있습니다.", "Backspace와 Delete도 지정할 수 있습니다. 키를 없앨 때는 「해제」를 누릅니다."]],
         ["ver1071","단축키를 자유롭게 지정",["단축키 설정에서 Ctrl(⌘)·Shift·Alt 조합도 지정할 수 있습니다.", "「되돌리기」「다시 실행」도 설정 창에 현재 키를 표시하며, 바꾸거나 해제할 수 있습니다.", "작업 파일을 열어도 내 단축키는 바뀌지 않습니다."]],
@@ -4103,6 +4106,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1074", "对白栏与字体", ["只有 1 格的对白改为在姓名旁横排，不再叠字。", "重叠的对白和较长的姓名不会超出各自的列。", "整张时间表的「・」与日文字体已统一。"]],
         ["ver1073","摄影关键帧名称的写法",["13K等两个字符以上的关键帧名称，在摄影栏和备注栏中只显示文字，不再加括号或椭圆。单个字符的名称仍带圆圈。"]],
         ["ver1072","所有快捷键均可更改",["重置缩放（Home）和移动摄影表（空格）也可在快捷键设置中更改。", "Backspace和Delete也可以分配。要删除按键请点“清除”。"]],
         ["ver1071","自由设置快捷键",["快捷键设置现在支持与 Ctrl（⌘）、Shift、Alt 的组合。", "“撤销”“重做”也会在设置中显示当前按键，可以更改或清除。", "打开工作文件不再改变自己的快捷键。"]],
@@ -6122,6 +6126,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     const DIALOG_SPEAKER_SUFFIX_VALUES = ['SE', 'M', 'OFF'];
+
     const DIALOG_SPEAKER_SUFFIX_RE = /\s*\((SE|M|OFF)\)\s*$/i;
 
     function normalizeDialogSpeakerSuffix(value) {
@@ -13432,14 +13437,16 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return normalizeCsvCellValue(value).replace(/\s+/g, '').toLowerCase();
     }
 
+    const SHEET_CSV_DOT_RE = /^(?:dot|o|컷|[○〇◯●⚫⬤⏺•・･])$/i;
+
+    const SHEET_CSV_CROSS_RE = /^(?:x|[×ｘ✕✖✗-])$/i;
+
     function isCsvDotValue(value) {
-      const symbol = normalizeCsvSymbolValue(value);
-      return symbol === 'dot' || symbol === 'o' || (symbol.length === 1 && symbol.search(CSV_DOT_MARK_RE) === 0) || symbol === '컷';
+      return SHEET_CSV_DOT_RE.test(normalizeCsvSymbolValue(value));
     }
 
     function isCsvCrossValue(value) {
-      const symbol = normalizeCsvSymbolValue(value);
-      return symbol === 'x' || symbol === '×' || symbol === 'ｘ' || symbol === '✕' || symbol === '✖';
+      return SHEET_CSV_CROSS_RE.test(normalizeCsvSymbolValue(value));
     }
 
     function parseAlphabetLayerSort(name) {
@@ -13548,9 +13555,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       });
       if (!keptColumns.length) throw new Error('No cel values found in TVPaint CSV');
 
-      state.tvpaintCellSourceColumns = keptColumns.map(function(column, idx){
-        return { index:column.index, pseudoIndex:idx + 1, name:column.name, layerId:column.layerId };
-      });
       const pseudoRows = [['Frame'].concat(keptColumns.map(function(column){ return column.name; }))];
       const previousValues = new Map(keptColumns.map(function(column){ return [column.layerId || String(column.index), '']; }));
       frameRows.forEach(function(row) {
@@ -13571,7 +13575,9 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         });
         pseudoRows.push(pseudoRow);
       });
-      return pseudoRows;
+      return { rows:pseudoRows, columns:keptColumns.map(function(column, idx){
+        return { index:column.index, pseudoIndex:idx + 1, name:column.name, layerId:column.layerId };
+      }) };
     }
 
     function setupCsvState(rows) {
@@ -15544,7 +15550,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const p = getSvgPointFromPointerEvent(event), frame = getOutputFrameAtY(block, 'dialog', p.y);
       const model = getSyncedRenderModel(), area = getOutputRowGeometry(block, 'dialog').area;
       const laneGap = function(b){
-        const r = getDistributedLaneBounds(area.x, area.w, b.lane || 0, (model && model.dialogLaneCount) || 1);
+        const r = timesheetDialogLane(area.x, area.w, b.lane || 0, (model && model.dialogLaneCount) || 1);
         return p.x < r.x ? r.x - p.x : Math.max(0, p.x - r.x - r.w);
       };
       const dialogue = getSerifuDialogueBlocks(frame, frame).sort(function(a, b){ return laneGap(a) - laneGap(b); })[0];
@@ -16621,7 +16627,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return seg.label || seg.endLabel ? [] : String(seg.text || '').split('\\n').map(s => s.trim()).filter(Boolean);
     }
 
-    const TIMESHEET_CAMERA_FONT = 'Arial, "Yu Gothic", sans-serif';
+    const TIMESHEET_CAMERA_FONT = 'Arial, "Yu Gothic", "Hiragino Sans", sans-serif';
 
     function measureTimesheetCameraText(ctx, text, size, weight = 600) {
       ctx.font = weight + ' ' + size + 'px ' + TIMESHEET_CAMERA_FONT;
@@ -18327,7 +18333,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return function(value, fontSize) {
         const key = fontSize + '|' + value;
         if (!widths.has(key)) {
-          context.font = '600 ' + fontSize + 'px Arial, Helvetica, sans-serif';
+          context.font = '600 ' + fontSize + 'px ' + TIMESHEET_CAMERA_FONT;
           const metrics = context.measureText(value);
           widths.set(key, Math.max(metrics.width, Math.abs(metrics.actualBoundingBoxLeft || 0) + Math.abs(metrics.actualBoundingBoxRight || 0)));
         }
@@ -18425,7 +18431,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       group.setAttribute('data-layer-tag-ids', box.members.map(function(item){ return item.id; }).join(' '));
       const title = el('title', {}, box.members.map(function(item){ return item.text; }).join(' / ')); group.appendChild(title);
       shape.texts.forEach(function(text){
-        group.appendChild(el('text', { x:text.x, y:text.y, fill:'#111', 'font-size':box.fontSize, 'font-family':'Arial, Helvetica, sans-serif', 'font-weight':'600', 'text-anchor':'middle', 'dominant-baseline':'hanging', 'pointer-events':'none' }, text.value));
+        group.appendChild(el('text', { x:text.x, y:text.y, fill:'#111', 'font-size':box.fontSize, 'font-family':TIMESHEET_CAMERA_FONT, 'font-weight':'600', 'text-anchor':'middle', 'dominant-baseline':'hanging', 'pointer-events':'none' }, text.value));
       });
       if (interactive) {
         group.style.cursor = 'pointer';
@@ -18963,7 +18969,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     function text(x, y, value, size, anchor, weight, fill, editConfig) {
       const node = el('text', {
         x:x, y:y, fill:fill || '#111', 'font-size': size || 22,
-        'font-family':'Arial, Helvetica, sans-serif', 'text-anchor': anchor || 'start',
+        'font-family':TIMESHEET_CAMERA_FONT, 'text-anchor': anchor || 'start',
         'font-weight': weight || '500', 'dominant-baseline':'middle'
       }, value);
       appendSvgNode(node);
@@ -19149,21 +19155,12 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       }
     }
 
-    function getDistributedLaneX(areaX, areaW, lane, laneCount, inset) {
-      const pad = inset || 12;
-      if (laneCount <= 1) return areaX + pad;
-      const usable = Math.max(0, areaW - pad * 2);
-      const step = usable / Math.max(1, laneCount - 1);
-      return areaX + pad + step * lane;
-    }
-
     function getDistributedLaneBounds(areaX, areaW, lane, laneCount, centerAt) {
       const safeLaneCount = Math.max(1, Math.round(Number(laneCount) || 1));
       const safeLane = Math.max(0, Math.min(safeLaneCount - 1, Math.round(Number(lane) || 0)));
       if (safeLaneCount <= 1) return { x:areaX, w:areaW };
-      const center = centerAt || (i => getDistributedLaneX(areaX, areaW, i, safeLaneCount, 12));
-      const left = safeLane === 0 ? areaX : (center(safeLane - 1) + center(safeLane)) / 2;
-      const right = safeLane === safeLaneCount - 1 ? areaX + areaW : (center(safeLane) + center(safeLane + 1)) / 2;
+      const left = safeLane === 0 ? areaX : (centerAt(safeLane - 1) + centerAt(safeLane)) / 2;
+      const right = safeLane === safeLaneCount - 1 ? areaX + areaW : (centerAt(safeLane) + centerAt(safeLane + 1)) / 2;
       return { x:left, w:Math.max(1, right - left) };
     }
 
@@ -19196,12 +19193,48 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       });
     }
 
-    function drawDialogTextSlice(areaX, areaW, topY, lane, laneCount, chars, editConfig) {
-      if (!chars.length) return;
-      const x = getDistributedLaneX(areaX, areaW, lane, laneCount, 12);
-      chars.forEach(function(item) {
-        text(x, topY + item.localOffset, item.ch, 22, 'start', '600', '#111', editConfig);
-      });
+    function timesheetDialogLane(areaX, areaW, lane, laneCount) {
+      if (laneCount <= 1) return { x: areaX, w: areaW, textX: areaX + 12, pad: 3 };
+      const step = Math.max(0, areaW - 24) / (laneCount - 1);
+      const x = lane > 0 ? areaX + 12 + step * (lane - 0.5) : areaX;
+      const right = lane < laneCount - 1 ? areaX + 12 + step * (lane + 0.5) : areaX + areaW;
+      const w = Math.max(1, right - x);
+      return { x, w, textX: x + Math.min(12, w * 0.15), pad: Math.min(3, w * 0.08) };
+    }
+
+    function drawTimesheetDialogSegment(seg, color, emit) {
+      const { lane, top, height, rowH } = seg, right = lane.x + lane.w;
+      const ctx = document.createElement('canvas').getContext('2d');
+      const rule = (x1, y1, x2, y2, width) => emit('line', { x1, y1, x2, y2, stroke: color, 'stroke-width': width });
+      const put = (value, x, y, size, weight, fill, anchor, room, role, squeeze) => {
+        const attrs = { x, y, fill, 'font-size': size, 'font-family': TIMESHEET_CAMERA_FONT, 'font-weight': weight, 'text-anchor': anchor, 'dominant-baseline': 'middle' };
+        if (squeeze) Object.assign(attrs, { x: 0, y: 0, 'letter-spacing': '-0.4px', transform: 'translate(' + x + ' ' + y + ') scale(' + squeeze + ' 1)' });
+        const limit = room / (squeeze || 1);
+        const natural = measureTimesheetCameraText(ctx, value, size, weight).width - (squeeze ? 0.4 * value.length : 0);
+        if (natural > limit) Object.assign(attrs, { textLength: Math.max(1, limit), lengthAdjust: 'spacingAndGlyphs' });
+        emit('text', attrs, value, role);
+      };
+      if (seg.showsStart) rule(lane.x, top, right, top, 2.6);
+      if (seg.showsEnd) rule(lane.x, top + height, right, top + height, 2.6);
+      const cue = seg.from === seg.to ? String(seg.text || '').trim() : '';
+      if (!cue) rule(lane.textX, top, lane.textX, top + height, 1.1);
+      const boxH = Math.max(16, Math.min(24, rowH - 4)), boxY = top + Math.max(2, (rowH - boxH) / 2);
+      const roomW = lane.w - lane.pad * 2, label = seg.showsStart ? String(seg.label || '') : '';
+      const boxW = label ? Math.min(cue ? roomW / 2 : roomW, Math.max(22, Math.min(lane.w - 8, 16 + label.length * 7))) : 0;
+      if (cue) {
+        const x = lane.x + lane.pad + (boxW ? boxW + lane.pad : 0);
+        put(cue, x, top + rowH / 2, Math.min(22, rowH * 0.58), 600, '#111', 'start', right - lane.pad - x, 'text');
+      } else {
+        const size = Math.min(22, right - lane.textX - lane.pad);
+        for (const item of seg.chars) put(item.ch, lane.textX, top + item.localOffset, size, 600, '#111', 'start', Infinity, 'text');
+      }
+      if (!label) return;
+      const x = lane.x + lane.pad, middle = x + boxW / 2;
+      emit('rect', { x, y: boxY, width: boxW, height: boxH, fill: 'white', stroke: color, 'stroke-width': 1.4 }, undefined, 'label-box');
+      put(label, middle, boxY + boxH / 2 + 0.5, Math.min(14, boxH - 5), 800, color, 'middle', boxW - 2, 'label', 0.6667);
+      if (!seg.suffix) return;
+      const mark = '(' + seg.suffix + ')', markW = Math.min(roomW, Math.max(26, mark.length * 6 + 10));
+      put(mark, Math.max(lane.x + lane.pad + markW / 2, middle), Math.max(top - 12, boxY - 14) + 7, 11, 900, color, 'middle', markW, 'suffix');
     }
 
     function renderHeader(offsetY, pageIndex, pageCount, drawingCounts, generatedDisplay) {
@@ -19326,64 +19359,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       addHeaderInlineEditHit('page', box, editConfig, 20, 'middle', '700');
     }
 
-    function drawCompactText(x, y, value, size, anchor, weight, fill, editConfig) {
-      const node = el('text', {
-        x: 0,
-        y: 0,
-        fill: fill || '#111',
-        'font-size': size || 22,
-        'font-family': 'Arial, Helvetica, sans-serif',
-        'text-anchor': anchor || 'start',
-        'font-weight': weight || '600',
-        'dominant-baseline': 'middle',
-        'letter-spacing': '-0.4px',
-        transform: 'translate(' + x + ' ' + y + ') scale(0.6667 1)'
-      }, value);
-      appendSvgNode(node);
-      if (editConfig) attachEditableText(node, editConfig);
-      return node;
-    }
-
-    function drawTimelineBoxLabel(areaX, areaW, rowTop, rowH, lane, laneCount, labelValue, editConfig) {
-      const label = String(labelValue || '').trim();
-      if (!label) return null;
-      const guideX = getDistributedLaneX(areaX, areaW, lane || 0, laneCount, 12);
-      const boxH = Math.max(16, Math.min(24, rowH - 4));
-      const compactTextW = label.length * 7;
-      const boxW = Math.max(22, Math.min(areaW - 8, 16 + compactTextW));
-      const x = Math.max(areaX + 3, Math.min(areaX + areaW - boxW - 3, guideX - boxW / 2));
-      const y = rowTop + Math.max(2, (rowH - boxH) / 2);
-      const boxNode = el('rect', { x:x, y:y, width:boxW, height:boxH, fill:'white', stroke:RED, 'stroke-width':1.4 });
-      attachSpeakerSuffixMenuTarget(boxNode, editConfig);
-      appendSvgNode(boxNode);
-      drawCompactText(x + boxW / 2, y + boxH / 2 + 0.5, label, Math.min(14, boxH - 5), 'middle', '800', RED, editConfig);
-      return { x:x, y:y, w:boxW, h:boxH };
-    }
-
-    function drawTimelineFirstFrameLabel(areaX, areaW, rowTop, rowH, lane, laneCount, labelValue, editConfig) {
-      const layout = drawTimelineBoxLabel(areaX, areaW, rowTop, rowH, lane, laneCount, labelValue, editConfig);
-      if (!layout || !editConfig || !editConfig.speakerSuffix) return;
-      const suffix = normalizeDialogSpeakerSuffix(typeof editConfig.speakerSuffix.get === 'function' ? editConfig.speakerSuffix.get() : '');
-      if (!suffix) return;
-      const suffixText = '(' + suffix + ')';
-      const suffixW = Math.max(26, Math.min(areaW - 8, suffixText.length * 6 + 10));
-      const suffixH = 13;
-      const x = Math.max(areaX + 3, Math.min(areaX + areaW - suffixW - 3, layout.x + layout.w / 2 - suffixW / 2));
-      const y = Math.max(rowTop - suffixH + 1, layout.y - suffixH - 1);
-      const suffixNode = el('text', {
-        x:x + suffixW / 2,
-        y:y + suffixH / 2 + 0.5,
-        fill:RED,
-        'font-size':11,
-        'font-family':'Arial, Helvetica, sans-serif',
-        'text-anchor':'middle',
-        'font-weight':'900',
-        'dominant-baseline':'middle'
-      }, suffixText);
-      appendSvgNode(suffixNode);
-      attachEditableText(suffixNode, editConfig);
-    }
-
     function drawTimelineEdgeGuide(x1, y, x2, isDraggingThisEdge) {
       if (currentSvgTarget !== svg) return null;
       const node = el('line', {
@@ -19472,30 +19447,36 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const height = getOutputRowEdge(dialogRows, to + 1 - block.start) - rowTop;
         const showsSegmentStart = seg.from >= block.start && seg.from <= block.end;
         const showsSegmentEnd = seg.to >= block.start && seg.to <= block.end;
-        const x = dialogArea.x;
-        const w = dialogArea.w;
-        const dialogLaneBounds = getDistributedLaneBounds(x, w, seg.lane || 0, dialogLaneCount);
-        const guideX = getDistributedLaneX(x, w, seg.lane || 0, dialogLaneCount, 12);
-        if (showsSegmentStart) line(dialogLaneBounds.x, rowTop, dialogLaneBounds.x + dialogLaneBounds.w, rowTop, RED, 2.6);
-        if (showsSegmentEnd) line(dialogLaneBounds.x, rowTop + height, dialogLaneBounds.x + dialogLaneBounds.w, rowTop + height, RED, 2.6);
-        line(guideX, rowTop, guideX, rowTop + height, RED, 1.1);
-        const chars = getTimelineCharSlice(seg.text, seg.from, seg.to, from, to, dialogRowH, seg.chars);
-        drawDialogTextSlice(x, w, rowTop, seg.lane || 0, dialogLaneCount, chars, { laneMenu:true, get:function(){ return seg.text || ''; }, set:function(v){ updateManualBlockField('dialog', seg.id, 'text', v); } });
-        if (interactive !== false && showsSegmentStart) addTimelineEdgeHandle(block, rowTop, 'dialog', seg, 'from', dialogLaneBounds.x, dialogLaneBounds.w);
-        if (interactive !== false && showsSegmentEnd) addTimelineEdgeHandle(block, rowTop + height, 'dialog', seg, 'to', dialogLaneBounds.x, dialogLaneBounds.w);
-        if (showsSegmentStart) {
-          const speakerInfo = splitDialogSpeakerSuffix(seg.label);
-          const visibleDialogLabel = isBlankDialogFirstFrameLabel(speakerInfo.base) ? '' : speakerInfo.base;
-          if (visibleDialogLabel) drawTimelineFirstFrameLabel(x, w, rowTop, dialogRowH, seg.lane || 0, dialogLaneCount, visibleDialogLabel, {
-            laneMenu:true,
-            get:function(){ return getDialogSpeakerBaseLabel(seg.id, seg.label); },
-            set:function(v){ updateDialogSpeakerBaseLabel(seg.id, v); },
-            speakerSuffix:{
-              get:function(){ return getDialogSpeakerSuffix(seg.id, seg.label); },
-              set:function(v){ updateDialogSpeakerSuffix(seg.id, v); }
-            }
-          });
-        }
+        const lane = timesheetDialogLane(dialogArea.x, dialogArea.w, seg.lane || 0, dialogLaneCount);
+        const speaker = splitDialogSpeakerSuffix(seg.label);
+        const textEdit = { laneMenu:true, get:function(){ return seg.text || ''; }, set:function(v){ updateManualBlockField('dialog', seg.id, 'text', v); } };
+        const labelEdit = {
+          laneMenu:true,
+          get:function(){ return getDialogSpeakerBaseLabel(seg.id, seg.label); },
+          set:function(v){ updateDialogSpeakerBaseLabel(seg.id, v); },
+          speakerSuffix:{
+            get:function(){ return getDialogSpeakerSuffix(seg.id, seg.label); },
+            set:function(v){ updateDialogSpeakerSuffix(seg.id, v); }
+          }
+        };
+        const labelNodes = [];
+        drawTimesheetDialogSegment({
+          from:seg.from, to:seg.to, text:seg.text, label:isBlankDialogFirstFrameLabel(speaker.base) ? '' : speaker.base, suffix:speaker.suffix,
+          chars:getTimelineCharSlice(seg.text, seg.from, seg.to, from, to, dialogRowH, seg.chars),
+          lane:lane, top:rowTop, height:height, rowH:dialogRowH, showsStart:showsSegmentStart, showsEnd:showsSegmentEnd
+        }, RED, function(type, attrs, value, role) {
+          const node = el(type, attrs, value);
+          if (role && role !== 'text') { labelNodes.push([node, role]); return; }
+          appendSvgNode(node);
+          if (role) attachEditableText(node, textEdit);
+        });
+        if (interactive !== false && showsSegmentStart) addTimelineEdgeHandle(block, rowTop, 'dialog', seg, 'from', lane.x, lane.w);
+        if (interactive !== false && showsSegmentEnd) addTimelineEdgeHandle(block, rowTop + height, 'dialog', seg, 'to', lane.x, lane.w);
+        labelNodes.forEach(function(item){
+          appendSvgNode(item[0]);
+          if (item[1] === 'label-box') attachSpeakerSuffixMenuTarget(item[0], labelEdit);
+          else attachEditableText(item[0], labelEdit);
+        });
       });
 
       if (!shouldDrawCurrentLayer()) return;
@@ -21317,13 +21298,15 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     function findTimelineSegmentAt(block, laneKind, segs, laneCount, point) {
       const frame = getOutputFrameAtY(block, laneKind, point.y);
       const area = getOutputRowGeometry(block, laneKind).area;
-      const rail = laneKind === 'camera'
-        ? lane => timesheetCameraRail(area.x, area.w, laneCount, lane)
-        : lane => getDistributedLaneX(area.x, area.w, lane, laneCount, 12);
+      const distanceTo = function(lane) {
+        if (laneKind === 'camera') return Math.abs(timesheetCameraRail(area.x, area.w, laneCount, lane) - point.x);
+        const r = timesheetDialogLane(area.x, area.w, lane, laneCount);
+        return Math.max(r.x - point.x, point.x - r.x - r.w, 0);
+      };
       let best = null, bestDistance = Infinity;
       (segs || []).forEach(function(seg){
         if (!seg || seg.from > frame || seg.to < frame) return;
-        const distance = Math.abs(rail(seg.lane || 0) - point.x);
+        const distance = distanceTo(seg.lane || 0);
         if (distance < bestDistance) { best = seg; bestDistance = distance; }
       });
       return { seg:best, frame:frame };
@@ -21810,7 +21793,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           if (!textMemoMeasureCanvas) textMemoMeasureCanvas = document.createElement('canvas');
           const ctx = textMemoMeasureCanvas && textMemoMeasureCanvas.getContext ? textMemoMeasureCanvas.getContext('2d') : null;
           if (ctx) {
-            ctx.font = '600 ' + size + 'px Arial, Helvetica, sans-serif';
+            ctx.font = '600 ' + size + 'px ' + TIMESHEET_CAMERA_FONT;
             const measured = ctx.measureText(source).width;
             if (Number.isFinite(measured)) return remember(Math.max(size * 0.34, measured));
           }
@@ -21897,7 +21880,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const display = String(seg.text || '');
         const w = Math.max(charW, estimateTextMemoTextWidth(display, fontSize));
         if (seg.box) group.appendChild(el('rect', { x:x - 4, y:y - fontSize * 0.86, width:w + 8, height:fontSize * 1.34, fill:'none', stroke:'#111111', 'stroke-width':1.6, 'pointer-events':'none' }));
-        group.appendChild(el('text', { x:x, y:y, fill:memo.color || '#111111', 'font-size':fontSize, 'font-family':'Arial, Helvetica, sans-serif', 'font-weight':seg.bold ? '900' : '600', 'dominant-baseline':'middle', 'pointer-events':'none' }, display));
+        group.appendChild(el('text', { x:x, y:y, fill:memo.color || '#111111', 'font-size':fontSize, 'font-family':TIMESHEET_CAMERA_FONT, 'font-weight':seg.bold ? '900' : '600', 'dominant-baseline':'middle', 'pointer-events':'none' }, display));
         x += w;
       });
       bindTextMemoGroup(group, memo);
@@ -27197,9 +27180,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       if (!sourceMode) throw new Error(t('csvUnsupported'));
       const snapshot = captureSheetSnapshot();
       withSheetSnapshot(snapshot, function(){
-        state.csvLoadedMode = sourceMode; state.tvpaintCellSourceColumns = [];
+        const imported = sourceMode === 'tvpaint' ? convertTvpaintRowsToPseudoCsv(parsedRows) : { rows:parsedRows, columns:[] };
+        const rows = imported.rows;
+        state.csvLoadedMode = sourceMode; state.tvpaintCellSourceColumns = imported.columns;
         resetImportedTimelineState();
-        const rows = sourceMode === 'tvpaint' ? convertTvpaintRowsToPseudoCsv(parsedRows) : parsedRows;
         setupCsvState(rows);
         state.tvpaintCellSourceColumns.forEach(function(source){
           if (shouldFilterTvpaintLayer(source.name)) setCsvColumnRole({ index:source.pseudoIndex }, 'hidden');
