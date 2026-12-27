@@ -1936,7 +1936,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1098';
+    const APP_VERSION = '1099';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -3105,6 +3105,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1099", "Camera direction text shows on the sheet", ["Directions between frame-number keys, such as 30k | PAN | 60k, now show their text on the sheet. Before, the text appeared only in the memo."]],
         ["ver1098", "Fixes for sheet editing, camera memos and import", ["Editing several places on one command line keeps △ marks and cel transfers on the same drawings. ○ and × are converted even if you pause while typing. The number box in the dialogue sheet window accepts × too.", "Dragging a number or an inbetween dot keeps the blanks in the middle of the row. Dropping it above or below the paper returns it to its place. After typing, one click on a sheet cell opens its editor.", "Renaming a camera key keeps its scale. Adding a line before a direction with an edited memo no longer creates a second memo. Cel scales on a FIX section are written in the memo.", "Directions for different cels are no longer joined because their names match. Words that end in OL are not drawn as O.L. Choosing FI, FO or OL and going back restores the original text.", "When a cut folder has several sheets, their sheet images are not counted as cels, and names such as BOOK_1 and BOOKA are matched. If an import leaves memos on hidden pages, a notice says so.", "Saving a work you added updates it in the work list right away."]],
         ["ver1097", "Sheets with camera scales open again", ["Fixed a problem where a sheet with scales on two or more cels did not open.", "A direction after one with the same name at both ends shows its start name again."]],
         ["ver1096", "Camera memos, fades and dragging", ["Memos made from camera lines now appear only in the stage that has those lines. Duplicating a stage copies them too. Memos you write yourself still appear in every stage.", "FI, FO and opacity changes are drawn with triangles that follow the start and end percentages, with the names or percentages beside them. Changing the shape in the picker keeps the names.", "A fade between two keys with the same name no longer turns into FIX. Directions between names such as 1 and 2, or 100% and 200%, now show their curve and name.", "Drag cel numbers and dialogue across the halves of the sheet. Dropping on a filled frame or outside the sheet puts them back.", "Correcting a number keeps its △. × and ○ typed in a cell or command are read as a blank and an inbetween dot.", "CSV import first selects layers by the same rules as CLIP and TVPaint, and a file with only revision cels opens with all of them on. The cel order you drag in the import window is used on the sheet.", "Opening a project keeps your display language, and projects you added stay in the list after the folder is read again.", "Sheet pictures inside a cut folder are no longer counted as cels. The C before a cut number in shared CLIP timelines is dropped.", "You are told which page hides a memo when a shorter cut has fewer pages."]],
@@ -3321,6 +3322,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1099", "カメラ指示の文字をシートに表示", ["「30k | PAN | 60k」のようにコマ番号の名前を使った指示も、文字がシートに出ます。これまではメモにしか出ませんでした。"]],
         ["ver1098", "シート編集・カメラメモ・読み込みの不具合修正", ["コマンド入力欄で1行の複数箇所を続けて直しても、△とセル移動が同じ絵に残ります。入力の途中で止まっても○と×を変換します。セリフシート画面の番号欄も×を受け付けます。", "番号や動画点をドラッグしても、行の途中の空欄が残ります。用紙の上や下で離すと元の位置に戻ります。入力した後、シートのマスを1回押すだけで編集欄が開きます。", "カメラの名前を変えると倍率も一緒に移ります。直したメモがある指示の前に行を足しても、メモが重複しません。FIX区間のセルの倍率をメモに書きます。", "別のセルの指示が、名前が同じだけでつながることはありません。OLで終わる単語をO.Lとして描きません。FI・FO・OLを選んでから戻すと、元の文字に戻ります。", "カットフォルダにシートが複数あっても、シート画像をセルの絵に数えません。BOOK_1やBOOKAのような名前も対応する絵を見つけます。読み込みでページが減ってメモが隠れたときは知らせます。", "追加した作業を保存すると、作業リストにもすぐ反映します。"]],
         ["ver1097", "倍率付きのシートが開かない問題を修正", ["2つ以上のセルに倍率を付けたシートが開かなくなっていた問題を直しました。", "両端が同じ名前の指示の次の行でも、始まりの名前が出ます。"]],
         ["ver1096", "カメラメモ・FI/FO・ドラッグの改善", ["カメラの行から作られたメモは、その行がある段階だけに表示します。段階を複製するとメモも一緒にコピーします。自分で書いたメモはこれまで通り全段階に出ます。", "FI・FO・不透明度の変化を、始まりと終わりの％に合わせた三角形で描き、横に名前や％を書きます。選択欄で形を変えても名前は残ります。", "両端が同じ名前のFI・FOがFIXに変わらなくなりました。1と2、100％と200％のような名前の間の指示にも、曲線と名前が出ます。", "セル番号とセリフを、シートの段をまたいでドラッグできます。埋まっているマスやシートの外で離すと元の位置に戻ります。", "番号を直しても△が残ります。マスやコマンドに×・○と入力すると、カラセルと中割点として読みます。", "CSVの読み込みでも、CLIP・TVPaintと同じ基準で最初のレイヤーを選びます。修正セルだけのファイルはすべてオンで開きます。読み込み画面でドラッグしたセルの順番は、そのままシートに反映します。", "作業を開いても表示言語は変わりません。追加した作業は、フォルダを読み直しても一覧に残ります。", "カットフォルダ内のシート画像をセルとして数えなくなりました。兼用CLIPのタイムライン名でも、カット番号の前のCを外します。", "尺を縮めてページが減り、メモが隠れるときは、何ページ目かを知らせます。"]],
@@ -3537,6 +3539,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1099", "카메라 지시 글을 시트에 표시", ["「30k | PAN | 60k」처럼 코마 번호 이름을 쓴 지시도 글이 시트에 나옵니다. 전에는 메모에만 나왔습니다."]],
         ["ver1098", "시트 편집·카메라 메모·불러오기 결함 수정", ["명령 입력란에서 한 줄의 여러 곳을 이어서 고쳐도 △와 셀 이관이 같은 그림에 남습니다. 치다가 잠깐 멈춰도 ○와 ×가 바뀝니다. 대사 시트 창의 번호 칸도 ×를 받습니다.", "번호와 동화점을 끌 때 줄 가운데의 빈칸이 그대로 남습니다. 용지 위나 아래에 놓으면 원래 자리로 돌아갑니다. 글을 친 뒤 시트 칸을 한 번만 눌러도 편집칸이 열립니다.", "카메라 이름을 바꾸면 배율도 따라갑니다. 고친 메모가 있는 지시 앞에 줄을 더해도 메모가 겹쳐 생기지 않습니다. FIX 구간의 셀 배율을 메모에 적습니다.", "다른 셀의 지시가 이름이 같다고 이어지지 않습니다. OL로 끝나는 낱말을 O.L로 그리지 않습니다. FI·FO·OL을 골랐다가 되돌리면 글이 처음 그대로 돌아옵니다.", "컷 폴더에 시트가 여러 개여도 시트 그림을 셀 그림으로 세지 않고, BOOK_1이나 BOOKA 같은 이름도 짝을 찾습니다. 불러온 뒤 쪽이 줄어 가려진 메모가 있으면 알려 줍니다.", "추가한 작업을 저장하면 작업 목록에도 바로 반영합니다."]],
         ["ver1097", "배율이 있는 시트가 열리지 않던 문제 수정", ["셀 둘 이상에 배율이 있는 시트가 열리지 않던 문제를 고쳤습니다.", "양 끝 이름이 같은 지시의 다음 줄에도 시작 이름이 나옵니다."]],
         ["ver1096", "카메라 메모·FI/FO·끌기 개선", ["카메라 줄에서 만들어진 메모는 그 줄이 있는 단계에서만 보입니다. 단계를 복제하면 메모도 함께 복사합니다. 직접 쓴 메모는 지금처럼 모든 단계에 보입니다.", "FI·FO와 불투명도 변화를 시작과 끝의 %에 맞춘 삼각형으로 그리고, 옆에 이름이나 %를 적습니다. 고르기 칸에서 모양을 바꿔도 이름이 남습니다.", "양 끝 이름이 같은 FI·FO가 FIX로 바뀌지 않습니다. 1과 2, 100%와 200% 같은 이름 사이의 지시에도 곡선과 이름이 나옵니다.", "셀 번호와 대사를 시트의 단을 넘어 끌 수 있습니다. 차 있는 칸이나 시트 밖에 놓으면 원래 자리로 돌아갑니다.", "번호를 고쳐도 △가 남습니다. 칸이나 명령에 ×·○를 치면 빈 셀과 동화점으로 읽습니다.", "CSV를 불러올 때도 CLIP·TVPaint와 같은 기준으로 처음 레이어를 고릅니다. 수정본 셀만 있는 파일은 모두 켠 채로 엽니다. 불러오기 창에서 끌어 바꾼 셀 순서가 시트에 그대로 들어갑니다.", "작업을 열어도 화면 언어가 바뀌지 않습니다. 추가한 작업은 폴더를 다시 읽어도 목록에 남습니다.", "컷 폴더 안의 시트 그림을 셀로 세지 않습니다. 겸용 CLIP의 타임라인 이름에서도 컷 번호 앞의 C를 뗍니다.", "길이를 줄여 쪽이 줄고 메모가 가려지면 몇 쪽의 메모인지 알려 줍니다."]],
@@ -3753,6 +3756,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1099", "在摄影表上显示镜头指示文字", ["像「30k | PAN | 60k」这样使用帧编号名称的指示，文字也会显示在摄影表上。以前只显示在备注中。"]],
         ["ver1098", "修复摄影表编辑、镜头备注与导入的问题", ["在命令输入栏连续修改同一行的多处时，△和图层移交仍留在同一张画上。输入中途停顿也会转换○和×。台词表窗口的编号栏也可以输入×。", "拖动编号或动画点时，行中间的空格会保留。在纸张上方或下方松开会回到原位。输入后只需点一次摄影表格子就能打开编辑框。", "更改镜头名称时倍率会一起保留。在带有已修改备注的指示前添加一行，不会再生成重复备注。FIX 区间的图层倍率会写入备注。", "不同图层的指示不会因为名称相同而连在一起。以 OL 结尾的单词不会画成 O.L。选择 FI、FO、OL 后再改回，文字会恢复原样。", "镜头文件夹中有多张摄影表时，不会把摄影表图片算作画稿，BOOK_1、BOOKA 这样的名称也能对应。导入后页数减少而有备注被隐藏时会提示。", "保存已添加的作品时，作品列表会立即更新。"]],
         ["ver1097", "修复带倍率的摄影表无法打开的问题", ["修复了两个以上赛璐珞带有倍率时摄影表无法打开的问题。", "两端名称相同的指示之后，下一行也会显示开始名称。"]],
         ["ver1096", "镜头备注、FI/FO 与拖动的改进", ["由镜头行生成的备注只显示在该行所在的阶段。复制阶段时备注也会一起复制。自己写的备注仍显示在所有阶段。", "FI、FO 和不透明度变化会按开始和结束的百分比画成三角形，旁边写上名称或百分比。在选择栏中更改形状时，名称会保留。", "两端名称相同的 FI、FO 不再变成 FIX。1 与 2、100% 与 200% 等名称之间的指示也会显示曲线和名称。", "可以跨越摄影表的左右段拖动赛璐珞编号和台词。放在已有内容的格子或摄影表之外时，会回到原处。", "修改编号时会保留 △。在格子或命令中输入 ×、○ 时，会读作空格和中割点。", "导入 CSV 时，最初选择图层的规则与 CLIP、TVPaint 相同。只有修正稿的文件会全部开启。在导入窗口中拖动的赛璐珞顺序会直接用于摄影表。", "打开作品时不再改变显示语言。添加的作品在重新读取文件夹后仍留在列表中。", "镜头文件夹中的摄影表图片不再算作赛璐珞。兼用 CLIP 的时间轴名称也会去掉镜头编号前的 C。", "缩短时长使页数减少、备注被隐藏时，会提示是第几页的备注。"]],
@@ -11692,9 +11696,9 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function readCameraLines() {
-      const groups = new Map(state.cameraSeries.flatMap(function(series){ return (series.lines || []).map(function(line){ return [line, series.group]; }); }));
+      const groups = new Map(state.cameraSeries.flatMap(function(series){ return (series.lines || []).map(function(line){ return [line, series]; }); }));
       return parseManualBlocks(getSheetInputValue('cameraManual')).map(function(seg){
-        return Object.assign(seg, { group:groups.get(seg.lineIndex), previewStyle:getCameraPreviewStyleForLineIndex(seg.lineIndex) });
+        return Object.assign(seg, { group:groups.get(seg.lineIndex)?.group, groupName:groups.get(seg.lineIndex)?.name, previewStyle:getCameraPreviewStyleForLineIndex(seg.lineIndex) });
       });
     }
 
@@ -15558,9 +15562,9 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       }
     }
 
-    function isCameraFrameLabelledSegment(seg) {
-      if (!seg) return false;
-      return [seg.label, seg.endLabel].some(function(v){ return /^-?\d+\s*k/i.test(String(v == null ? '' : v).normalize('NFKC').trim()); });
+    function cameraSeriesDrawsBow(seg) {
+      const frameKey = [seg.label, seg.endLabel].some(value => /^-?\d+\s*k/i.test(String(value ?? '').normalize('NFKC').trim()));
+      return frameKey && !!(String(seg.groupName ?? '').trim() || !String(seg.text ?? '').trim());
     }
 
     function getCameraMarkerStyle(seg) {
@@ -15604,7 +15608,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const lines = (series && Array.isArray(series.lines)) ? series.lines : [];
         if (!name || !lines.length) return;
         const mine = (cameraSegs || []).filter(function(seg){
-          return lines.indexOf(seg.lineIndex) >= 0 && isCameraFrameLabelledSegment(seg);
+          return lines.indexOf(seg.lineIndex) >= 0 && cameraSeriesDrawsBow(seg);
         });
         if (!mine.length) return;
         const wholeFrom = Math.min.apply(null, mine.map(function(s){ return s.from; }));
@@ -15625,7 +15629,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     function drawCameraRangeCurve(paint, guideX, guideTop, guideBottom, rowH, seg, from, to, editConfig, shootingGrid) {
       if (guideBottom <= guideTop) return;
-      if (isCameraFrameLabelledSegment(seg)) return;
+      if (cameraSeriesDrawsBow(seg)) return;
       const displayText = shootingGrid?.scaleLabels.has(seg.label) ? '' : timesheetCameraRow(seg).text;
       const hasText = !!String(displayText || '').trim();
       const globalMid = Math.floor((seg.from + seg.to) / 2);
