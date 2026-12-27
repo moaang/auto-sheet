@@ -1931,13 +1931,12 @@
     ].join('\n');
     const CAMERA_DIRECTIVE_COMPLETION_OPTIONS = ['▲', '-', 'FI', 'FO', 'OL'];
     const CAMERA_GROUPED_RUN_MIN = 3;
-    const CAMERA_TARGET_SHAPE_DIRECTIVE_SET = new Set(['FI', 'FO', 'OL']);
     const MAX_CELL_COLUMN_PLACEMENT_COUNT = 32;
     const CELL_TEXT_SCALE = { min:1, max:1.75, step:0.05, base:1.15 };
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1095';
+    const APP_VERSION = '1096';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -2236,7 +2235,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       columnOrder:["cellDisplayOrder","cellColumnPlacement"],
       douga:["dougaSheetEnabled","dougaSheetData"],
       overrides:["markerOverrides","cameraPreviewStyles","cameraEndpointFr","cameraEndpointDegrees","cameraEndpointBySeries","cameraSeries","dotNotes","layerNameTags","bookNames","sheetDirectives","dialogueLayout"],
-      paperImage:["paperImageDataUrl","paperImageMemoDataUrl","paperImageMemoLayerCount","paperImageName","paperImageMeta","paperImagePixelInfo","paperImageSourceWidth","paperImageSourceHeight"],
+      paperImage:["paperImageDataUrl","paperImageMemoDataUrl","paperImageName","paperImageSourceWidth","paperImageSourceHeight"],
       paperOutput:["showTemplate","showHeaderOutput","showDurationPlusOutput","showCellLabelOutput","showPreroll","showPsdMemo"],
       paperLayout:["layoutBoxes","layoutBoxBaseRects","layoutGrid","paperGeneratedOutput"],
       memo:["memoPages","textMemoPages"],
@@ -2258,7 +2257,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     const SHEET_CUT_INPUTS = ['title','episode','cutNo','cutShared'];
     const SHEET_COMMAND_INPUTS = { timeline:'timelineCommandInput', dialog:'dialogManual', camera:'cameraManual' };
     const SHEET_MODE_INPUTS = ['exportFormatSelect'];
-    const SHEET_WORK_INPUTS = SHEET_HEADER_INPUTS.concat(Object.values(SHEET_COMMAND_INPUTS), SHEET_MODE_INPUTS, ['languageSelect']);
+    const SHEET_WORK_INPUTS = SHEET_HEADER_INPUTS.concat(Object.values(SHEET_COMMAND_INPUTS), SHEET_MODE_INPUTS);
 
     function createSheetTransientState() {
       return {
@@ -2345,10 +2344,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       sheetZoom: 1,
       paperImageDataUrl: '',
       paperImageMemoDataUrl: '',
-      paperImageMemoLayerCount: 0,
       paperImageName: '',
-      paperImageMeta: '',
-      paperImagePixelInfo: '',
       paperImageSourceWidth: 0,
       paperImageSourceHeight: 0,
       cellTextScale: CELL_TEXT_SCALE.base,
@@ -3111,6 +3107,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1096", "Camera memos, fades and dragging", ["Memos made from camera lines now appear only in the stage that has those lines. Duplicating a stage copies them too. Memos you write yourself still appear in every stage.", "FI, FO and opacity changes are drawn with triangles that follow the start and end percentages, with the names or percentages beside them. Changing the shape in the picker keeps the names.", "A fade between two keys with the same name no longer turns into FIX. Directions between names such as 1 and 2, or 100% and 200%, now show their curve and name.", "Drag cel numbers and dialogue across the halves of the sheet. Dropping on a filled frame or outside the sheet puts them back.", "Correcting a number keeps its △. × and ○ typed in a cell or command are read as a blank and an inbetween dot.", "CSV import first selects layers by the same rules as CLIP and TVPaint, and a file with only revision cels opens with all of them on. The cel order you drag in the import window is used on the sheet.", "Opening a project keeps your display language, and projects you added stay in the list after the folder is read again.", "Sheet pictures inside a cut folder are no longer counted as cels. The C before a cut number in shared CLIP timelines is dropped.", "You are told which page hides a memo when a shorter cut has fewer pages."]],
         ["ver1095", "Full check-up: import, sheet editing, paper and export", ["Importing CSV, XDTS, CLIP and TVPaint files no longer shifts or drops drawings and dialogue because of empty cells, a title row or hidden layers. Camera, dialogue and background columns are recognized by name more reliably.", "Loading a sheet again no longer leaves the previously imported dialogue and camera lines on top of the new ones. Lines you edited yourself stay.", "Cancelling a cell with Esc or rewriting a number keeps ×, inbetween dots, △ and blanks after it. While typing, one click opens the next cell.", "When you fill the drawing columns, every cel gets one even with nine or more cels, and a number is reused only for the same inbetween between the same drawings. Fill them again to update an existing sheet.", "Three or more linked camera directions show the same mark on the sheet and in the picker. A camera direction now keeps its name on cuts of exactly 6 or 12 seconds. Camera memos you move stay where you put them.", "In Adjust layout you can also move the dialogue and camera areas, and only the box you drag moves.", "Auto-align reads sideways scans and papers without an artist box more accurately, and tells you when it fails. Paper loading continues even if you drop a sheet file or press New sheet meanwhile.", "Hidden folders, masks and clipping in PSD papers and the size of CLIP papers made in millimetres now match the original app.", "Pinching to zoom or pan no longer changes a number, a length or a box under the first finger. Two-finger zoom also works on Windows touch screens.", "Text boxes grow with larger text, keep the width you set, and open with a single click.", "The export file name follows the current cut every time. Turning off the built-in form in the export window no longer changes the sheet you are working on.", "Opening a project no longer fills missing values with those of the previous project."]],
         ["ver1094", "XDTS import message", ["The XDTS import message now lists exactly what is cleared and what is kept."]],
         ["ver1093", "Shared cuts from CLIP files", ["When every timeline in a CLIP file is named with a cut number, the numbers are filled in as a shared-cut list. Each timeline becomes a stage with its own cut circled.","In a shared-cut sheet the list is the same in every stage, but each stage keeps its own circled cut.","Loading a different cut clears the previous shared-cut list.","New sheet now leaves a single empty stage. Undo brings the others back."]],
@@ -3324,6 +3321,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1096", "カメラメモ・FI/FO・ドラッグの改善", ["カメラの行から作られたメモは、その行がある段階だけに表示します。段階を複製するとメモも一緒にコピーします。自分で書いたメモはこれまで通り全段階に出ます。", "FI・FO・不透明度の変化を、始まりと終わりの％に合わせた三角形で描き、横に名前や％を書きます。選択欄で形を変えても名前は残ります。", "両端が同じ名前のFI・FOがFIXに変わらなくなりました。1と2、100％と200％のような名前の間の指示にも、曲線と名前が出ます。", "セル番号とセリフを、シートの段をまたいでドラッグできます。埋まっているマスやシートの外で離すと元の位置に戻ります。", "番号を直しても△が残ります。マスやコマンドに×・○と入力すると、カラセルと中割点として読みます。", "CSVの読み込みでも、CLIP・TVPaintと同じ基準で最初のレイヤーを選びます。修正セルだけのファイルはすべてオンで開きます。読み込み画面でドラッグしたセルの順番は、そのままシートに反映します。", "作業を開いても表示言語は変わりません。追加した作業は、フォルダを読み直しても一覧に残ります。", "カットフォルダ内のシート画像をセルとして数えなくなりました。兼用CLIPのタイムライン名でも、カット番号の前のCを外します。", "尺を縮めてページが減り、メモが隠れるときは、何ページ目かを知らせます。"]],
         ["ver1095", "全体点検：読み込み・シート編集・用紙・出力", ["CSV・XDTS・CLIP・TVPaintの読み込みで、空欄やタイトル行、非表示レイヤーのために絵やセリフがずれたり抜けたりする不具合を直しました。カメラ・セリフ・BGの列も名前からより正確に見分けます。", "シートを読み込み直しても、前に読み込んだセリフやカメラが重なって残りません。自分で直した行は残ります。", "マスをEscで取り消したり番号を書き直したりしても、後ろの×・中割点・△・空欄が残ります。入力中に次のマスを1回クリックするだけで開きます。", "動画欄を作成すると、セルが9枚以上でもすべてのセルに欄ができます。動画番号は前後の絵が同じ動画どうしでだけ使い回します。作成済みの動画欄は、もう一度作成すると更新されます。", "3つ以上続くカメラ指示が、シートと選択欄で同じ表示になります。ちょうど6秒・12秒のカットでもカメラ指示の名前が出ます。動かしたカメラメモは、反映し直してもその位置に残ります。", "位置編集でセリフ欄とカメラ欄も動かせます。ドラッグした枠だけが動きます。", "横向きのスキャンや担当者欄のない用紙の自動整列がより正確になり、失敗したときは知らせます。用紙の読み込み中にシートファイルをドロップしたり新規シートを押したりしても、用紙は最後まで読み込まれます。", "PSD用紙の非表示フォルダ・マスク・クリッピングと、mm単位で作ったCLIP用紙の大きさを、元のアプリと同じように読みます。", "2本指の拡大や移動で、先に触れた指が番号や尺、枠を動かしません。Windowsのタッチ画面でも2本指で拡大できます。", "テキストボックスは文字を大きくすると一緒に広がり、決めた幅を保ち、1回のクリックで開きます。", "出力ファイル名を毎回いまのカットに合わせて付けます。出力画面で「内蔵の様式」をオフにしても、作業中のシートは変わりません。", "作業を開くとき、ファイルにない値が前の作業の内容で埋まることがなくなりました。"]],
         ["ver1094", "XDTS読み込みの案内", ["XDTSを読み込む前の確認に、消える項目と残る項目を正しく表示します。"]],
         ["ver1093", "CLIPの兼用カット", ["CLIPのタイムライン名がすべてカット番号なら、兼用カットの一覧としてカット番号欄に入ります。タイムラインごとに段階ができ、それぞれのカットに丸が付きます。","兼用カットの一覧は全段階で共通で、丸は段階ごとに別です。","別のカットを読み込むと、前の兼用カットの一覧は消えます。","「新規シート」で段階も空の1つだけになります。元に戻すと、ほかの段階も戻ります。"]],
@@ -3537,6 +3535,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1096", "카메라 메모·FI/FO·끌기 개선", ["카메라 줄에서 만들어진 메모는 그 줄이 있는 단계에서만 보입니다. 단계를 복제하면 메모도 함께 복사합니다. 직접 쓴 메모는 지금처럼 모든 단계에 보입니다.", "FI·FO와 불투명도 변화를 시작과 끝의 %에 맞춘 삼각형으로 그리고, 옆에 이름이나 %를 적습니다. 고르기 칸에서 모양을 바꿔도 이름이 남습니다.", "양 끝 이름이 같은 FI·FO가 FIX로 바뀌지 않습니다. 1과 2, 100%와 200% 같은 이름 사이의 지시에도 곡선과 이름이 나옵니다.", "셀 번호와 대사를 시트의 단을 넘어 끌 수 있습니다. 차 있는 칸이나 시트 밖에 놓으면 원래 자리로 돌아갑니다.", "번호를 고쳐도 △가 남습니다. 칸이나 명령에 ×·○를 치면 빈 셀과 동화점으로 읽습니다.", "CSV를 불러올 때도 CLIP·TVPaint와 같은 기준으로 처음 레이어를 고릅니다. 수정본 셀만 있는 파일은 모두 켠 채로 엽니다. 불러오기 창에서 끌어 바꾼 셀 순서가 시트에 그대로 들어갑니다.", "작업을 열어도 화면 언어가 바뀌지 않습니다. 추가한 작업은 폴더를 다시 읽어도 목록에 남습니다.", "컷 폴더 안의 시트 그림을 셀로 세지 않습니다. 겸용 CLIP의 타임라인 이름에서도 컷 번호 앞의 C를 뗍니다.", "길이를 줄여 쪽이 줄고 메모가 가려지면 몇 쪽의 메모인지 알려 줍니다."]],
         ["ver1095", "전체 점검: 불러오기·시트 편집·용지·출력", ["CSV·XDTS·CLIP·TVPaint를 불러올 때 빈칸, 제목 줄, 숨긴 레이어 때문에 그림과 대사가 밀리거나 빠지던 것을 고쳤습니다. 카메라·대사·BG 열도 이름으로 더 정확히 구분합니다.", "시트를 다시 불러와도 앞에 불러온 대사와 카메라가 겹쳐 남지 않습니다. 직접 고친 줄은 남습니다.", "칸을 Esc로 취소하거나 번호를 새로 써도 뒤의 ×·동화점·△·빈칸이 그대로 남습니다. 쓰던 중에 다음 칸을 한 번만 눌러도 열립니다.", "동화란을 채우면 셀이 9개 이상이어도 모든 셀에 칸이 생깁니다. 동화 번호는 앞뒤 그림이 같은 동화끼리만 다시 씁니다. 이미 채운 동화란은 다시 채우면 바뀝니다.", "셋 이상 이어진 카메라 지시가 시트와 고르기 칸에 같은 표시로 나옵니다. 길이가 정확히 6초나 12초인 컷에서도 카메라 지시의 이름이 나옵니다. 옮긴 카메라 메모는 다시 반영해도 그 자리에 남습니다.", "위치 편집에서 대사 칸과 카메라 칸도 옮길 수 있고, 끈 칸만 움직입니다.", "옆으로 누운 스캔과 담당자 칸이 없는 용지를 더 정확히 자동 정렬하고, 실패하면 알려 줍니다. 용지를 읽는 중에 시트 파일을 놓거나 새 시트를 눌러도 용지가 끝까지 들어옵니다.", "PSD 용지의 숨긴 폴더·마스크·클리핑과 mm 단위로 만든 CLIP 용지의 크기를 원본 앱과 같게 읽습니다.", "두 손가락으로 확대하거나 옮길 때 먼저 닿은 손가락이 번호나 길이, 칸을 바꾸지 않습니다. Windows 터치 화면에서도 두 손가락으로 확대할 수 있습니다.", "텍스트 박스는 글자를 키우면 함께 커지고, 정한 폭을 지키며, 한 번 눌러 열립니다.", "출력 파일 이름을 매번 지금 컷에 맞게 짓습니다. 출력 창에서 「내장 양식」을 꺼도 작업 중인 시트는 그대로입니다.", "작업을 열 때 파일에 없는 값이 앞 작업의 내용으로 채워지지 않습니다."]],
         ["ver1094", "XDTS 불러오기 안내", ["XDTS를 불러오기 전 확인 창에 지워지는 항목과 남는 항목을 정확히 표시합니다."]],
         ["ver1093", "CLIP의 겸용 컷", ["CLIP의 타임라인 이름이 모두 컷 번호이면 겸용 컷 목록으로 컷 번호 칸에 들어갑니다. 타임라인마다 단계가 생기고 제 컷에 동그라미가 붙습니다.","겸용 컷 목록은 모든 단계에서 같고, 동그라미는 단계마다 따로입니다.","다른 컷을 불러오면 앞의 겸용 컷 목록이 지워집니다.","「새 시트」를 누르면 단계도 빈 것 하나만 남습니다. 실행취소하면 다른 단계도 돌아옵니다."]],
@@ -3750,6 +3749,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1096", "镜头备注、FI/FO 与拖动的改进", ["由镜头行生成的备注只显示在该行所在的阶段。复制阶段时备注也会一起复制。自己写的备注仍显示在所有阶段。", "FI、FO 和不透明度变化会按开始和结束的百分比画成三角形，旁边写上名称或百分比。在选择栏中更改形状时，名称会保留。", "两端名称相同的 FI、FO 不再变成 FIX。1 与 2、100% 与 200% 等名称之间的指示也会显示曲线和名称。", "可以跨越摄影表的左右段拖动赛璐珞编号和台词。放在已有内容的格子或摄影表之外时，会回到原处。", "修改编号时会保留 △。在格子或命令中输入 ×、○ 时，会读作空格和中割点。", "导入 CSV 时，最初选择图层的规则与 CLIP、TVPaint 相同。只有修正稿的文件会全部开启。在导入窗口中拖动的赛璐珞顺序会直接用于摄影表。", "打开作品时不再改变显示语言。添加的作品在重新读取文件夹后仍留在列表中。", "镜头文件夹中的摄影表图片不再算作赛璐珞。兼用 CLIP 的时间轴名称也会去掉镜头编号前的 C。", "缩短时长使页数减少、备注被隐藏时，会提示是第几页的备注。"]],
         ["ver1095", "全面检查：导入、摄影表编辑、纸张与输出", ["导入 CSV、XDTS、CLIP 和 TVPaint 时，不再因为空格、标题行或隐藏图层而使画稿和台词错位或丢失。镜头、台词和 BG 列也能更准确地按名称识别。", "重新导入摄影表时，之前导入的台词和镜头不会再重叠残留。自己修改过的行会保留。", "用 Esc 取消格子或改写编号后，后面的 ×、中割点、△ 和空格都会保留。输入时只需点击一次即可打开下一格。", "填充动画栏时，即使有 9 个以上的赛璐珞，每个都会有自己的栏。只有前后画稿相同的动画才会重复使用编号。已填充的动画栏重新填充后会更新。", "三个以上相连的镜头指示在摄影表和选择栏中显示相同的标记。正好 6 秒或 12 秒的镜头也会显示镜头指示名称。移动过的镜头备注在重新写入后仍留在原处。", "调整位置时也可以移动台词栏和镜头栏，并且只移动所拖动的框。", "横放的扫描件和没有负责人栏的纸张能更准确地自动对齐，失败时会提示。读取纸张时即使拖入摄影表文件或点击「新建摄影表」，纸张也会读取完成。", "PSD 纸张的隐藏文件夹、蒙版、剪贴，以及以毫米为单位制作的 CLIP 纸张大小，现在与原应用一致。", "双指缩放或移动时，先接触的手指不会再改动编号、长度或框。Windows 触摸屏也可以双指缩放。", "文本框会随文字放大而变大，保持设定的宽度，并且单击即可打开。", "输出文件名每次都会按当前镜头生成。在输出窗口关闭「内置版式」时，正在编辑的摄影表不会改变。", "打开作品时，文件中没有的值不会再用上一个作品的内容填充。"]],
         ["ver1094", "XDTS 导入提示", ["导入 XDTS 前的确认窗口会准确列出将清除和保留的内容。"]],
         ["ver1093", "CLIP 的兼用镜头", ["CLIP 的时间轴名称全部是镜头编号时，会作为兼用镜头列表填入镜头编号栏。每条时间轴成为一个阶段，并圈出各自的镜头。","兼用镜头列表在所有阶段中相同，圆圈则按阶段分开。","读取其他镜头时，会清除之前的兼用镜头列表。","点击“新建摄影表”后，只保留一个空阶段。撤销后，其他阶段也会恢复。"]],
@@ -4978,10 +4978,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         showPsdMemo:'Show separated PSD memo',
         cellColumns:'Key drawing columns',
         inbetweenColumns:"Drawing columns",
-        inbetweenColumnsHint:'0 = Same as key drawing columns / -1 = One fewer',
-        psdMeta:function(memoCount){ return memoCount ? 'PSD paper loaded; separated memo layers: ' + memoCount : 'PSD layers composited to one raster paper layer'; },
-        clipMeta:function(w, h){ return 'CLIP full-size composite ' + w + '×' + h + ' rasterized to ' + PAGE_W + '×' + PAGE_H; },
-        rasterMeta:function(w, h){ return w + '×' + h + ' rasterized to ' + PAGE_W + '×' + PAGE_H; }
+        inbetweenColumnsHint:'0 = Same as key drawing columns / -1 = One fewer'
       },
       ja: {
         noPaper:'未選択',
@@ -5003,10 +5000,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         showPsdMemo:'分離したPSDメモを表示',
         cellColumns:'原画の欄数',
         inbetweenColumns:'動画の欄数',
-        inbetweenColumnsHint:'0 = 原画の欄数と同じ / -1 = 原画の欄数 − 1',
-        psdMeta:function(memoCount){ return memoCount ? 'PSD用紙を読込。分離メモレイヤー: ' + memoCount : 'PSDレイヤーを1枚の用紙ラスターレイヤーに合成'; },
-        clipMeta:function(w, h){ return 'CLIPの原寸合成画像 ' + w + '×' + h + ' を ' + PAGE_W + '×' + PAGE_H + ' にラスタライズ'; },
-        rasterMeta:function(w, h){ return w + '×' + h + ' を ' + PAGE_W + '×' + PAGE_H + ' にラスタライズ'; }
+        inbetweenColumnsHint:'0 = 原画の欄数と同じ / -1 = 原画の欄数 − 1'
       },
       ko: {
         noPaper:'미선택',
@@ -5028,10 +5022,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         showPsdMemo:'분리된 PSD 메모 표시',
         cellColumns:'원화 칸 수',
         inbetweenColumns:'동화 칸 수',
-        inbetweenColumnsHint:'0 = 원화 칸 수와 같음 / -1 = 원화 칸 수 − 1',
-        psdMeta:function(memoCount){ return memoCount ? 'PSD 용지 로드. 분리된 메모 레이어: ' + memoCount : 'PSD 레이어를 한 장의 용지 래스터 레이어로 합성'; },
-        clipMeta:function(w, h){ return 'CLIP 원본 크기 합성 이미지 ' + w + '×' + h + '를 ' + PAGE_W + '×' + PAGE_H + '로 래스터화'; },
-        rasterMeta:function(w, h){ return w + '×' + h + '를 ' + PAGE_W + '×' + PAGE_H + '로 래스터화'; }
+        inbetweenColumnsHint:'0 = 원화 칸 수와 같음 / -1 = 원화 칸 수 − 1'
       },
       zh: {
         noPaper:'未选择',
@@ -5053,10 +5044,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         showPsdMemo:'显示分离的 PSD 备注',
         cellColumns:'原画列数',
         inbetweenColumns:'动画列数',
-        inbetweenColumnsHint:'0 = 与原画列数相同 / -1 = 原画列数 − 1',
-        psdMeta:function(memoCount){ return memoCount ? 'PSD 纸张已载入；分离备注图层: ' + memoCount : 'PSD 图层已合成为单张纸张栅格层'; },
-        clipMeta:function(w, h){ return 'CLIP 原尺寸合成图像 ' + w + '×' + h + ' 已栅格化为 ' + PAGE_W + '×' + PAGE_H; },
-        rasterMeta:function(w, h){ return w + '×' + h + ' 已栅格化为 ' + PAGE_W + '×' + PAGE_H; }
+        inbetweenColumnsHint:'0 = 与原画列数相同 / -1 = 原画列数 − 1'
       }
     };
 
@@ -5178,7 +5166,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     function setPaperImageSourceSize(width, height) {
       state.paperImageSourceWidth = width;
       state.paperImageSourceHeight = height;
-      state.paperImagePixelInfo = width && height ? width + '×' + height : '';
       updatePaperImageStatus();
     }
 
@@ -5846,16 +5833,13 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return { lines, lineIndex, namePart:line.slice(0, colon + 1), tokens:text ? text.split(/\s+/) : [] };
     }
 
-    function writeCommandFrameEdit(info, entry, frame, trimFillers) {
-      clearCellFrameTransientOverrides(entry, frame);
-      writeCommandLineInfo(info, trimFillers);
-    }
-
     function updateCommandFrameTokenByEntry(entry, frame, nextLabel, trimFillers = false) {
       const info = getCommandLineInfoForEntry(entry, true);
       if (!info) return;
-      setCommandLabelAtFrame(info.tokens, Math.max(0, Number(frame || 1) - 1), nextLabel);
-      writeCommandFrameEdit(info, entry, frame, trimFillers);
+      const index = Math.max(0, Number(frame || 1) - 1), renumbered = isCommandLabelToken(info.tokens[index]);
+      setCommandLabelAtFrame(info.tokens, index, nextLabel);
+      if (!renumbered || !isCommandLabelToken(info.tokens[index])) clearCellFrameTransientOverrides(entry, frame);
+      writeCommandLineInfo(info, trimFillers);
     }
 
     function setCommandRawTokenByEntry(entry, frame, rawToken) {
@@ -5864,7 +5848,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const index = Math.max(0, Number(frame || 1) - 1);
       while (info.tokens.length <= index) info.tokens.push('n');
       info.tokens[index] = String(rawToken || '_');
-      writeCommandFrameEdit(info, entry, frame, true);
+      clearCellFrameTransientOverrides(entry, frame);
+      writeCommandLineInfo(info);
       return true;
     }
 
@@ -5906,8 +5891,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       if (selector) selector.value = lang;
     }
 
-    function updateLanguage(options) {
-      const shouldRender = !(options && options.render === false);
+    function updateLanguage() {
       const selector = document.getElementById('languageSelect');
       state.lang = normalizeLanguageCode(selector ? selector.value : state.lang);
       if (selector && selector.value !== state.lang) selector.value = state.lang;
@@ -5931,7 +5915,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         }));
       });
       updatePreviewMetaText();
-      if (shouldRender) render();
+      render();
     }
 
     function cloneRect(rect) {
@@ -11510,7 +11494,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       hit.setAttribute('data-inline-editable', 'shift-only');
       setSvgHint(hit, getUiText(options.onClick ? 'editMarkMove' : 'editMove'));
       if (options.onClick) attachContextAction(hit, options.onClick);
-      if (options.dragRange) attachCellLongPressDrag(hit, entry, absFrame, options.dragRange, options.dragOptions || {});
+      if (options.colIndex != null) attachCellLongPressDrag(hit, entry, absFrame, options.colIndex);
       hit.addEventListener('click', function(event){
         if (state.suppressNextClick) return;
         if (event.shiftKey) {
@@ -11572,9 +11556,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     function normalizeCameraDirectiveCompletion(value) {
       const marker = normalizeCameraMarkerToken(value);
       if (marker) return marker;
-      const shapeInfo = getCameraSpecialShapeTokenInfo(value);
-      if (shapeInfo && shapeInfo.label) return shapeInfo.label;
-      return '';
+      return timesheetCameraShapeKind(value);
     }
 
     function getCameraPreviewStyleForLineIndex(lineIndex) {
@@ -11713,20 +11695,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       });
     }
 
-    function isCameraTargetShapeDirective(value) {
-      return CAMERA_TARGET_SHAPE_DIRECTIVE_SET.has(normalizeCameraDirectiveCompletion(value));
-    }
-
-    function getCameraLineShapeLabel(seg) {
-      return getWithinCutOlInfo(seg) ? 'OL' : (getCameraSpecialShapeInfo(seg) || {}).label || '';
-    }
-
-    function clearCameraLineShape(seg) {
-      const plain = function(value){ return getCameraSpecialShapeTokenInfo(value) ? '' : value; };
-      const label = plain(seg.label), overlap = getWithinCutOlInfo(Object.assign({}, seg, { label:label }));
-      return { label:label, text:overlap ? overlap.cel : plain(seg.text), endLabel:plain(seg.endLabel) };
-    }
-
     function autoGrowCameraTextarea(textarea) {
       if (!textarea) return;
       textarea.style.height = 'auto';
@@ -11745,7 +11713,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         option.textContent = optionValue;
         select.appendChild(option);
       });
-      select.value = getCameraLineShapeLabel(seg) || getCameraMarkerStyle(seg);
+      select.value = timesheetCameraShape(seg)?.kind || getCameraMarkerStyle(seg);
       select.addEventListener('change', function(){
         applyCameraDirectiveCompletion(select.value, seg.lineIndex);
       });
@@ -11786,19 +11754,13 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const seg = getManualBlockParsedLine('camera', lineIndex);
       if (!seg) return;
       const textarea = getManualTextarea('camera');
-      const shape = isCameraTargetShapeDirective(directive), hadShape = !!getCameraLineShapeLabel(seg);
-      if (shape || hadShape) {
-        const next = clearCameraLineShape(seg);
-        if (shape) {
-          next.text = hadShape && next.text || (next.label ? next.label + 'セル' : next.text || 'Aセル');
-          next.label = directive;
-          if (!hadShape) next.endLabel = '';
-        }
-        updateManualBlockLine('camera', lineIndex, next);
+      const kind = timesheetCameraShapeKind(directive);
+      if (kind || timesheetCameraShape(seg)) {
+        updateManualBlockLine('camera', lineIndex, writeTimesheetCameraShape(seg, kind));
         const caret = splitTextLines(textarea.value).slice(0, lineIndex + 1).join('\n').length;
         textarea.setSelectionRange(caret, caret);
       }
-      setCameraPreviewStyleForLineIndex(lineIndex, shape ? '' : directive);
+      setCameraPreviewStyleForLineIndex(lineIndex, kind ? '' : directive);
       textarea.focus();
       requestCommandInputRender({ delay:0 });
     }
@@ -12031,8 +11993,36 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       }).join('\n');
     }
 
+    function typedCommandToken(token) {
+      if (/^[a-z컷-]$/i.test(token)) return token;
+      return isCsvCrossValue(token) ? 'x' : isCsvDotValue(token) ? 'dot' : token;
+    }
+
+    let typedCommand = null;
+
+    function commitTypedCommand() {
+      const typed = typedCommand;
+      typedCommand = null;
+      if (!typed || typed.text !== typed.node.value) return;
+      const before = splitTextLines(typed.base), lines = splitTextLines(typed.text);
+      const sourceOf = matchEditedLines(before, lines, LINKED_EDITS.timelineCommandInput.nameOf);
+      const bodyOf = function(line){ return line.slice(line.indexOf(':') + 1); };
+      const text = lines.map(function(line, lineIndex){
+        const body = bodyOf(line);
+        if (body === line || ['dialog','camera'].includes(splitTextCommandRoleSuffix(line).role)) return line;
+        const olds = sourceOf[lineIndex] < 0 ? [] : bodyOf(before[sourceOf[lineIndex]]).match(/\S+/g) || [];
+        const tokenSource = matchEditedLines(olds, body.match(/\S+/g) || []);
+        return line.slice(0, line.length - body.length) + body.replace(/\S+/g, function(token){
+          return olds[tokenSource.shift()] === token ? token : typedCommandToken(token);
+        });
+      }).join('\n');
+      if (text === typed.text) return;
+      typed.node.value = text;
+      typed.node.dispatchEvent(new Event('input', { bubbles:true }));
+    }
+
     function setCommandLabelAtFrame(tokens, idx, nextLabel) {
-      const token = sanitizeCommandToken(nextLabel);
+      const token = typedCommandToken(sanitizeCommandToken(nextLabel));
       if (!token && idx >= tokens.length) return;
       ensureTokenLength(tokens, idx + 1)[idx] = token || 'n';
       if (!token) trimTrailingCommandFillers(tokens);
@@ -12290,17 +12280,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       if (aParsed) return -1;
       if (bParsed) return 1;
       return String(aName || '').localeCompare(String(bName || ''), 'en', { sensitivity:'base', numeric:true });
-    }
-
-    function shouldFilterTvpaintLayer(layerName) {
-      const raw = normalizeCsvCellValue(layerName);
-      const plain = raw.replace(/^\[(.*)\]$/, '$1').trim();
-      if (!plain) return true;
-      if (/^Anim_\d+$/i.test(plain)) return true;
-      if (/^(TAP|BG|MEMO|CAM)(?:$|_)/i.test(plain)) return true;
-      if (/_n$/i.test(plain)) return true;
-      if (/^\[?BG\]?$/i.test(raw)) return true;
-      return false;
     }
 
     function extractTvpaintFrameNumber(value) {
@@ -12878,7 +12857,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return true;
     }
 
-    function getSerifuWavyMoveGroup(tokens, frame) {
+    function getCellMoveGroup(tokens, frame) {
       const list = Array.isArray(tokens) ? tokens : [];
       const idx = Math.max(0, Math.round(Number(frame || 1)) - 1);
       function isMouthEndpointAt(index) {
@@ -12893,7 +12872,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       if (isMouthEndpointAt(idx) && isWavyAt(idx + 1) && isMouthEndpointAt(idx + 2)) startIdx = idx;
       else if (isWavyAt(idx) && isMouthEndpointAt(idx - 1) && isMouthEndpointAt(idx + 1)) startIdx = idx - 1;
       else if (isMouthEndpointAt(idx) && isWavyAt(idx - 1) && isMouthEndpointAt(idx - 2)) startIdx = idx - 2;
-      if (startIdx < 0) return null;
+      if (startIdx < 0) return { startFrame:idx + 1, endFrame:idx + 1, offset:0, tokens:[String(list[idx] || '')] };
       return {
         startFrame:startIdx + 1,
         endFrame:startIdx + 3,
@@ -12911,22 +12890,14 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return String(token).trim();
     }
 
-    function isAvailableCellMoveTarget(tokens, candidateFrame, fromFrame, group, minFrame, maxFrame) {
-      const low = Math.max(1, Math.round(Number(minFrame || 1)));
-      const high = Math.max(low, Math.round(Number(maxFrame || Math.max((tokens || []).length, fromFrame, candidateFrame))));
-      if (!group) {
-        if (candidateFrame < low || candidateFrame > high) return false;
-        if (candidateFrame === fromFrame) return true;
-        return !isOccupiedCommandToken(tokens[candidateFrame - 1]);
+    function resolveCellMoveFrame(tokens, fromFrame, toFrame) {
+      const group = getCellMoveGroup(tokens, fromFrame), model = getSyncedRenderModel();
+      const start = toFrame - group.offset, end = start + group.tokens.length - 1;
+      if (start < 1 || end > model.totalPages * model.layout.pageFrames) return fromFrame;
+      for (let frame = start; frame <= end; frame++) {
+        if ((frame < group.startFrame || frame > group.endFrame) && isOccupiedCommandToken(tokens[frame - 1])) return fromFrame;
       }
-      const targetStart = candidateFrame - group.offset;
-      const targetEnd = targetStart + group.tokens.length - 1;
-      if (targetStart < low || targetEnd > high) return false;
-      for (let frame = targetStart; frame <= targetEnd; frame++) {
-        if (frame >= group.startFrame && frame <= group.endFrame) continue;
-        if (isOccupiedCommandToken(tokens[frame - 1])) return false;
-      }
-      return true;
+      return toFrame;
     }
 
     function writeCommandLineInfo(info, trimFillers = true) {
@@ -12936,28 +12907,13 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       else setCommandTextValue(info.lines.join('\n'));
     }
 
-    function findAvailableCellMoveFrame(tokens, requestedFrame, fromFrame, minFrame, maxFrame) {
-      const requested = Math.round(Number(requestedFrame || fromFrame));
-      const direction = requested >= fromFrame ? 1 : -1;
-      const low = Math.max(1, Math.round(Number(minFrame || 1)));
-      const high = Math.max(low, Math.round(Number(maxFrame || Math.max(tokens.length, fromFrame, requestedFrame))));
-      const group = getSerifuWavyMoveGroup(tokens, fromFrame);
-      const nearest = Math.max(low, Math.min(high, requested));
-      for (const step of [direction, -direction]) {
-        for (let candidate = nearest; candidate >= low && candidate <= high; candidate += step) {
-          if (candidate === fromFrame || isAvailableCellMoveTarget(tokens, candidate, fromFrame, group, low, high)) return candidate;
-        }
-      }
-      return fromFrame;
-    }
-
-    function moveCommandCellToken(entry, fromFrame, requestedFrame, minFrame, maxFrame) {
+    function moveCommandCellToken(entry, fromFrame, requestedFrame) {
       const info = getCommandLineInfoForEntry(entry, true);
       if (!info) return;
       const from = Math.max(1, Math.round(Number(fromFrame || 1)));
-      const target = findAvailableCellMoveFrame(info.tokens, requestedFrame, from, minFrame, maxFrame);
+      const target = resolveCellMoveFrame(info.tokens, from, requestedFrame);
       if (target === from) return;
-      const group = getSerifuWavyMoveGroup(info.tokens, from) || { startFrame:from, endFrame:from, tokens:[info.tokens[from - 1]] };
+      const group = getCellMoveGroup(info.tokens, from);
       if (!isOccupiedCommandToken(group.tokens[0])) return;
       const shift = target - from;
       ensureTokenLength(info.tokens, group.endFrame + shift);
@@ -13128,27 +13084,27 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     function updateCellTokenDragPreview(drag, frame) {
       const old = document.getElementById('cellTokenDragPreview');
       if (old && old.parentNode) old.parentNode.removeChild(old);
-      if (!drag || !drag.previewBlock || drag.previewColIndex == null || !frame || currentSvgTarget !== svg) return;
-      const block = drag.previewBlock;
-      const colIndex = Math.max(0, Math.round(Number(drag.previewColIndex) || 0));
-      const bounds = getOutputCellBounds(block, colIndex);
-      const group = drag.group || null;
-      const startFrame = group ? Math.max(1, Math.round(Number(frame || 1)) - Math.max(0, Math.round(Number(group.offset) || 0))) : frame;
-      const length = group && Array.isArray(group.tokens) ? Math.max(1, group.tokens.length) : 1;
-      const y = getOutputRowTop(block, startFrame, 'cell');
-      const h = getOutputRowTop(block, startFrame + length, 'cell') - y;
+      if (currentSvgTarget !== svg) return;
+      const startFrame = frame - drag.group.offset, endFrame = startFrame + drag.group.tokens.length - 1;
       const g = el('g', { id:'cellTokenDragPreview', 'pointer-events':'none' });
-      g.appendChild(el('rect', {
-        x:bounds.x1 + 1,
-        y:y + 1,
-        width:Math.max(1, bounds.x2 - bounds.x1 - 2),
-        height:Math.max(1, h - 2),
-        fill:'rgba(31,111,235,.12)',
-        stroke:SHAKU_BLUE,
-        'stroke-width':3,
-        rx:3,
-        ry:3
-      }));
+      previewSelectionBlocks.forEach(function({ block }){
+        const from = Math.max(startFrame, block.start), to = Math.min(endFrame, block.end);
+        if (from > to) return;
+        const bounds = getOutputCellBounds(block, drag.colIndex);
+        const y = getOutputRowTop(block, from, 'cell');
+        const h = getOutputRowTop(block, to + 1, 'cell') - y;
+        g.appendChild(el('rect', {
+          x:bounds.x1 + 1,
+          y:y + 1,
+          width:Math.max(1, bounds.x2 - bounds.x1 - 2),
+          height:Math.max(1, h - 2),
+          fill:'rgba(31,111,235,.12)',
+          stroke:SHAKU_BLUE,
+          'stroke-width':3,
+          rx:3,
+          ry:3
+        }));
+      });
       svg.appendChild(g);
     }
 
@@ -13193,7 +13149,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       if (!drag.token) { cancelCellLongPressDrag(); return; }
       const info = getCommandLineInfoForEntry(drag.entry, false);
       drag.tokensSnapshot = info ? info.tokens.slice() : [];
-      drag.group = getSerifuWavyMoveGroup(drag.tokensSnapshot, drag.startFrame);
+      drag.group = getCellMoveGroup(drag.tokensSnapshot, drag.startFrame);
       drag.previewFrame = drag.startFrame;
       drag.active = true;
       suppressNextClickBriefly(300);
@@ -13201,7 +13157,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       updateCellTokenDragPreview(drag, drag.previewFrame);
     }
 
-    function beginCellLongPressDrag(event, entry, frame, range, options) {
+    function beginCellLongPressDrag(event, entry, frame, colIndex) {
       if (!entry || state.memoMode || state.positionMode || state.textMemoEditMode || state.textMemoEditor || state.shakuMode) return;
       if (event.shiftKey) return;
       if (event.button !== undefined && event.button !== 0) return;
@@ -13210,21 +13166,17 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         event.preventDefault();
         event.stopPropagation();
       }
-      const dragOptions = options || {};
       const drag = {
         pointerId:event.pointerId,
         entry:entry,
         startFrame:Math.max(1, Math.round(Number(frame || 1))),
-        minFrame:range && range.minFrame ? range.minFrame : 1,
-        maxFrame:range && range.maxFrame ? range.maxFrame : Math.max(1, getSyncedRenderModel().maxFrame || 1),
         startClientX:event.clientX,
         startClientY:event.clientY,
         active:false,
         token:null,
         tokensSnapshot:null,
         previewFrame:null,
-        previewBlock:dragOptions.block ? Object.assign({}, dragOptions.block) : null,
-        previewColIndex:dragOptions.colIndex,
+        colIndex:colIndex,
         sourceTarget:event.currentTarget || null
       };
       state.cellLongPressDrag = drag;
@@ -13245,10 +13197,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       }
       event.preventDefault();
       event.stopPropagation();
-      const targetFrame = getFrameFromPointerEvent(event);
-      if (!targetFrame) return;
       const previousFrame = drag.previewFrame;
-      drag.previewFrame = findAvailableCellMoveFrame(drag.tokensSnapshot, targetFrame, drag.startFrame, drag.minFrame, drag.maxFrame);
+      drag.previewFrame = resolveCellMoveFrame(drag.tokensSnapshot, drag.startFrame, getFrameFromPointerEvent(event) || drag.startFrame);
       if (drag.previewFrame !== previousFrame || !svg.querySelector('#cellTokenDragPreview')) updateCellTokenDragPreview(drag, drag.previewFrame);
       suppressNextClickBriefly(300);
     }
@@ -13262,7 +13212,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       }
       releaseDragCapture(drag);
       if (drag.active && drag.previewFrame !== drag.startFrame) {
-        moveCommandCellToken(drag.entry, drag.startFrame, drag.previewFrame, drag.minFrame, drag.maxFrame);
+        moveCommandCellToken(drag.entry, drag.startFrame, drag.previewFrame);
       }
       state.cellLongPressDrag = null;
       delete document.documentElement.dataset.drag;
@@ -13270,12 +13220,12 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       flushQueuedRender();
     }
 
-    function attachCellLongPressDrag(node, entry, frame, range, options) {
+    function attachCellLongPressDrag(node, entry, frame, colIndex) {
       if (!node || !entry) return;
       node.classList.add('cell-drag-hit');
       prepareTouchDragHit(node);
       node.addEventListener('pointerdown', function(event){
-        beginCellLongPressDrag(event, entry, frame, range, options || {});
+        beginCellLongPressDrag(event, entry, frame, colIndex);
       }, { passive:false });
     }
 
@@ -13434,8 +13384,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         entry:hit.entry,
         startFrame:hit.frame,
         currentFrame:hit.frame,
-        minFrame:hit.block.start,
-        maxFrame:hit.block.end,
         startClientX:event.clientX,
         startClientY:event.clientY,
         active:false,
@@ -13460,9 +13408,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       event.stopPropagation();
       const pointerFrame = getFrameFromPointerEvent(event);
       if (!pointerFrame) return;
-      const nextFrame = Math.max(drag.minFrame, Math.min(drag.maxFrame, normalizeSerifuFrame(pointerFrame)));
-      if (drag.currentFrame === nextFrame) return;
-      drag.currentFrame = nextFrame;
+      if (drag.currentFrame === pointerFrame) return;
+      drag.currentFrame = pointerFrame;
       state.serifuRangeSelection = makeSerifuRangeSelection(drag);
       requestPreviewOverlay('range');
       suppressNextClickBriefly(160);
@@ -14840,6 +14787,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return {
         element:section,
         value:function(){ return value; },
+        select:function(mode){ value = mode; paint(); },
         update:function(lists){
           const clean = lists.map(function(list){ return list.filter(Boolean); });
           const shown = clean.filter(cellPlacementMatters);
@@ -15025,6 +14973,72 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return seg.label || seg.endLabel ? [] : String(seg.text || '').split('\\n').map(s => s.trim()).filter(Boolean);
     }
 
+    const TIMESHEET_CAMERA_RED = '#cf2a2a';
+
+    function timesheetCameraShapeKind(value) {
+      const token = String(value || '').normalize('NFKC').replace(/[.\s_\-・/\\()\[\]【】]+/g, '').toUpperCase();
+      if (/^(FI|FADEINN?|フェードイン|フェイドイン)$/.test(token)) return 'FI';
+      if (/^(FO|FADEOUT|フェードアウト|フェイドアウト)$/.test(token)) return 'FO';
+      return /^(OL|OVERLAP|OVERLAPPU|オーバーラップ)$/.test(token) ? 'OL' : '';
+    }
+
+    function timesheetCameraShape(seg) {
+      const [label, text, endLabel] = [seg.label, seg.text, seg.endLabel].map(value => String(value ?? '').trim());
+      const percent = value => {
+        const found = /^(\d+(?:\.\d+)?)\s*%$/.exec(value.normalize('NFKC'));
+        return found && Math.min(100, Number(found[1]));
+      };
+      const shape = (kind, target, from, to, rest) => {
+        const [first, last] = kind === 'FI' ? [0, 100] : [100, 0];
+        const written = kind !== 'OL' && (percent(from) ?? percent(to)) !== null;
+        return { kind, target, from, to, name: kind === 'OL' ? 'O.L' : kind, percents: written,
+          levels: [percent(from) ?? first, percent(to) ?? last], ...rest };
+      };
+      const named = timesheetCameraShapeKind(label);
+      if (named === 'OL') return shape('OL', text, '', '', { field: 'label', partner: text && endLabel });
+      if (named) return shape(named, text, '', endLabel, { field: 'label' });
+      const [, subject, word] = /^(.*?)\s*(O\.?\s*L|(?<![A-Z\d.]|[+/&・、,→~-]\s*)F\.?\s*[IO]\.?|フェ[ーイ]ド(?:イン|アウト)|不透明度)$/i.exec(text.normalize('NFKC')) || [];
+      const chosen = timesheetCameraShapeKind(seg.previewStyle) || (word ? '' : timesheetCameraShapeKind(endLabel));
+      if (chosen) return shape(chosen, text, label, timesheetCameraShapeKind(endLabel) ? '' : endLabel, { field: 'text' });
+      if (word !== '不透明度') return word || timesheetCameraShapeKind(text)
+        ? shape(timesheetCameraShapeKind(word || text), subject || '', label, endLabel, { field: 'text' }) : null;
+      const start = percent(label), end = percent(endLabel);
+      return start === null || end === null || seg.previewStyle === '▲' ? null : shape(end < start ? 'FO' : 'FI', subject, label, endLabel, { field: 'text', name: word });
+    }
+
+    function writeTimesheetCameraShape(seg, kind) {
+      const plain = value => timesheetCameraShapeKind(value) ? '' : value;
+      const shape = timesheetCameraShape(seg), fromText = shape?.field === 'text' && shape.name !== '不透明度';
+      const text = fromText ? shape.target : seg.text;
+      if (shape?.field === 'label' && kind) return { label: kind, text, endLabel: seg.endLabel };
+      return { label: plain(seg.label), text: kind ? (text + ' ' + kind).trim() : text, endLabel: plain(seg.endLabel) };
+    }
+
+    function timesheetCameraRow(seg) {
+      const key = value => String(value ?? '').normalize('NFKC').trim().toUpperCase();
+      if (!key(seg.label) || key(seg.label) !== key(seg.endLabel) || timesheetCameraShape(seg)) return seg;
+      const text = key(seg.text);
+      const moves = /(?:(?<![A-Z])(?:T\.?\s*[UB]\.?|PAN|SL|SLIDE|FIX|ZOOM|FOLLOW)|回転|ズーム|スライド|パン|フォロー|フィックス|移動)$/;
+      return !text || moves.test(text) ? { ...seg, text: 'FIX' } : { ...seg, label: '', endLabel: '' };
+    }
+
+    function timesheetCircledLabel(value) {
+      const text = String(value ?? '').trim(), code = text.charCodeAt(0);
+      if (text.length !== 1) return text;
+      if (code >= 65 && code <= 90) return String.fromCharCode(0x24b6 + code - 65);
+      if (code >= 97 && code <= 122) return String.fromCharCode(0x24d0 + code - 97);
+      if (code >= 49 && code <= 57) return String.fromCharCode(0x2460 + code - 49);
+      return code === 48 ? '⓪' : text;
+    }
+
+    function timesheetCameraShapeMemo({ kind, target, from, to, name, percents, levels, field, partner }) {
+      if (kind === 'OL') return field === 'label' ? (target ? target + (partner ? ' ⋈ ' + partner : '') + ' ' : '') + 'O.L'
+        : (from && to ? from + ' ⋈ ' + to + ' ' : '') + target + 'O.L';
+      const ends = percents ? levels.map(value => value + '%').join('→')
+        : from || to ? timesheetCircledLabel(from) + '→' + timesheetCircledLabel(to) : '';
+      return [target, name === kind ? kind[0] + '.' + kind[1] : name, ends].filter(Boolean).join(' ');
+    }
+
     const TIMESHEET_CAMERA_FONT = 'Arial, "Yu Gothic", "Hiragino Sans", sans-serif';
 
     function measureTimesheetCameraText(ctx, text, size, weight = 600) {
@@ -15147,13 +15161,14 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         if (d) emit('path', { d, fill: 'none', stroke: '#111', 'stroke-width': 1, 'stroke-linecap': 'round' });
         label(value, laneX + bend, mid, 16, 'middle', '#111', edit);
       }
-      function endpoint(laneX, mid, value, annotation, rowH, hasTick = true) {
+      function endpoint(laneX, mid, value, annotation, rowH, hasTick = true, beside = null) {
         const base = Math.min(10, rowH * 0.4);
         const scale = Math.min(1, Math.max(0.4, gap / (base * 2 + 6)));
         const r = base * scale;
         const single = Array.from(value).length === 1;
         const clearance = single ? r : Math.max(r, measure(value, endpointTextSize(11) * scale).advance / 2 + 2);
-        const cx = clamp(timesheetCameraKeyX(laneX, gap), x + r + 2, right - r - 2);
+        const outside = beside === null ? Infinity : beside + clearance + 3;
+        const cx = clamp(outside + clearance < laneX + gap - 8 ? outside : timesheetCameraKeyX(laneX, gap), x + r + 2, right - r - 2);
         const tip = Math.max(x + 3, cx - clearance);
         const tail = Math.max(x + 1, Math.min(laneX - 8, tip - 3));
         if (hasTick) stroke(tail, mid, tip, mid, TIMESHEET_MARK_STROKE);
@@ -15167,19 +15182,33 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
         stroke(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), sw);
       }
-      function shape(kind, lane, top, height) {
+      function shape({ kind, name, target, from, to, field, partner, levels }, lane, top, height, edit = () => undefined) {
         const laneW = width / Math.max(3, count);
         const w = Math.min(Math.max(8, width - 8), Math.max(18, Math.min(width - 10, laneW * 0.82) * (2 / 3)));
         const x1 = clamp(rail(lane) - w / 2, x + 4, right - 4 - w), x2 = x1 + w, cx = (x1 + x2) / 2;
         const y1 = top + 2, y2 = top + Math.max(4, height - 2), midY = (y1 + y2) / 2;
-        if (y2 <= y1 + 2) return null;
-        if (kind === 'fi') polygon([[cx, y1], [x2, y2], [x1, y2]]);
-        if (kind === 'fo') polygon([[x1, y1], [x2, y1], [cx, y2]]);
-        if (kind === 'ol') {
+        if (y2 <= y1 + 2) return;
+        const side = clamp(kind !== 'OL' && (from || to) && y2 - y1 < 76 ? x2 + 36 : x2 - 10, x + 4, right - 4), red = TIMESHEET_CAMERA_RED;
+        if (kind !== 'OL') {
+          const [first, last] = levels.map(level => w * level / 200);
+          polygon([[cx - first, y1], [cx + first, y1], [cx + last, y2], [cx - last, y2]]);
+        } else {
           polygon([[x1, y1], [x2, y1], [cx, midY]]);
           polygon([[cx, midY], [x2, y2], [x1, y2]]);
         }
-        return { x1, x2, cx, y1, y2, midY };
+        if (kind === 'OL' && field === 'text') {
+          label(from, cx, y1 + 11, 14, 'middle', '#111', edit('label'), false);
+          label(target + name, side, midY, 13, 'start', '#111', edit('text'), false);
+          label(to, cx, y2 - 11, 14, 'middle', '#111', edit('endLabel'), false);
+        } else if (partner) {
+          label(target, side, y1 + 11, 14, 'start', red, edit('text'), false);
+          label(name, side, midY, 14, 'start', red, undefined, false);
+          label(partner, side, y2 - 11, 14, 'start', red, edit('endLabel'), false);
+        } else if (target) {
+          label(target, side, midY - 7.5, 15, 'start', red, edit('text'), false);
+          label(name, side, midY + 7.5, 15, 'start', red, edit(field), false);
+        }
+        return x2;
       }
       function multiline(seg, lines, edit) {
         const from = Math.max(first, seg.from), to = Math.min(last, seg.to);
@@ -15533,22 +15562,16 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       }
     }
 
-    function getCameraSegmentDisplayText(seg) {
-      return isCameraFixedHoldSegment(seg) ? 'FIX' : String(seg && seg.text || '');
-    }
-
     function isCameraFrameLabelledSegment(seg) {
       if (!seg) return false;
-      const startsWithDigit = function(v){ return /^\d/.test(String(v == null ? '' : v).trim()); };
-      return startsWithDigit(seg.label) || startsWithDigit(seg.endLabel);
+      return [seg.label, seg.endLabel].some(function(v){ return /^-?\d+\s*k/i.test(String(v == null ? '' : v).normalize('NFKC').trim()); });
     }
 
     function getCameraMarkerStyle(seg) {
-      if (getCameraSpecialShapeInfo(seg)) return '';
-      return seg.grouped || seg.previewStyle === '-' ? '-' : '▲';
+      return timesheetCameraShape(seg) || seg.grouped || seg.previewStyle === '-' ? '-' : '▲';
     }
 
-    function drawCameraMarkerEndpoint(paint, guideX, rowTop, rowH, markerStyle, edge, labelValue, annotation, nameEdit) {
+    function drawCameraMarkerEndpoint(paint, guideX, rowTop, rowH, markerStyle, edge, labelValue, annotation, nameEdit, beside) {
       const y = rowTop + rowH / 2;
       const value = String(labelValue == null ? '' : labelValue).trim();
       if (markerStyle === '▲') {
@@ -15560,7 +15583,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         if (markerStyle === '-') paint.guide(guideX - 8, y, guideX + 10, y, TIMESHEET_MARK_STROKE);
         return null;
       }
-      const placement = paint.endpoint(guideX, y, value, annotation, rowH, markerStyle === '-');
+      const placement = paint.endpoint(guideX, y, value, annotation, rowH, markerStyle === '-' && beside === undefined, beside);
       return nameEdit ? makeCameraEndpointNameHit(placement, y, rowH, nameEdit) : null;
     }
 
@@ -15607,113 +15630,13 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     function drawCameraRangeCurve(paint, guideX, guideTop, guideBottom, rowH, seg, from, to, editConfig, shootingGrid) {
       if (guideBottom <= guideTop) return;
       if (isCameraFrameLabelledSegment(seg)) return;
-      const displayText = shootingGrid?.scaleLabels.has(seg.label) ? '' : getCameraSegmentDisplayText(seg);
+      const displayText = shootingGrid?.scaleLabels.has(seg.label) ? '' : timesheetCameraRow(seg).text;
       const hasText = !!String(displayText || '').trim();
       const globalMid = Math.floor((seg.from + seg.to) / 2);
       const midInThisBlock = hasText && globalMid >= from && globalMid <= to;
       paint.bow(guideX, guideTop + rowH / 2, guideBottom - rowH / 2, rowH,
                     midInThisBlock ? String(displayText || '') : '', editConfig);
     }
-
-    function normalizeCameraShapeToken(value) {
-      return String(value || '')
-        .normalize('NFKC')
-        .replace(/[.\s_\-・/\\()（）\[\]【】]+/g, '')
-        .toUpperCase();
-    }
-
-    function getCameraSpecialShapeTokenInfo(value) {
-      const token = normalizeCameraShapeToken(value);
-      if (!token) return null;
-      if (/^(FI|FADEIN|FADEINN|フェードイン|フェイドイン)$/.test(token)) return { shape:'fi', label:'FI' };
-      if (/^(FO|FADEOUT|フェードアウト|フェイドアウト)$/.test(token)) return { shape:'fo', label:'FO' };
-      if (/^(OL|OVERLAP|OVERLAPPU|オーバーラップ)$/.test(token)) return { shape:'ol', label:'OL' };
-      return null;
-    }
-
-    function getCameraSpecialShapeInfo(seg) {
-      const previewShapeInfo = getCameraSpecialShapeTokenInfo(seg && seg.previewStyle);
-      if (previewShapeInfo) return Object.assign({ field:'preview' }, previewShapeInfo);
-      const candidates = [
-        { field:'label', value:seg && seg.label },
-        { field:'text', value:seg && seg.text },
-        { field:'endLabel', value:seg && seg.endLabel }
-      ];
-      for (let i = 0; i < candidates.length; i++) {
-        const info = getCameraSpecialShapeTokenInfo(candidates[i].value);
-        if (info) return Object.assign({ field:candidates[i].field }, info);
-      }
-      return null;
-    }
-
-    function isCameraTargetShapeSegment(seg, shapeInfo) {
-      const info = shapeInfo || getCameraSpecialShapeInfo(seg);
-      return !!(info && (info.field === 'label' || info.field === 'preview') && String(seg && seg.text || '').trim());
-    }
-
-    function drawCameraTargetShapeText(paint, areaX, areaW, shapeLayout, seg, shapeInfo) {
-      const text = (x, y, value, size, edit) => paint.label(value, x, y, size, 'start', RED, edit, false);
-      if (!shapeLayout || !isCameraTargetShapeSegment(seg, shapeInfo)) return;
-      const targetText = String(seg && seg.text || '').trim();
-      const shapeLabel = String(shapeInfo && shapeInfo.label || '').trim();
-      if (!targetText || !shapeLabel) return;
-      const textX = Math.min(areaX + areaW - 4, Math.max(areaX + 4, shapeLayout.x2 - 10));
-      const endLabel = String(seg && seg.endLabel || '').trim();
-      if (shapeLabel === 'OL' && endLabel) {
-        text(textX, shapeLayout.y1 + 11, targetText, 14, {
-          get:function(){ return seg.text || ''; },
-          set:function(v){ updateManualBlockField('camera', seg.id, 'text', v); }
-        });
-        text(textX, shapeLayout.midY, 'O.L', 14);
-        text(textX, shapeLayout.y2 - 11, endLabel, 14, {
-          get:function(){ return seg.endLabel || ''; },
-          set:function(v){ updateManualBlockField('camera', seg.id, 'endLabel', v); }
-        });
-        return;
-      }
-      const lineGap = 15;
-      const textY = shapeLayout.midY;
-      text(textX, textY - lineGap / 2, targetText, 15, {
-        get:function(){ return seg.text || ''; },
-        set:function(v){ updateManualBlockField('camera', seg.id, 'text', v); }
-      });
-      text(textX, textY + lineGap / 2, shapeLabel === 'OL' ? 'O.L' : shapeLabel, 15, {
-        get:function(){ return seg.label || ''; },
-        set:function(v){ updateManualBlockField('camera', seg.id, 'label', v); }
-      });
-    }
-
-    function getWithinCutOlInfo(seg) {
-      if (!seg || isCameraTargetShapeDirective(seg.label)) return null;
-      const text = String(seg.text || '').trim();
-      if (!text) return null;
-      const m = text.normalize('NFKC').match(/^(.*?)\s*O\.?\s*L$/i);
-      if (!m) return null;
-      return { cel:String(m[1] || '').trim(), from:String(seg.label || '').trim(), to:String(seg.endLabel || '').trim() };
-    }
-
-    function drawWithinCutOlLabels(paint, areaX, areaW, layout, seg, info) {
-      const text = (x, y, value, size, anchor, edit) => paint.label(value, x, y, size, anchor, '#111', edit, false);
-      if (!layout || !info) return;
-      if (info.from) {
-        text(layout.cx, layout.y1 + 11, info.from, 14, 'middle', {
-          get:function(){ return seg.label || ''; },
-          set:function(v){ updateManualBlockField('camera', seg.id, 'label', v); }
-        });
-      }
-      const textX = Math.min(areaX + areaW - 4, Math.max(areaX + 4, layout.x2 - 10));
-      text(textX, layout.midY, (info.cel || '') + 'O.L', 13, 'start', {
-        get:function(){ return seg.text || ''; },
-        set:function(v){ updateManualBlockField('camera', seg.id, 'text', v); }
-      });
-      if (info.to) {
-        text(layout.cx, layout.y2 - 11, info.to, 14, 'middle', {
-          get:function(){ return seg.endLabel || ''; },
-          set:function(v){ updateManualBlockField('camera', seg.id, 'endLabel', v); }
-        });
-      }
-    }
-
 
     function updateShakuEditUI() {
       shakuEditBtn.setAttribute('aria-pressed', !!state.shakuMode);
@@ -17643,12 +17566,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const w = cameraArea.w;
         const cameraLaneBounds = getDistributedLaneBounds(x, w, seg.lane || 0, cameraLaneCount, paint.rail);
         const guideX = paint.rail(seg.lane);
-        const cameraShapeInfo = getCameraSpecialShapeInfo(seg);
-        const cameraShape = cameraShapeInfo ? cameraShapeInfo.shape : '';
-        const cameraTargetShape = isCameraTargetShapeSegment(seg, cameraShapeInfo);
+        const shape = timesheetCameraShape(seg);
+        const { label, endLabel } = shape ? { label:shape.from, endLabel:shape.to } : timesheetCameraRow(seg);
         const cameraMarkerStyle = getCameraMarkerStyle(seg);
-        const withinCutOl = getWithinCutOlInfo(seg);
-        let cameraStartEdgeGuide = null;
+        let cameraStartEdgeGuide = null, beside;
         let cameraEndEdgeGuide = null;
         if (!seg.startConnected && showsSegmentStart) {
           cameraStartEdgeGuide = drawTimelineEdgeGuide(cameraLaneBounds.x, rowTop, cameraLaneBounds.x + cameraLaneBounds.w, isTimelineEdgeBeingDragged('camera', seg, 'from'));
@@ -17661,13 +17582,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           const editConfig = { laneMenu:true, get:function(){ return seg.text; }, set:function(v){ updateManualBlockField('camera', seg.id, 'text', v); } };
           paint.multiline(seg, instructionLines, editConfig);
         }
-        else if (withinCutOl) {
-          const olLayout = paint.shape('ol', seg.lane, rowTop, height);
-          if (olLayout) drawWithinCutOlLabels(paint, x, w, olLayout, seg, withinCutOl);
-        }
-        else if (cameraShape) {
-          const cameraShapeLayout = paint.shape(cameraShape, seg.lane, rowTop, height);
-          drawCameraTargetShapeText(paint, x, w, cameraShapeLayout, seg, cameraShapeInfo);
+        else if (shape) {
+          beside = paint.shape(shape, seg.lane, rowTop, height, function(field){
+            return { get:function(){ return seg[field] || ''; }, set:function(v){ updateManualBlockField('camera', seg.id, field, v); } };
+          });
         }
         else {
           const guideTop = rowTop;
@@ -17676,12 +17594,12 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           drawCameraRangeCurve(paint, guideX, guideTop, guideBottom, rowH, seg, from, to, { laneMenu:true, get:function(){ return seg.text || ''; }, set:function(v){ updateManualBlockField('camera', seg.id, 'text', v); } }, shootingGrid);
         }
         const splitsConnectedStartMark = normalizeCameraMarkerToken(cameraMarkerStyle) === '▲';
-        if (instructionLines.length <= 1 && !withinCutOl && !cameraTargetShape && showsSegmentStart && (!seg.startConnected || splitsConnectedStartMark)) {
-          endpointNameHits.push(drawCameraMarkerEndpoint(paint, guideX, rowTop, rowH, cameraMarkerStyle, 'start', seg.label, laneAnnotation(seg, seg.label), interactive !== false && { seg:seg, field:'label' }));
+        if (instructionLines.length <= 1 && (shape ? shape.kind !== 'OL' && label : true) && showsSegmentStart && (!seg.startConnected || splitsConnectedStartMark)) {
+          endpointNameHits.push(drawCameraMarkerEndpoint(paint, guideX, rowTop, rowH, cameraMarkerStyle, 'start', label, laneAnnotation(seg, label), interactive !== false && { seg:seg, field:'label' }, beside));
         }
-        if (!withinCutOl && !cameraTargetShape && seg.endLabel && showsSegmentEnd) {
+        if (shape?.kind !== 'OL' && endLabel && showsSegmentEnd) {
           const endRowTop = getOutputRowEdge(cameraRows, seg.to - block.start);
-          endpointNameHits.push(drawCameraMarkerEndpoint(paint, guideX, endRowTop, rowH, cameraMarkerStyle, 'end', seg.endLabel, laneAnnotation(seg, seg.endLabel), interactive !== false && { seg:seg, field:'endLabel' }));
+          endpointNameHits.push(drawCameraMarkerEndpoint(paint, guideX, endRowTop, rowH, cameraMarkerStyle, 'end', endLabel, laneAnnotation(seg, endLabel), interactive !== false && { seg:seg, field:'endLabel' }, beside));
         }
         if (interactive !== false && showsSegmentStart) addTimelineEdgeHandle(rowTop, 'camera', seg, 'from', cameraLaneBounds.x, cameraLaneBounds.w, cameraStartEdgeGuide);
         if (interactive !== false && showsSegmentEnd) addTimelineEdgeHandle(rowTop + height, 'camera', seg, 'to', cameraLaneBounds.x, cameraLaneBounds.w, cameraEndEdgeGuide);
@@ -17909,9 +17827,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           const isAutoLeadingCrossSeg = !!(seg && seg.kind === 'cross' && seg.autoLeadingCross);
           const isExplicitCrossSeg = !!(seg && seg.kind === 'cross' && !seg.autoLeadingCross);
           const dotHit = { x:x1, y:y1, width:x2 - x1, height:y2 - y1 };
-          const dotRange = { minFrame:params.startFrame, maxFrame:params.startFrame + params.frameCount - 1 };
           if (params.interactive && !seg && lines[absFrame - 1] === CELL_REPEAT_LINE) {
-            addDotToggleHit(entry, absFrame, dotHit, dotRange, { block:templateBlock, colIndex:colIndex });
+            addDotToggleHit(entry, absFrame, dotHit, colIndex);
           } else if (params.interactive && !repeatNotation && (!seg || isAutoLeadingCrossSeg) && !dotMark && !repeatMark && !wavyMark) {
             addEmptyCellInlineEditHit(entry, absFrame, { x1:x1, y1:y1, x2:x2, y2:y2 });
           }
@@ -17919,7 +17836,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           if (seg) {
             if (absFrame > seg.from) {
               if (params.interactive && !dotMark && (seg.kind !== 'cross' || isExplicitCrossSeg)) {
-                addDotToggleHit(entry, absFrame, dotHit, dotRange, { block:templateBlock, colIndex:colIndex });
+                addDotToggleHit(entry, absFrame, dotHit, colIndex);
               }
             } else {
               const markerKind = seg.kind === 'cross' ? (isExplicitCrossSeg ? 'black-cross' : 'cross') : (getCellFrameValue('markerOverrides', entry.uid, absFrame) || seg.kind || 'circle');
@@ -17927,8 +17844,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
                 addCellFrameEditHit(entry, absFrame, { x1:x1, y1:y1, x2:x2, y2:y2 }, {
                   initialValue:seg.kind === 'cross' ? 'x' : (seg.label || ''),
                   trimFillers:seg.kind === 'cross',
-                  dragRange:dotRange,
-                  dragOptions:{ block:templateBlock, colIndex:colIndex },
+                  colIndex:colIndex,
                   onClick:function(event){ return handleCellMarkerClick(event, entry, absFrame, seg); }
                 });
               }
@@ -17941,7 +17857,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
                 prepareTouchDragHit(labelNode);
                 labelNode.setAttribute('data-inline-editable', 'shift-only');
                 setSvgHint(labelNode, getUiText('editMarkMove'));
-                attachCellLongPressDrag(labelNode, entry, absFrame, dotRange, { block:templateBlock, colIndex:colIndex });
+                attachCellLongPressDrag(labelNode, entry, absFrame, colIndex);
                 attachContextAction(labelNode, function(contextEvent){ handleCellMarkerClick(contextEvent, entry, absFrame, seg); });
               labelNode.addEventListener('click', function(event){
                 if (state.suppressNextClick) return;
@@ -17971,7 +17887,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
               }
             }
             if (params.interactive) {
-              addDotToggleHit(entry, absFrame, dotHit, dotRange, { block:templateBlock, colIndex:colIndex });
+              addDotToggleHit(entry, absFrame, dotHit, colIndex);
             }
           }
           if (repeatNotation?.label || repeatMark) {
@@ -17982,8 +17898,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           if (params.interactive && markValue) {
             addCellFrameEditHit(entry, absFrame, { x1:x1, y1:y1, x2:x2, y2:y2 }, {
               initialValue:markValue,
-              dragRange:dotRange,
-              dragOptions:{ block:templateBlock, colIndex:colIndex }
+              colIndex:colIndex
             });
           }
         }
@@ -18064,13 +17979,13 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return block ? block.start + Math.max(1, getOutputRowBoundaryAtY(block, p.y)) - 1 : null;
     }
 
-    function addDotToggleHit(entry, frame, rect, dragRange, dragOptions) {
+    function addDotToggleHit(entry, frame, rect, colIndex) {
       const hit = el('rect', Object.assign({}, rect, { fill:'transparent', stroke:'transparent', 'pointer-events':'all' }));
       hit.style.cursor = 'pointer';
       markCellFrameHit(hit);
       prepareTouchDragHit(hit);
       setSvgHint(hit, getUiText('toggleDotText'));
-      attachCellLongPressDrag(hit, entry, frame, dragRange, dragOptions);
+      attachCellLongPressDrag(hit, entry, frame, colIndex);
       attachContextAction(hit, function(contextEvent){ openCellFrameTextEditor(hit, entry, frame, '', contextEvent, false); });
       hit.addEventListener('click', function(event){
         if (!event.shiftKey) { handleDotClick(event, entry, frame); return; }
@@ -18268,7 +18183,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const rows = new Map();
       for (const run of runs) {
         const first = run[0];
-        if (!first.label || !first.endLabel || isCameraFixedHoldSegment(first) || isCameraMemoSpecialShapeLine(first)) continue;
+        if (!first.label || !first.endLabel || isCameraFixedHoldSegment(first) || timesheetCameraShape(first)) continue;
         const keys = [first.label, ...run.map(seg => seg.endLabel)];
         const group = groups.get(first.lineIndex);
         const row = autoSheetNumericRow(first.text, keys, group);
@@ -18279,7 +18194,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     function readNumericMemoRows() {
       const groups = cameraGroupsByLine();
-      return autoSheetNumericMemoRows(groupCameraMemoRuns(parseManualBlocks(getSheetInputValue('cameraManual')), groups), groups);
+      return autoSheetNumericMemoRows(groupCameraMemoRuns(applyCameraPreviewStyles(parseManualBlocks(getSheetInputValue('cameraManual'))), groups), groups);
     }
 
     function autoSheetKeyMeasurements(runs, groups) {
@@ -18307,7 +18222,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function autoSheetShootingGrid(segments, runs) {
-      const memos = state.textMemoPages?.[0] || [];
+      const memos = getStageTextMemos(0);
       const stageId = getActiveSheetStage().id;
       const editedKeys = new Set(memos.filter(memo => memo.edited && isCameraMemoOfStage(memo, stageId)).map(memo => memo.srcKey));
       const editedSegments = new Set(runs.filter(run => editedKeys.has('cam-' + run[0].lineIndex)).flat());
@@ -18435,6 +18350,13 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return state.textMemoPages[key];
     }
 
+    function getStageTextMemos(pageIndex) {
+      const active = getActiveSheetStage().id;
+      const others = new Set(getSheetStages().map(function(item){ return item.id; }));
+      others.delete(active);
+      return getTextMemoPageData(pageIndex).filter(function(memo){ return !others.has(memo?.stageId) || !isCameraMemoOfStage(memo, memo.stageId); });
+    }
+
     function shouldShowTextMemoControls() {
       return !!state.textMemoEditMode;
     }
@@ -18486,7 +18408,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function findTextMemo(pageIndex, id) {
-      return getTextMemoPageData(pageIndex).find(function(item){ return item && item.id === id; }) || null;
+      return getStageTextMemos(pageIndex).find(function(item){ return item && item.id === id; }) || null;
     }
 
     function getActiveTextMemo() {
@@ -18511,7 +18433,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function getTextMemoOtherBoxes(pageIndex, excludeId) {
-      return getTextMemoPageData(pageIndex).filter(function(item){
+      return getStageTextMemos(pageIndex).filter(function(item){
         return item && item.id !== excludeId;
       }).map(function(item){
         return clampTextMemoBox(Object.assign({}, item));
@@ -18569,7 +18491,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return family * 1e6 + (m ? Number(m[2]) : 999999);
     }
     function layoutAutoTextMemos(pageIndex) {
-      const list = getTextMemoPageData(pageIndex);
+      const list = getStageTextMemos(pageIndex);
       const autos = list.filter(function(item){ return item && item.auto && !item.placed; });
       if (!autos.length) return;
       const gap = getTextMemoGapRect();
@@ -18652,8 +18574,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     function createInitialTextMemoAtTopLeft(pageIndex) {
       const targetPage = Math.max(0, Number(pageIndex || 0));
-      const list = getTextMemoPageData(targetPage);
-      if (list.length) return null;
+      if (getStageTextMemos(targetPage).length) return null;
       const memo = createDefaultTextMemo(targetPage);
       if (!memo) return null;
       state.activeTextMemo = { pageIndex:targetPage, id:memo.id };
@@ -18673,7 +18594,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     function getTextMemoAtPoint(pageIndex, point) {
       if (!point) return null;
-      const list = getTextMemoPageData(pageIndex);
+      const list = getStageTextMemos(pageIndex);
       for (let i = list.length - 1; i >= 0; i--) {
         const memo = clampTextMemoBox(Object.assign({}, list[i]));
         if (Number(point.x) >= memo.x && Number(point.x) <= memo.x + memo.w &&
@@ -18729,7 +18650,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function autoArrangeTextMemos(pageIndex) {
-      const list = getTextMemoPageData(pageIndex);
+      const list = getStageTextMemos(pageIndex);
       if (!list.length) return;
       const gap = getTextMemoGapRect();
       const rowGap = 10;
@@ -18760,63 +18681,17 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       refreshPreviewOverlay('memo', true);
     }
 
-    function circledCameraLabel(value) {
-      const str = String(value == null ? '' : value).trim();
-      if (str.length === 1) {
-        const c = str.charCodeAt(0);
-        if (c >= 65 && c <= 90) return String.fromCharCode(0x24B6 + (c - 65));
-        if (c >= 97 && c <= 122) return String.fromCharCode(0x24D0 + (c - 97));
-        if (c >= 49 && c <= 57) return String.fromCharCode(0x2460 + (c - 49));
-        if (c === 48) return '⓪';
-      }
-      return str;
-    }
-
-    function buildCameraMemoText(parsed) {
-      if (!parsed) return '';
-      const text = String(parsed.text || '').trim();
-      const label = String(parsed.label || '').trim();
-      const endLabel = String(parsed.endLabel || '').trim();
-      let core = '';
-      const midOl = getWithinCutOlInfo(parsed);
-      if (midOl) {
-        const celOl = midOl.cel + 'O.L';
-        core = (label && endLabel) ? (label + ' ⋈ ' + endLabel + ' ' + celOl) : celOl;
-      } else if (isCameraTargetShapeDirective(label)) {
-        const directive = normalizeCameraDirectiveCompletion(label) || label.toUpperCase();
-        if (directive === 'OL') {
-          core = endLabel ? (text + ' ⋈ ' + endLabel + ' O.L') : (text ? text + ' O.L' : 'O.L');
-        } else {
-          const dotted = ({ FI:'F.I', FO:'F.O' })[directive] || directive;
-          core = (text ? text + ' ' + dotted : dotted).trim();
-        }
-      } else {
-        const start = circledCameraLabel(label), end = circledCameraLabel(endLabel);
-        if (text) core = start || end ? text + ' ' + start + ' → ' + end : text;
-        else core = start || end ? start + '→' + end : '';
-        core = core.trim();
-      }
-      return core ? '・' + core : '';
-    }
-
-    function isCameraMemoSpecialShapeLine(parsed) {
-      if (!parsed) return true;
-      const label = String(parsed.label || '').trim();
-      if (isCameraTargetShapeDirective(label)) return true;
-      return !!getWithinCutOlInfo(parsed);
-    }
-
     function buildCameraMemoRunText(run) {
-      const lines = (run || []).filter(Boolean);
-      if (!lines.length) return '';
-      if (lines.every(parsed => !isCameraMemoSpecialShapeLine(parsed) && parsed.label && parsed.endLabel)) {
-        const first = lines[0], text = String(first.text || '').trim();
-        if (text === 'FIX' || (!text && isCameraFixedHoldSegment(first))) return '';
-        const keys = [first.label, ...lines.map(parsed => parsed.endLabel)];
-        return '・' + (text ? text + ' ' : '') + keys.map(circledCameraLabel).join('→');
+      const shape = timesheetCameraShape(run[0]);
+      if (shape) return '・' + timesheetCameraShapeMemo(shape);
+      const rows = run.map(timesheetCameraRow), text = String(rows[0].text || '').trim();
+      if (rows.every(row => row.label && row.endLabel)) {
+        const keys = [rows[0].label, ...rows.map(row => row.endLabel)];
+        return text === 'FIX' ? '' : '・' + (text ? text + ' ' : '') + keys.map(timesheetCircledLabel).join('→');
       }
-      const cores = lines.map(function(parsed){
-        return String(buildCameraMemoText(parsed) || '').replace(/^・/, '').trim();
+      const cores = rows.map(function(row){
+        const text = String(row.text || '').trim(), start = timesheetCircledLabel(row.label), end = timesheetCircledLabel(row.endLabel);
+        return (start || end ? text + ' ' + start + ' → ' + end : text).trim();
       }).filter(Boolean);
       return cores.length ? '・' + cores.join(' ') : '';
     }
@@ -18833,7 +18708,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const runs = [], rest = new Map();
       parsedLines.forEach(function(seg){
         if (cameraInstructionLines(seg).length > 1) return;
-        const alone = isCameraMemoSpecialShapeLine(seg) || isCameraFixedHoldSegment(seg);
+        const alone = timesheetCameraShape(seg) || isCameraFixedHoldSegment(seg);
         rest.set(seg, alone ? seg : JSON.stringify([groups.get(seg.lineIndex), String(seg.text || '').trim()]));
       });
       rest.forEach(function(motion, first){
@@ -18864,15 +18739,16 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function dropCameraMemosOfStage(stageId) {
-      if (!stageId) return;
-      Object.keys(state.textMemoPages || {}).forEach(function(pageKey){
-        const list = state.textMemoPages[pageKey];
+      Object.entries(state.textMemoPages || {}).forEach(function([pageKey, list]){
+        if (Array.isArray(list)) state.textMemoPages[pageKey] = list.filter(function(memo){ return !isCameraMemoOfStage(memo, stageId); });
+      });
+    }
+
+    function copyCameraMemosToStage(fromId, toId) {
+      Object.values(state.textMemoPages || {}).forEach(function(list){
         if (!Array.isArray(list)) return;
-        let removed = false;
-        for (let i = list.length - 1; i >= 0; i--) {
-          if (list[i] && !list[i].edited && isCameraMemoOfStage(list[i], stageId)) { list.splice(i, 1); removed = true; }
-        }
-        if (removed) layoutAutoTextMemos(Number(pageKey) || 0);
+        list.push(...cloneSheetData(list.filter(function(memo){ return isCameraMemoOfStage(memo, fromId); }))
+          .map(function(memo){ return Object.assign(memo, { id:makeTextMemoId(), stageId:toId }); }));
       });
     }
 
@@ -18882,7 +18758,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const stageId = getActiveSheetStage().id;
       const groups = cameraGroupsByLine();
       const texts = new Map();
-      groupCameraMemoRuns(parseManualBlocks(cameraEl.value), groups).forEach(function(run){
+      groupCameraMemoRuns(applyCameraPreviewStyles(parseManualBlocks(cameraEl.value)), groups).forEach(function(run){
         let memoText = buildCameraMemoRunText(run);
         if (!memoText && run.every(seg => seg.text === 'FIX' || isCameraFixedHoldSegment(seg))) {
           const group = groups.get(run[0].lineIndex);
@@ -18927,7 +18803,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     function setTextMemoEditMode(enabled, options) {
       if (enabled) {
         exitEditTools();
-        const pageIndex = state.currentPreviewPage || 0, first = getTextMemoPageData(pageIndex)[0];
+        const pageIndex = state.currentPreviewPage || 0, first = getStageTextMemos(pageIndex)[0];
         const id = options && options.memoId || first && first.id;
         if (id) state.activeTextMemo = { pageIndex:pageIndex, id:id };
       } else hideTextMemoControls({ render:false });
@@ -18942,7 +18818,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       if (event.stopImmediatePropagation) event.stopImmediatePropagation();
       const point = getSvgPointFromPointerEvent(event);
       if (!memoId && !isPointInTextMemoGap(point)) return;
-      const list = getTextMemoPageData(pageIndex);
+      const list = getStageTextMemos(pageIndex);
       showSheetContextMenu(event, [
         { label:getUiText('textMemoMenuAdd'), run:function(){ createTextMemoAt(pageIndex, point.x, point.y); } },
         memoId && { label:getUiText('textMemoMenuBigger'), keepOpen:true, run:function(){ const memo = list.find(function(m){ return m.id === memoId; }); if (memo) stepTextMemoFontSize(memo, 2); } },
@@ -19101,19 +18977,16 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           { label:getUiText('laneMenuDialogText'), run:edit(function(){ return seg.text || ''; }, function(v){ updateManualBlockField('dialog', seg.id, 'text', v); }) }
         );
       } else if (seg) {
-        if (!getCameraLineShapeLabel(seg)) ['▲', '-'].forEach(function(style){
+        const shape = timesheetCameraShape(seg);
+        if (!shape) ['▲', '-'].forEach(function(style){
           if (seg.grouped && style === '▲') return;
           items.push({ label:getUiText(style === '▲' ? 'laneMenuTriangle' : 'laneMenuDash'), checked:getCameraMarkerStyle(seg) === style, run:function(){
             setCameraPreviewStyleForLineIndex(seg.id, style);
             render();
           } });
         });
-        if (!getCameraSpecialShapeInfo(seg)) {
-          items.push(
-            { label:getUiText('laneMenuStartLabel'), run:edit(function(){ return seg.label || ''; }, function(v){ updateManualBlockField('camera', seg.id, 'label', v); }) },
-            { label:getUiText('laneMenuEndLabel'), run:edit(function(){ return seg.endLabel || ''; }, function(v){ updateManualBlockField('camera', seg.id, 'endLabel', v); }) }
-          );
-        }
+        if (shape?.field !== 'label') items.push({ label:getUiText('laneMenuStartLabel'), run:edit(function(){ return seg.label || ''; }, function(v){ updateManualBlockField('camera', seg.id, 'label', v); }) });
+        items.push({ label:getUiText('laneMenuEndLabel'), run:edit(function(){ return seg.endLabel || ''; }, function(v){ updateManualBlockField('camera', seg.id, 'endLabel', v); }) });
         items.push({ label:getUiText('laneMenuCameraText'), run:edit(function(){ return seg.text || ''; }, function(v){ updateManualBlockField('camera', seg.id, 'text', v); }) });
       }
       items.push({ label:getUiText(laneKind === 'camera' ? 'laneMenuNewCamera' : 'laneMenuNewDialog'), run:function(){ addTimelineManualLine(laneKind, found.frame, event); } });
@@ -19491,7 +19364,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           setTextMemoEditMode(false);
           return;
         }
-        if (state.positionMode || getTextMemoPageData(pageIndex).length) return;
+        if (state.positionMode || getStageTextMemos(pageIndex).length) return;
         event.preventDefault();
         event.stopPropagation();
         if (event.stopImmediatePropagation) event.stopImmediatePropagation();
@@ -19700,7 +19573,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     function renderTextMemos(pageIndex, interactive, shootingGrid, numericRows) {
       withDrawLayer('output', function(){ renderPreviewOverlayGroup('data-text-memos', interactive, function(){
         if (pageIndex === 0 && shootingGrid?.table && shouldDrawCurrentLayer()) drawTimesheetShootingGrid(shootingGrid.table, (type, attrs, value) => appendSvgNode(el(type, attrs, value)));
-        const memos = getTextMemoPageData(pageIndex);
+        const memos = getStageTextMemos(pageIndex);
         const stageId = getActiveSheetStage().id;
         const live = interactive && currentSvgTarget === svg, adjusting = live && shouldShowTextMemoControls();
         memos.forEach(function(saved){
@@ -20423,10 +20296,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     function ioText(key, values) {
       const docs = {
-        en:{ confirmXdts:"Import XDTS? This replaces the current stage’s sheet input and duration, and clears the generated drawing columns, cel transfers, repeat marks, number shapes, inbetween notes, and BOOK tags and names. Dialogue and camera lines you wrote yourself are kept.", workLoaded:"Project loaded.", fileLoaded:"Loaded: {name}", workCacheFailed:"Could not save the project list. The previous list may appear next time. Original files are unchanged.", normal:'Browser download', unsupported:'Folder selection is unavailable in this browser. Files use browser downloads.', selected:'Output folder: {name}', choose:'Choose folder', cancel:'Cancel', downloadOnce:'Download this time', permission:'The output folder cannot be accessed. Choose how to continue.', missing:'The output folder is unavailable. It was disconnected; remaining pages use browser downloads.', memoryFailed:'Browser backup could not be saved. Save your project file before closing.', forgetFailed:"The current folder was disconnected, but its saved setting could not be removed.", preparing:'Preparing {count} page(s)…', progress:'Processed {done}/{count} · Folder: {folder} · Download requests: {download}', complete:'Finished · Folder: {folder} · Download requests: {download}', failed:'Stopped at page {page}: {error}', savedSettings:'Project saved: {name}', downloadedSettings:'Project file download requested: {name}', canceled:'Canceled.', settingsFailed:'Project save failed: {error}', loadFailed:'File load failed; the current sheet was kept: {error}', partial:'Folder scan: {count} project files, {skipped} skipped.', folderFailed:'Folder unavailable. The cached list is kept: {error}', cache:'Cached project (folder unavailable)', notRemembered:"The folder is selected, but its setting could not be saved for next time.", selectFailed:'Folder selection failed: {error}'},
-        ja:{ confirmXdts:"XDTSを読み込みますか？ 現在の段階のシート入力と尺を置き換え、生成した動画欄、セル移動、リピートの表記、番号の○△、動画点の文字、BOOKタグと表示名を消去します。自分で書いたセリフとカメラの行は残ります。", workLoaded:"作業を読み込みました。", fileLoaded:"読み込みました：{name}", workCacheFailed:"作業一覧を保存できませんでした。次回は以前の一覧に戻る場合があります。元のファイルは変更していません。", normal:'通常ダウンロード', unsupported:'このブラウザーでは保存先フォルダーを指定できません。通常ダウンロードを使用します。', selected:'保存先：{name}', choose:'フォルダーを選ぶ', cancel:'キャンセル', downloadOnce:'今回はダウンロード', permission:'保存先を使用できません。続行方法を選んでください。', missing:'保存先を使用できなくなったため解除しました。残りは通常ダウンロードします。', memoryFailed:'ブラウザーにバックアップを保存できませんでした。閉じる前に作業ファイルを保存してください。', forgetFailed:"現在の保存先は解除しましたが、保存済みのフォルダー設定を削除できませんでした。", preparing:'{count}ページを準備中…', progress:'処理 {done}/{count} · フォルダー保存 {folder} · ダウンロード依頼 {download}', complete:'完了 · フォルダー保存 {folder} · ダウンロード依頼 {download}', failed:'{page}ページ目で停止：{error}', savedSettings:'作業を保存しました：{name}', downloadedSettings:'作業ファイルのダウンロードを依頼しました：{name}', canceled:'キャンセルしました。', settingsFailed:'作業の保存に失敗しました：{error}', loadFailed:'読み込みに失敗しました。現在のシートは保持しています：{error}', partial:'フォルダー読み込み：作業 {count}件、スキップ {skipped}件。', folderFailed:'フォルダーを使用できません。記憶済みの一覧は保持しています：{error}', cache:'記憶済みの作業（フォルダー使用不可）', notRemembered:"フォルダーは選択しましたが、次回使う設定を保存できませんでした。", selectFailed:'フォルダー選択に失敗しました：{error}'},
-        ko:{ confirmXdts:"XDTS를 불러올까요? 현재 단계의 시트 입력과 길이를 바꾸고, 자동 생성한 동화란, 셀 이관, 리피트 표기, 번호의 ○△, 동화점 글자, BOOK 태그와 표시 이름을 지웁니다. 직접 쓴 대사와 카메라 줄은 남습니다.", workLoaded:"작업을 불러왔습니다.", fileLoaded:"불러왔습니다: {name}", workCacheFailed:"작업 목록을 저장하지 못했습니다. 다음 실행에는 이전 목록이 표시될 수 있습니다. 원본 파일은 그대로입니다.", normal:'기본 다운로드', unsupported:'이 브라우저에서는 저장 폴더를 지정할 수 없습니다. 기본 다운로드를 사용합니다.', selected:'저장 폴더: {name}', choose:'폴더 선택', cancel:'취소', downloadOnce:'이번에는 다운로드', permission:'저장 폴더에 접근할 수 없습니다. 계속할 방법을 선택하세요.', missing:'저장 폴더를 사용할 수 없어 해제했습니다. 남은 페이지는 기본 다운로드로 보냅니다.', memoryFailed:'브라우저에 백업을 저장하지 못했습니다. 닫기 전에 작업 파일을 저장하세요.', forgetFailed:"현재 폴더 연결은 해제했지만 저장된 폴더 설정은 지우지 못했습니다.", preparing:'{count}페이지 준비 중…', progress:'처리 {done}/{count} · 폴더 저장 {folder} · 다운로드 요청 {download}', complete:'완료 · 폴더 저장 {folder} · 다운로드 요청 {download}', failed:'{page}페이지에서 중단: {error}', savedSettings:'작업 저장 완료: {name}', downloadedSettings:'작업 파일 다운로드 요청: {name}', canceled:'취소했습니다.', settingsFailed:'작업 저장 실패: {error}', loadFailed:'파일을 읽지 못했습니다. 현재 시트는 유지했습니다: {error}', partial:'폴더 읽기: 작업 {count}개, 건너뜀 {skipped}개.', folderFailed:'폴더를 사용할 수 없습니다. 기억한 목록은 유지했습니다: {error}', cache:'기억한 작업 (폴더 사용 불가)', notRemembered:"폴더는 선택했지만 다음 실행에 사용할 설정을 저장하지 못했습니다.", selectFailed:'폴더 선택 실패: {error}'},
-        zh:{ confirmXdts:"导入 XDTS？这会替换当前阶段的摄影表输入和时长，并清除自动生成的动画栏、图层移交、重复标记、编号的○△、动画点文字以及BOOK标签和显示名称。自己写的台词行和镜头行会保留。", workLoaded:"已读取项目。", fileLoaded:"已读取：{name}", workCacheFailed:"无法保存项目列表。下次打开时可能显示旧列表。原始文件未变更。", normal:'默认下载', unsupported:'此浏览器不能选择保存文件夹，将使用默认下载。', selected:'保存文件夹：{name}', choose:'选择文件夹', cancel:'取消', downloadOnce:'本次下载', permission:'无法访问保存文件夹。请选择继续方式。', missing:'保存文件夹不可用，已解除。剩余页面将使用默认下载。', memoryFailed:'无法保存浏览器备份。关闭前请保存项目文件。', forgetFailed:"已断开当前文件夹连接，但无法删除已保存的文件夹设置。", preparing:'正在准备 {count} 页…', progress:'已处理 {done}/{count} · 文件夹 {folder} · 下载请求 {download}', complete:'完成 · 文件夹 {folder} · 下载请求 {download}', failed:'在第 {page} 页停止：{error}', savedSettings:'项目已保存：{name}', downloadedSettings:'已请求下载项目文件：{name}', canceled:'已取消。', settingsFailed:'项目保存失败：{error}', loadFailed:'读取失败，当前摄影表已保留：{error}', partial:'文件夹读取：{count} 个项目，跳过 {skipped} 个。', folderFailed:'文件夹不可用，已保留缓存列表：{error}', cache:'缓存项目（文件夹不可用）', notRemembered:"已选择文件夹，但无法保存供下次使用的设置。", selectFailed:'选择文件夹失败：{error}'}
+        en:{ memoPagesLost:"The sheet is shorter, so memos on page {pages} are hidden. They reappear when the page returns.", confirmXdts:"Import XDTS? This replaces the current stage’s sheet input and duration, and clears the generated drawing columns, cel transfers, repeat marks, number shapes, inbetween notes, and BOOK tags and names. Dialogue and camera lines you wrote yourself are kept.", workLoaded:"Project loaded.", fileLoaded:"Loaded: {name}", workCacheFailed:"Could not save the project list. The previous list may appear next time. Original files are unchanged.", normal:'Browser download', unsupported:'Folder selection is unavailable in this browser. Files use browser downloads.', selected:'Output folder: {name}', choose:'Choose folder', cancel:'Cancel', downloadOnce:'Download this time', permission:'The output folder cannot be accessed. Choose how to continue.', missing:'The output folder is unavailable. It was disconnected; remaining pages use browser downloads.', memoryFailed:'Browser backup could not be saved. Save your project file before closing.', forgetFailed:"The current folder was disconnected, but its saved setting could not be removed.", preparing:'Preparing {count} page(s)…', progress:'Processed {done}/{count} · Folder: {folder} · Download requests: {download}', complete:'Finished · Folder: {folder} · Download requests: {download}', failed:'Stopped at page {page}: {error}', savedSettings:'Project saved: {name}', downloadedSettings:'Project file download requested: {name}', canceled:'Canceled.', settingsFailed:'Project save failed: {error}', loadFailed:'File load failed; the current sheet was kept: {error}', partial:'Folder scan: {count} project files, {skipped} skipped.', folderFailed:'Folder unavailable. The cached list is kept: {error}', cache:'Cached project (folder unavailable)', notRemembered:"The folder is selected, but its setting could not be saved for next time.", selectFailed:'Folder selection failed: {error}'},
+        ja:{ memoPagesLost:"ページが減り、{pages}ページのメモが隠れました。ページが戻ると表示されます。", confirmXdts:"XDTSを読み込みますか？ 現在の段階のシート入力と尺を置き換え、生成した動画欄、セル移動、リピートの表記、番号の○△、動画点の文字、BOOKタグと表示名を消去します。自分で書いたセリフとカメラの行は残ります。", workLoaded:"作業を読み込みました。", fileLoaded:"読み込みました：{name}", workCacheFailed:"作業一覧を保存できませんでした。次回は以前の一覧に戻る場合があります。元のファイルは変更していません。", normal:'通常ダウンロード', unsupported:'このブラウザーでは保存先フォルダーを指定できません。通常ダウンロードを使用します。', selected:'保存先：{name}', choose:'フォルダーを選ぶ', cancel:'キャンセル', downloadOnce:'今回はダウンロード', permission:'保存先を使用できません。続行方法を選んでください。', missing:'保存先を使用できなくなったため解除しました。残りは通常ダウンロードします。', memoryFailed:'ブラウザーにバックアップを保存できませんでした。閉じる前に作業ファイルを保存してください。', forgetFailed:"現在の保存先は解除しましたが、保存済みのフォルダー設定を削除できませんでした。", preparing:'{count}ページを準備中…', progress:'処理 {done}/{count} · フォルダー保存 {folder} · ダウンロード依頼 {download}', complete:'完了 · フォルダー保存 {folder} · ダウンロード依頼 {download}', failed:'{page}ページ目で停止：{error}', savedSettings:'作業を保存しました：{name}', downloadedSettings:'作業ファイルのダウンロードを依頼しました：{name}', canceled:'キャンセルしました。', settingsFailed:'作業の保存に失敗しました：{error}', loadFailed:'読み込みに失敗しました。現在のシートは保持しています：{error}', partial:'フォルダー読み込み：作業 {count}件、スキップ {skipped}件。', folderFailed:'フォルダーを使用できません。記憶済みの一覧は保持しています：{error}', cache:'記憶済みの作業（フォルダー使用不可）', notRemembered:"フォルダーは選択しましたが、次回使う設定を保存できませんでした。", selectFailed:'フォルダー選択に失敗しました：{error}'},
+        ko:{ memoPagesLost:"쪽이 줄어 {pages}쪽의 메모가 가려졌습니다. 쪽이 다시 늘면 나타납니다.", confirmXdts:"XDTS를 불러올까요? 현재 단계의 시트 입력과 길이를 바꾸고, 자동 생성한 동화란, 셀 이관, 리피트 표기, 번호의 ○△, 동화점 글자, BOOK 태그와 표시 이름을 지웁니다. 직접 쓴 대사와 카메라 줄은 남습니다.", workLoaded:"작업을 불러왔습니다.", fileLoaded:"불러왔습니다: {name}", workCacheFailed:"작업 목록을 저장하지 못했습니다. 다음 실행에는 이전 목록이 표시될 수 있습니다. 원본 파일은 그대로입니다.", normal:'기본 다운로드', unsupported:'이 브라우저에서는 저장 폴더를 지정할 수 없습니다. 기본 다운로드를 사용합니다.', selected:'저장 폴더: {name}', choose:'폴더 선택', cancel:'취소', downloadOnce:'이번에는 다운로드', permission:'저장 폴더에 접근할 수 없습니다. 계속할 방법을 선택하세요.', missing:'저장 폴더를 사용할 수 없어 해제했습니다. 남은 페이지는 기본 다운로드로 보냅니다.', memoryFailed:'브라우저에 백업을 저장하지 못했습니다. 닫기 전에 작업 파일을 저장하세요.', forgetFailed:"현재 폴더 연결은 해제했지만 저장된 폴더 설정은 지우지 못했습니다.", preparing:'{count}페이지 준비 중…', progress:'처리 {done}/{count} · 폴더 저장 {folder} · 다운로드 요청 {download}', complete:'완료 · 폴더 저장 {folder} · 다운로드 요청 {download}', failed:'{page}페이지에서 중단: {error}', savedSettings:'작업 저장 완료: {name}', downloadedSettings:'작업 파일 다운로드 요청: {name}', canceled:'취소했습니다.', settingsFailed:'작업 저장 실패: {error}', loadFailed:'파일을 읽지 못했습니다. 현재 시트는 유지했습니다: {error}', partial:'폴더 읽기: 작업 {count}개, 건너뜀 {skipped}개.', folderFailed:'폴더를 사용할 수 없습니다. 기억한 목록은 유지했습니다: {error}', cache:'기억한 작업 (폴더 사용 불가)', notRemembered:"폴더는 선택했지만 다음 실행에 사용할 설정을 저장하지 못했습니다.", selectFailed:'폴더 선택 실패: {error}'},
+        zh:{ memoPagesLost:"页数减少，第{pages}页的备注已隐藏。恢复页数后会重新显示。", confirmXdts:"导入 XDTS？这会替换当前阶段的摄影表输入和时长，并清除自动生成的动画栏、图层移交、重复标记、编号的○△、动画点文字以及BOOK标签和显示名称。自己写的台词行和镜头行会保留。", workLoaded:"已读取项目。", fileLoaded:"已读取：{name}", workCacheFailed:"无法保存项目列表。下次打开时可能显示旧列表。原始文件未变更。", normal:'默认下载', unsupported:'此浏览器不能选择保存文件夹，将使用默认下载。', selected:'保存文件夹：{name}', choose:'选择文件夹', cancel:'取消', downloadOnce:'本次下载', permission:'无法访问保存文件夹。请选择继续方式。', missing:'保存文件夹不可用，已解除。剩余页面将使用默认下载。', memoryFailed:'无法保存浏览器备份。关闭前请保存项目文件。', forgetFailed:"已断开当前文件夹连接，但无法删除已保存的文件夹设置。", preparing:'正在准备 {count} 页…', progress:'已处理 {done}/{count} · 文件夹 {folder} · 下载请求 {download}', complete:'完成 · 文件夹 {folder} · 下载请求 {download}', failed:'在第 {page} 页停止：{error}', savedSettings:'项目已保存：{name}', downloadedSettings:'已请求下载项目文件：{name}', canceled:'已取消。', settingsFailed:'项目保存失败：{error}', loadFailed:'读取失败，当前摄影表已保留：{error}', partial:'文件夹读取：{count} 个项目，跳过 {skipped} 个。', folderFailed:'文件夹不可用，已保留缓存列表：{error}', cache:'缓存项目（文件夹不可用）', notRemembered:"已选择文件夹，但无法保存供下次使用的设置。", selectFailed:'选择文件夹失败：{error}'}
       };
       return formatSheetMessage(docs, key, values);
     }
@@ -20459,6 +20332,14 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         box.appendChild(actions); backdrop.appendChild(box); document.body.appendChild(backdrop);
         mountAppDialog(backdrop,{ onRequestClose:function(){ finish(null); },initialFocus:actions.firstChild });
       });
+    }
+
+    function warnMemosOnLostPages(totalPages) {
+      const lost = [];
+      for (let page = totalPages; page < state.totalPages; page++) {
+        if (state.textMemoPages?.[page]?.length || state.memoPages?.[page]?.strokes?.length || state.pastedImages?.[page]?.length) lost.push(page + 1);
+      }
+      if (lost.length) setExportStatus(ioText('memoPagesLost', { pages:lost.join(', ') }));
     }
 
     function updatePreviewControls(totalPages) {
@@ -20661,6 +20542,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       refreshInvalidRepeatWarning(model.layout);
       refreshDougaColumnWarning(model.layout);
       state.currentPreviewPage = Math.min(model.totalPages - 1, Math.max(0, state.currentPreviewPage || 0));
+      warnMemosOnLostPages(model.totalPages);
       updatePreviewControls(model.totalPages);
       refreshTextCommandColumnPickerIfNeeded();
       refreshCameraDirectiveCompleterIfNeeded(model.cameraBlocks);
@@ -20794,7 +20676,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     function getEditorHistorySnapshot(previous) {
       const content = readContentData(), paper = readPaperData(), source = readSheetState('historySource'), inputs = readSheetInputs(SHEET_MODE_INPUTS), memo = {}, text = {}, images = {};
-      Object.keys(state.memoPages || {}).forEach(function(key){ const strokes = state.memoPages[key].strokes; if (strokes && strokes.length) memo[key] = { strokes:strokes, redo:[] }; });
+      Object.keys(state.memoPages || {}).forEach(function(key){ const strokes = state.memoPages[key].strokes; if (strokes && strokes.length) memo[key] = { strokes:strokes }; });
       Object.keys(state.textMemoPages || {}).forEach(function(key){ if (state.textMemoPages[key].length) text[key] = state.textMemoPages[key]; });
       Object.keys(state.pastedImages || {}).forEach(function(key){ if (state.pastedImages[key].length) images[key] = state.pastedImages[key]; });
       const stages = getSheetStages().map(function(stage){ return Object.assign({},stage,{ content:stage.id === state.activeStageId ? content : stage.content }); });
@@ -21099,20 +20981,22 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       list.push(made);
       state.activeStageId = made.id;
       refreshSheetStageUI();
-      render();
     }
 
-    function createSheetStageWithCustomLabel(label) {
+    function duplicateSheetStage(code, customLabel) {
       commitContentHistory();
-      pushNewSheetStage(SHEET_STAGE_CUSTOM_CODE, label);
+      const from = getActiveSheetStage().id;
+      pushNewSheetStage(code, customLabel);
+      copyCameraMemosToStage(from, state.activeStageId);
+      render();
     }
 
     function openStageAddMenu(plusBtn) {
       const rect = plusBtn.getBoundingClientRect();
       const items = getUnusedSheetStageCodes().map(function(item){
-        return { label:item.label, run:function(){ commitContentHistory(); pushNewSheetStage(item.code, ''); } };
+        return { label:item.label, run:function(){ duplicateSheetStage(item.code, ''); } };
       });
-      items.push({ label:getUiText('stageCustomOption'), run:function(){ openStageNameInput(plusBtn, '', createSheetStageWithCustomLabel); } });
+      items.push({ label:getUiText('stageCustomOption'), run:function(){ openStageNameInput(plusBtn, '', function(name){ duplicateSheetStage(SHEET_STAGE_CUSTOM_CODE, name); }); } });
       showSheetContextMenu({ clientX:rect.left - 4, clientY:rect.bottom }, items);
     }
 
@@ -21218,7 +21102,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     function getMemoPageData(pageIndex) {
       const key = String(Math.max(0, pageIndex || 0));
-      if (!state.memoPages[key]) state.memoPages[key] = { strokes: [], redo: [] };
+      if (!state.memoPages[key]) state.memoPages[key] = { strokes: [] };
       return state.memoPages[key];
     }
 
@@ -23393,7 +23277,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       });
     }
 
-    async function loadRasterBlobToDataUrl(blob, makeMeta, retainDecoded) {
+    async function loadRasterBlobToDataUrl(blob, retainDecoded) {
       const url = URL.createObjectURL(blob);
       let retained=false;
       try {
@@ -23405,15 +23289,11 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         if (!ctx) throw new Error('Canvas is unavailable');
         ctx.drawImage(img, 0, 0, PAGE_W, PAGE_H);
         const width = img.naturalWidth || 0, height = img.naturalHeight || 0;
-        const result={ dataUrl:canvas.toDataURL('image/png'), meta:makeMeta ? makeMeta(width, height) : getPaperLayoutTexts().rasterMeta(width, height), width:width, height:height };
+        const result={ dataUrl:canvas.toDataURL('image/png'), width:width, height:height };
         canvas.width=canvas.height=0;
         if (retainDecoded) {retained=true;result.decodedSource=img;result.releaseDecoded=function(){img.src='';URL.revokeObjectURL(url);};}
         return result;
       } finally { if (!retained) URL.revokeObjectURL(url); }
-    }
-
-    function loadRasterImageFileToDataUrl(file, retainDecoded) {
-      return loadRasterBlobToDataUrl(file, null, retainDecoded);
     }
 
     async function loadClipFileToDataUrl(file) {
@@ -23428,14 +23308,14 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         if (!previews.length) throw err;
         const preview = previews[0];
         if (!(await confirmClipPaperChoice('paperPreviewFallback', 'paperPreviewContinue', { width:preview.ImageWidth, height:preview.ImageHeight }))) return null;
-        return loadRasterBlobToDataUrl(new Blob([preview.ImageData]), function(w, h){ return clipSheetText('paperPreviewMeta', { width:w, height:h }); });
+        return loadRasterBlobToDataUrl(new Blob([preview.ImageData]));
       }
       const canvas = document.createElement('canvas'); canvas.width = PAGE_W; canvas.height = PAGE_H;
       const ctx = canvas.getContext('2d'); ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(full, 0, 0, PAGE_W, PAGE_H);
       const width = full.width, height = full.height;
       full.width = full.height = 0;
-      return { dataUrl:canvas.toDataURL('image/png'), width:width, height:height, meta:getPaperLayoutTexts().clipMeta(width, height) };
+      return { dataUrl:canvas.toDataURL('image/png'), width:width, height:height };
     }
 
     function openSheetMemoryDb(name, storeName) {
@@ -23502,10 +23382,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return {
         imageDataUrl:state.paperImageDataUrl || '',
         memoDataUrl:state.paperImageMemoDataUrl || '',
-        memoLayerCount:state.paperImageMemoLayerCount || 0,
         imageName:state.paperImageName || '',
-        imageMeta:state.paperImageMeta || '',
-        imagePixelInfo:state.paperImagePixelInfo || '',
         sourceWidth:state.paperImageSourceWidth || 0,
         sourceHeight:state.paperImageSourceHeight || 0,
         showTemplate:!!state.showTemplate,
@@ -23523,10 +23400,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     function applyPaperData(paper, flagDefaults) {
       state.paperImageDataUrl = paper.imageDataUrl || '';
       state.paperImageMemoDataUrl = paper.memoDataUrl || '';
-      state.paperImageMemoLayerCount = Number(paper.memoLayerCount) || 0;
       state.paperImageName = paper.imageName || '';
-      state.paperImageMeta = paper.imageMeta || '';
-      state.paperImagePixelInfo = paper.imagePixelInfo || '';
       state.paperImageSourceWidth = Number(paper.sourceWidth) || 0;
       state.paperImageSourceHeight = Number(paper.sourceHeight) || 0;
       SHEET_STATE_GROUPS.paperOutput.forEach(function(key){
@@ -23712,19 +23586,17 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           const psdComposite = await openPsdPaperImportDialog(decoded);
           if (!isCurrent()) return 'stale';
           if (!psdComposite) { updatePaperImageStatus(); return 'canceled'; }
-          const { paperCanvas, memoCanvas, memoLayerCount } = psdComposite;
+          const { paperCanvas, memoCanvas } = psdComposite;
           result = {
             dataUrl:paperCanvas.toDataURL('image/png'),
             memoDataUrl:memoCanvas ? memoCanvas.toDataURL('image/png') : '',
-            memoLayerCount:memoLayerCount,
-            meta:getPaperLayoutTexts().psdMeta(memoLayerCount),
             width:decoded.sourceWidth,
             height:decoded.sourceHeight
           };
         } else if (lower.endsWith('.clip')) {
           result = await loadClipFileToDataUrl(file);
         } else {
-          result = await loadRasterImageFileToDataUrl(file,true);
+          result = await loadRasterBlobToDataUrl(file, true);
         }
         if (!isCurrent()) return 'stale';
         if (!result) { updatePaperImageStatus(); return 'canceled'; }
@@ -23732,10 +23604,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         state.paperImageDataUrl = result.dataUrl;
         state.paperImageMemoDataUrl = result.memoDataUrl || '';
         trackEvent('paper_image_load');
-        state.paperImageMemoLayerCount = Number(result.memoLayerCount || 0);
         if (state.paperImageMemoDataUrl) state.showPsdMemo = true;
         state.paperImageName = file.name || 'paper image';
-        state.paperImageMeta = result.meta || '';
         setPaperImageSourceSize(Number(result.width) || 0, Number(result.height) || 0);
         state.inbetweenColumnCount = 0;
         state.showTemplate = false;
@@ -23836,7 +23706,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         createdAt:new Date().toISOString(),
         header:content.header,
         ui:{
-          lang:state.lang,
           inputMode:'text',
           currentPreviewPage:state.currentPreviewPage || 0,
           totalPages:state.totalPages || 1,
@@ -23936,6 +23805,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       let blob, filename;
       try {
         if (state.loadedWorkImagesOmitted && !(await confirmSaveWithOmittedImages())) { setExportStatus(ioText('canceled')); return; }
+        commitTypedCommand();
         if (flushPendingCommandInputRender()) flushQueuedRender();
         const payload = collectCurrentSettingsPayload();
         filename = makeFilenameBase('settei') + '.json';
@@ -23977,7 +23847,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       array(csv.columnOrder, 'csv.columnOrder', scalar); array(csv.selectedColumns, 'csv.selectedColumns', scalar); record(csv.columnRoles,'csv.columnRoles');
       ['originalText','originalEncoding','loadedMode'].forEach(function(key){ scalar(csv[key], 'csv.' + key); });
       const paper = copy.paper || {};
-      ['imageDataUrl','memoDataUrl','imageName','imageMeta','imagePixelInfo','memoryId'].forEach(function(key){ scalar(paper[key], 'paper.' + key); });
+      ['imageDataUrl','memoDataUrl','imageName','memoryId'].forEach(function(key){ scalar(paper[key], 'paper.' + key); });
       record(paper.generatedOutput, 'paper.generatedOutput');
       if(paper.generatedOutput) {
         record(paper.generatedOutput.modes, 'paper.generatedOutput.modes');
@@ -24111,13 +23981,12 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     function prepareCurrentSettingsPayload(payload) {
       const snapshot = createDocumentSnapshot();
-      Object.assign(snapshot.state, { lang:state.lang, sheetZoom:state.sheetZoom });
-      Object.assign(snapshot.inputs, readSheetInputs(['languageSelect','exportFormatSelect']));
+      snapshot.state.sheetZoom = state.sheetZoom;
+      Object.assign(snapshot.inputs, readSheetInputs(SHEET_MODE_INPUTS));
       withSheetSnapshot(snapshot, function(){
         const ui = payload.ui || {};
         const input = payload.input || {};
         state.loadedWorkImagesOmitted = !!payload.imagesOmitted;
-        if (ui.lang && getSheetInputNode('languageSelect')) getSheetInputNode('languageSelect').value = ui.lang;
         if (ui.exportFormat) getSheetInputNode('exportFormatSelect').value = ui.exportFormat;
         if (ui.sheetZoom !== undefined) state.sheetZoom = clampSheetZoom(ui.sheetZoom);
         state.cellTextScale = clampCellTextScale(ui.cellTextScale != null ? ui.cellTextScale : (ui.cellReadabilityLarge ? CELL_TEXT_SCALE.max : CELL_TEXT_SCALE.base));
@@ -24183,7 +24052,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       syncMemoSizePresets();
       saveHeaderMemoryNow();
       queueSavePaperMemory();
-      updateLanguage({ render:false });
+      refreshLoadedSettingsSelect();
       applySheetZoom();
       prepareLoadedTextMemos(payload);
       render();
@@ -24262,7 +24131,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function cutFolderSkipsDir(name) {
-      return CUT_FOLDER_SKIP_DIRS.test(cutFolderCompactKey(name)) || /^_t\d+$/i.test(String(name || '').normalize('NFKC'));
+      return CUT_FOLDER_SKIP_DIRS.test(cutFolderCompactKey(name)) || /^_(t\d+|camera)$/i.test(String(name || '').normalize('NFKC'));
     }
 
     function cutFolderTokens(text) {
@@ -24554,7 +24423,11 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       }
       const layers = entry && !isPaper ? getInputLayers() : null;
       const names = layers ? layers.map(function(l){ return l.name; }) : [];
-      entries.forEach(function(e){ e.info = classifyCutFolderFile(e.path, names); });
+      const exported = /^(.*\/)?sheet_([^\/]+)\.json$/i.exec(entry ? entry.path : '');
+      entries.forEach(function(e){
+        const isSheetImage = exported && e.path.startsWith((exported[1] || '') + exported[2]) && /^(_\d+)?\.png$/i.test(e.path.slice((exported[1] || '').length + exported[2].length));
+        e.info = isSheetImage ? { kind:'paper' } : classifyCutFolderFile(e.path, names);
+      });
       const report = layers ? buildCutFolderReport(layers, entries) : null;
       openCutFolderReportDialog(cutFolderReportText(report, meta));
     }
@@ -24656,9 +24529,11 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const imported = sourceMode === 'tvpaint' ? convertTvpaintRowsToPseudoCsv(parsedRows) : { rows:parsedRows, columns:[] };
         state.csvLoadedMode = sourceMode; state.tvpaintCellSourceColumns = imported.columns;
         setupCsvState(imported.rows);
-        state.tvpaintCellSourceColumns.forEach(function(source){
-          if (shouldFilterTvpaintLayer(source.name)) setCsvColumnRole({ index:source.pseudoIndex }, 'hidden');
-        });
+        const passes = function(judge){ return state.csvColumns.filter(function(col){ return judge(col.name, sourceMode === 'tvpaint'); }); };
+        const hasCell = function(cols){ return cols.some(function(col){ return defaultLayerNameRole(col.name) === 'original'; }); };
+        const main = passes(sheetLayerNameCheckedByDefault), withRevisions = passes(sheetLayerNameBelongs);
+        const checked = new Set(hasCell(main) || !hasCell(withRevisions) ? main : withRevisions);
+        state.csvColumns.forEach(function(col){ if (!checked.has(col)) setCsvColumnRole(col, 'hidden'); });
         if (options && options.columns) state.csvColumns.forEach(function(col){
           const chosen = options.columns[String(col.index)];
           if (!chosen) return;
@@ -24741,7 +24616,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
               const pick={name:col.name,role:draft.state.csvColumnRoles[String(index)]}; columns[String(index)]=pick;
               const row=document.createElement('div'); row.className='clip-import-row';
               const check=document.createElement('input');check.type='checkbox';check.checked=pick.role!=='hidden';check.setAttribute('aria-label',col.name);row.appendChild(check);
-              let enabledRole=pick.role==='hidden'?'original':pick.role;
+              let enabledRole=defaultLayerNameRole(col.name); if(enabledRole==='hidden')enabledRole='original';
               const role=document.createElement('select'); role.setAttribute('aria-label',csvImportText('role'));
               appendSelectOptions(role,getCsvColumnRoleOptions());
               role.value=pick.role; role.addEventListener('change',function(){pick.role=role.value;check.checked=pick.role!=='hidden';if(check.checked)enabledRole=pick.role;sync();});
@@ -25128,13 +25003,17 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       });
     }
 
-    function clipSheetRowCheckedByDefault(item) {
-      if (!item || item.kind !== 'cel' || item.aside) return false;
-      if (item.failure || !item.parentVisible) return false;
-      if (clipSheetIsReferenceName(item.name)) return false;
-      return defaultLayerNameRole(item.name) !== 'hidden';
+    function sheetLayerNameBelongs(name, tvpaint) {
+      return !(tvpaint && tvppSheetIsAsideLayerName(name)) && !clipSheetIsReferenceName(name) && defaultLayerNameRole(name) !== 'hidden';
     }
 
+    function sheetLayerNameCheckedByDefault(name, tvpaint) {
+      return sheetLayerNameBelongs(name, tvpaint) && !sheetLayerRevisionInfo(name);
+    }
+
+    function clipSheetRowCheckedByDefault(item) {
+      return item.kind === 'cel' && !item.failure && item.parentVisible && !item.aside && sheetLayerNameCheckedByDefault(item.name);
+    }
 
     const SHEET_NAME_EPISODE_WORDS = /^(OP|ED|SP|PV|MV|NC|[A-E])$/i;
 
@@ -25220,6 +25099,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       return { checks:checks, generation:generation, explicitGeneration:Boolean(match[2]) };
     }
 
+    function normalizeCutNumber(value) {
+      return String(value || '').trim().replace(/(^|-)[cC](?=\d)/g, '$1');
+    }
+
     function parseSheetFileNameIdentity(fileName) {
       const tokens = String(fileName || '').replace(/\.[^.]+$/, '').split('_').filter(function(token, index, all) {
         return token !== '' || index < all.length - 1;
@@ -25230,7 +25113,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         if (SHEET_NAME_CUT_RE.test(tokens[i])) { cutIndex = i; break; }
       }
       if (cutIndex === -1) return null;
-      const cut = tokens[cutIndex].replace(/^[cC](?=\d)/, '');
+      const cut = normalizeCutNumber(tokens[cutIndex]);
       const process = tokens.slice(cutIndex + 1).join('_');
       let head = tokens.slice(0, cutIndex);
       let episode = '';
@@ -25247,7 +25130,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function readSharedCutTimelines(reads) {
-      const cuts = Array.from(new Set(reads.map(function(read){ return String(read.timeline.TimeLineName || '').trim(); })));
+      const cuts = Array.from(new Set(reads.map(function(read){ return normalizeCutNumber(read.timeline.TimeLineName); })));
       return cuts.length > 1 && cuts.every(function(cut){ return SHEET_NAME_CUT_RE.test(cut); }) ? cuts : [];
     }
 
@@ -25308,10 +25191,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     function clipSheetText(key, values, app) {
       const docs = {
-        en:{ preroll:"Frames before the cut are hidden; turn them on in the paper panel.", paperFailed:"Paper failed to load; the sheet was imported. See the paper panel for details.", paperCanceled:"Paper canceled; the current paper was kept.", sideHidden:"Hidden in TVPaint ({count})", paperPreviewFallback:"Could not composite at full size. The saved preview ({width}×{height}) may blur lines and text. Import that preview? For full quality, cancel and choose a PNG exported from CLIP STUDIO PAINT.", paperPreviewContinue:"Import preview", paperPreviewMeta:"CLIP preview {width}×{height} · not full resolution", paperCompositeUnsupported:"This CLIP needs layer effects that cannot be reproduced for paper import. Export a merged PNG or PSD from CLIP STUDIO PAINT.", orderTitle:"Cel order",  paperAnimation:"This CLIP has an animation timeline and may not be a paper template. Import its saved composite as paper? To read cel timing, cancel and drop it onto the sheet preview.", paperContinue:"Import as paper", paperFullMissing:"The full-size CLIP composite is unavailable. Export a PNG or PSD from CLIP STUDIO PAINT and choose that file.", revisionE:"Episode director", revisionS:"Animation director", revisionSS:"Chief animation director", revisionK:"Director", numberingAuto:'Instance names not set', numberingMixed:'Some instance names not set', numberingDetail:'Automatic numbers (source frames): {values}', cutReference:'Cut-number reference', revision:'Revision: {name}', revisionGeneration:' · round {count}', sideUnread:'No exposures or unreadable ({count})', sideAside:'Background and reference ({count})', sideOffstage:'Cels from another step ({count})', paper:'Paper', paperDrop:'Choose or drop paper image', paperKeep:'Not selected · keep current paper', paperChosen:'Will be replaced with {name}', identity:'Work info', identityTitle:'Title', identityEpisode:'Ep.', identityCut:'Cut no.', identityStage:'Stage name', identityStageHint:'The stage name is given to the first stage only.', tidyNumbers:'Edit drawing numbers', pickedRows:'{count} picked', blockedStart:'starts at frame {start} — not supported yet', allBlocked:'Every timeline in this file starts at a frame other than 0. That layout has not been verified, so nothing was loaded.', noExposure:'No drawing exposures on this timeline', failed:'could not be read: {error}', oddTiming:'Non-24 fps timelines: {count} ({fps} fps). Frame counts were preserved.', title:'Read a sheet from {app}', timelines:'Timelines', timelineHint:'Each timeline you pick becomes one stage.', rows:'Rows to load', komaNames:"Drawing names and numbers", renumber:'Renumber', manualInput:'Manual input', resetOriginal:'Restore original values', name:'Name', role:'Role', confirm:'Load', cancel:'Cancel', cel:'cel', hidden:'hidden in {app}', empty:'No rows that can be read as cels were found in this file.', reading:'Reading the {app} file…', loaded:'{app} loaded: {name} · {stages} stage(s)' },
-        ja:{ preroll:"カット前のコマは非表示です。用紙欄で表示できます。", paperFailed:"用紙の読み込みに失敗しました。シートは読み込み済みです。用紙欄で詳細を確認してください。", paperCanceled:"用紙の読込はキャンセルしました。現在の用紙を保持しています。", sideHidden:"TVPaintで非表示（{count}）", paperPreviewFallback:"原寸で合成できませんでした。保存されたプレビュー（{width}×{height}）を使うと線や文字がぼやける場合があります。プレビューを使いますか？原寸が必要な場合はキャンセルし、CLIP STUDIO PAINTから書き出したPNGを選んでください。", paperPreviewContinue:"プレビューを使う", paperPreviewMeta:"CLIPプレビュー {width}×{height} · 原寸ではありません", paperCompositeUnsupported:"このCLIPには用紙取り込みで再現できないレイヤー効果があります。CLIP STUDIO PAINTから合成済みのPNGまたはPSDを書き出してください。", orderTitle:"セルの並び",  paperAnimation:"このCLIPにはアニメーションのタイムラインがあり、用紙ではない可能性があります。保存時の合成画像を用紙として読み込みますか？セルの配置を読む場合はキャンセルしてシートプレビューに置いてください。", paperContinue:"用紙として読み込む", paperFullMissing:"CLIPの原寸合成画像を読み取れません。CLIP STUDIO PAINTからPNGまたはPSDを書き出して選んでください。", revisionE:"演出", revisionS:"作監", revisionSS:"総作監", revisionK:"監督", numberingAuto:'インスタンス名未設定', numberingMixed:'一部インスタンス名未設定', numberingDetail:'自動番号（元のフレーム）：{values}', cutReference:'カット番号の参考レイヤー', revision:'修正工程：{name}', revisionGeneration:' · {count}次', sideUnread:"セル指定なし・読込失敗（{count}）", sideAside:'背景・参考（{count}）', sideOffstage:'他工程のセル（{count}）', paper:'用紙', paperDrop:'用紙画像を選択・ドロップ', paperKeep:'未選択 · 現在の用紙を使用', paperChosen:'{name} に差し替えます', identity:'作品情報', identityTitle:'作品名', identityEpisode:'話数', identityCut:'カット番号', identityStage:'段階名', identityStageHint:'段階名は最初の段階だけに付きます。', tidyNumbers:'セル番号を整える', pickedRows:'選択 {count}', blockedStart:'{start} フレーム開始 — 未対応', allBlocked:'このファイルのタイムラインはすべて0フレーム以外から始まります。未確認の並びのため読み込みませんでした。', noExposure:"このタイムラインにセル指定なし", failed:'読み取れませんでした：{error}', oddTiming:'24fps でないタイムラインが {count} 件あります（{fps}fps）。コマ数はそのまま移しました。', title:'{app} からシートを読む', timelines:'タイムライン', timelineHint:'選んだタイムラインごとに段階が1つ作られます。', rows:'読み込む行', komaNames:"セル名・番号", renumber:'順番に振り直す', manualInput:'手入力', resetOriginal:'元に戻す', name:'名前', role:'役割', confirm:'読み込む', cancel:'キャンセル', cel:'セル', hidden:'{app} で非表示', empty:'このファイルにセルとして読める行が見つかりませんでした。', reading:'{app} のファイルを読み込み中…', loaded:'{app} のファイルを読み込みました：{name} · 段階 {stages}個' },
-        ko:{ preroll:"컷 시작 전 코마는 숨겨져 있습니다. 용지 영역에서 표시할 수 있습니다.", paperFailed:"용지를 읽지 못했습니다. 시트는 불러왔습니다. 용지 영역에서 원인을 확인하세요.", paperCanceled:"용지 불러오기를 취소해 현재 용지를 유지했습니다.", sideHidden:"TVPaint에서 비표시 ({count})", paperPreviewFallback:"원본 크기로 합성하지 못했습니다. 저장된 미리보기({width}×{height})로 가져오면 선이나 글자가 흐려질 수 있습니다. 미리보기를 사용할까요? 원본 품질이 필요하면 취소하고 CLIP STUDIO PAINT에서 출력한 PNG를 골라 주세요.", paperPreviewContinue:"미리보기로 가져오기", paperPreviewMeta:"CLIP 미리보기 {width}×{height} · 원본 해상도 아님", paperCompositeUnsupported:"이 CLIP에는 용지 불러오기에서 재현할 수 없는 레이어 효과가 있습니다. CLIP STUDIO PAINT에서 합성된 PNG 또는 PSD로 출력해 주세요.", orderTitle:"셀 순서",  paperAnimation:"애니메이션 타임라인이 있는 CLIP이라 용지 파일이 아닐 수 있습니다. 저장 당시 합성 이미지를 용지로 가져올까요? 셀 배치를 읽으려면 취소하고 시트 미리보기에 놓아 주세요.", paperContinue:"용지로 가져오기", paperFullMissing:"CLIP 원본 크기 합성 이미지가 없습니다. CLIP STUDIO PAINT에서 PNG 또는 PSD로 출력한 파일을 골라 주세요.", revisionE:"연출", revisionS:"작감", revisionSS:"총작감", revisionK:"감독", numberingAuto:'인스턴스 이름 미지정', numberingMixed:'일부 인스턴스 이름 미지정', numberingDetail:'자동 번호(원본 프레임): {values}', cutReference:'컷번호 참고 레이어', revision:"수정 공정: {name}", revisionGeneration:' · {count}차', sideUnread:"셀 지정 없음·읽기 실패 ({count})", sideAside:'배경 · 참고 ({count})', sideOffstage:'다른 공정의 셀 ({count})', paper:'용지', paperDrop:'용지 이미지 선택 · 드롭', paperKeep:'미선택 · 현재 용지 유지', paperChosen:'{name} 으로 바꿉니다', identity:'작품 정보', identityTitle:'작품명', identityEpisode:'화수', identityCut:'컷번호', identityStage:'단계 이름', identityStageHint:'단계 이름은 첫 단계에만 붙습니다.', tidyNumbers:'셀 번호 다듬기', pickedRows:'고른 행 {count}', blockedStart:'{start} 프레임에서 시작 — 아직 지원하지 않음', allBlocked:'이 파일의 타임라인이 전부 0프레임이 아닌 자리에서 시작합니다. 확인되지 않은 배치라 아무것도 읽지 않았습니다.', noExposure:"이 타임라인에 셀 지정 없음", failed:'읽지 못했습니다: {error}', oddTiming:'24fps가 아닌 타임라인이 {count}개 있습니다({fps}fps). 프레임 수는 그대로 옮겼습니다.', title:'{app}에서 시트 읽기', timelines:'타임라인', timelineHint:'고른 타임라인마다 단계가 하나씩 만들어집니다.', rows:'가져올 행', komaNames:"그림 이름/번호", renumber:"순서대로 번호 매기기", manualInput:'수동 입력', resetOriginal:'원본 복원', name:'이름', role:'역할', confirm:'불러오기', cancel:'취소', cel:'셀', hidden:'{app}에서 숨김', empty:'이 파일에서 셀로 읽을 줄을 찾지 못했습니다.', reading:'{app} 파일을 읽는 중…', loaded:'{app} 파일을 읽었습니다: {name} · 단계 {stages}개' },
-        zh:{ preroll:"镜头开始前的画格已隐藏，可在纸张区域中显示。", paperFailed:"纸张读取失败，摄影表已导入。请在纸张区域查看原因。", paperCanceled:"已取消纸张读取，保留当前纸张。", sideHidden:"在TVPaint中隐藏（{count}）", paperPreviewFallback:"无法以原尺寸合成。使用保存的预览（{width}×{height}）可能使线条和文字模糊。要导入预览吗？如需原始质量，请取消并选择从CLIP STUDIO PAINT导出的PNG。", paperPreviewContinue:"导入预览", paperPreviewMeta:"CLIP预览 {width}×{height} · 非原始分辨率", paperCompositeUnsupported:"此CLIP含有纸张导入无法重现的图层效果。请从CLIP STUDIO PAINT导出合成后的PNG或PSD。", orderTitle:"图层顺序",  paperAnimation:"此CLIP包含动画时间轴，可能不是纸张模板。要将保存时的合成图像作为纸张导入吗？如需读取图层的时间配置，请取消并拖到摄影表预览中。", paperContinue:"作为纸张导入", paperFullMissing:"无法读取CLIP的原尺寸合成图像。请从CLIP STUDIO PAINT导出PNG或PSD后选择该文件。", revisionE:"演出", revisionS:"作画监督", revisionSS:"总作画监督", revisionK:"导演", numberingAuto:'未设置实例名称', numberingMixed:'部分实例名称未设置', numberingDetail:'自动编号（原始帧）：{values}', cutReference:'镜头编号参考图层', revision:'修正工序：{name}', revisionGeneration:' · 第{count}次', sideUnread:"未指定画稿曝光或读取失败（{count}）", sideAside:'背景 · 参考（{count}）', sideOffstage:"其他工序的图层（{count}）", paper:'纸张', paperDrop:'选择或拖入纸张图像', paperKeep:'未选择 · 保留当前纸张', paperChosen:'将替换为 {name}', identity:'作品信息', identityTitle:'作品名', identityEpisode:'集数', identityCut:'镜号', identityStage:'阶段名', identityStageHint:'阶段名仅用于第一个阶段。', tidyNumbers:"整理画稿编号", pickedRows:'已选 {count}', blockedStart:'从第 {start} 帧开始 — 尚不支持', allBlocked:'此文件的时间轴都不是从第 0 帧开始。该排列尚未验证，因此未读取任何内容。', noExposure:"此时间轴未指定画稿曝光", failed:'无法读取：{error}', oddTiming:'有 {count} 条时间轴不是 24 fps（{fps} fps）。已保留原帧数。', title:'从 {app} 读取摄影表', timelines:'时间轴', timelineHint:'所选的每条时间轴都会生成一个阶段。', rows:'要读取的行', komaNames:"画稿名称/编号", renumber:'按顺序重编', manualInput:'手动输入', resetOriginal:'恢复原值', name:'名称', role:'用途', confirm:'读取', cancel:'取消', cel:"图层", hidden:'在 {app} 中隐藏', empty:"此文件中没有可导入的画稿图层。", reading:'正在读取 {app} 文件…', loaded:'已读取 {app} 文件：{name} · {stages} 个阶段' }
+        en:{ preroll:"Frames before the cut are hidden; turn them on in the paper panel.", paperFailed:"Paper failed to load; the sheet was imported. See the paper panel for details.", paperCanceled:"Paper canceled; the current paper was kept.", sideHidden:"Hidden in TVPaint ({count})", paperPreviewFallback:"Could not composite at full size. The saved preview ({width}×{height}) may blur lines and text. Import that preview? For full quality, cancel and choose a PNG exported from CLIP STUDIO PAINT.", paperPreviewContinue:"Import preview", paperCompositeUnsupported:"This CLIP needs layer effects that cannot be reproduced for paper import. Export a merged PNG or PSD from CLIP STUDIO PAINT.", orderTitle:"Cel order",  paperAnimation:"This CLIP has an animation timeline and may not be a paper template. Import its saved composite as paper? To read cel timing, cancel and drop it onto the sheet preview.", paperContinue:"Import as paper", paperFullMissing:"The full-size CLIP composite is unavailable. Export a PNG or PSD from CLIP STUDIO PAINT and choose that file.", revisionE:"Episode director", revisionS:"Animation director", revisionSS:"Chief animation director", revisionK:"Director", numberingAuto:'Instance names not set', numberingMixed:'Some instance names not set', numberingDetail:'Automatic numbers (source frames): {values}', cutReference:'Cut-number reference', revision:'Revision: {name}', revisionGeneration:' · round {count}', sideUnread:'No exposures or unreadable ({count})', sideAside:'Background and reference ({count})', sideOffstage:'Cels from another step ({count})', paper:'Paper', paperDrop:'Choose or drop paper image', paperKeep:'Not selected · keep current paper', paperChosen:'Will be replaced with {name}', identity:'Work info', identityTitle:'Title', identityEpisode:'Ep.', identityCut:'Cut no.', identityStage:'Stage name', identityStageHint:'The stage name is given to the first stage only.', tidyNumbers:'Edit drawing numbers', pickedRows:'{count} picked', blockedStart:'starts at frame {start} — not supported yet', allBlocked:'Every timeline in this file starts at a frame other than 0. That layout has not been verified, so nothing was loaded.', noExposure:'No drawing exposures on this timeline', failed:'could not be read: {error}', oddTiming:'Non-24 fps timelines: {count} ({fps} fps). Frame counts were preserved.', title:'Read a sheet from {app}', timelines:'Timelines', timelineHint:'Each timeline you pick becomes one stage.', rows:'Rows to load', komaNames:"Drawing names and numbers", renumber:'Renumber', manualInput:'Manual input', resetOriginal:'Restore original values', name:'Name', role:'Role', confirm:'Load', cancel:'Cancel', cel:'cel', hidden:'hidden in {app}', empty:'No rows that can be read as cels were found in this file.', reading:'Reading the {app} file…', loaded:'{app} loaded: {name} · {stages} stage(s)' },
+        ja:{ preroll:"カット前のコマは非表示です。用紙欄で表示できます。", paperFailed:"用紙の読み込みに失敗しました。シートは読み込み済みです。用紙欄で詳細を確認してください。", paperCanceled:"用紙の読込はキャンセルしました。現在の用紙を保持しています。", sideHidden:"TVPaintで非表示（{count}）", paperPreviewFallback:"原寸で合成できませんでした。保存されたプレビュー（{width}×{height}）を使うと線や文字がぼやける場合があります。プレビューを使いますか？原寸が必要な場合はキャンセルし、CLIP STUDIO PAINTから書き出したPNGを選んでください。", paperPreviewContinue:"プレビューを使う", paperCompositeUnsupported:"このCLIPには用紙取り込みで再現できないレイヤー効果があります。CLIP STUDIO PAINTから合成済みのPNGまたはPSDを書き出してください。", orderTitle:"セルの並び",  paperAnimation:"このCLIPにはアニメーションのタイムラインがあり、用紙ではない可能性があります。保存時の合成画像を用紙として読み込みますか？セルの配置を読む場合はキャンセルしてシートプレビューに置いてください。", paperContinue:"用紙として読み込む", paperFullMissing:"CLIPの原寸合成画像を読み取れません。CLIP STUDIO PAINTからPNGまたはPSDを書き出して選んでください。", revisionE:"演出", revisionS:"作監", revisionSS:"総作監", revisionK:"監督", numberingAuto:'インスタンス名未設定', numberingMixed:'一部インスタンス名未設定', numberingDetail:'自動番号（元のフレーム）：{values}', cutReference:'カット番号の参考レイヤー', revision:'修正工程：{name}', revisionGeneration:' · {count}次', sideUnread:"セル指定なし・読込失敗（{count}）", sideAside:'背景・参考（{count}）', sideOffstage:'他工程のセル（{count}）', paper:'用紙', paperDrop:'用紙画像を選択・ドロップ', paperKeep:'未選択 · 現在の用紙を使用', paperChosen:'{name} に差し替えます', identity:'作品情報', identityTitle:'作品名', identityEpisode:'話数', identityCut:'カット番号', identityStage:'段階名', identityStageHint:'段階名は最初の段階だけに付きます。', tidyNumbers:'セル番号を整える', pickedRows:'選択 {count}', blockedStart:'{start} フレーム開始 — 未対応', allBlocked:'このファイルのタイムラインはすべて0フレーム以外から始まります。未確認の並びのため読み込みませんでした。', noExposure:"このタイムラインにセル指定なし", failed:'読み取れませんでした：{error}', oddTiming:'24fps でないタイムラインが {count} 件あります（{fps}fps）。コマ数はそのまま移しました。', title:'{app} からシートを読む', timelines:'タイムライン', timelineHint:'選んだタイムラインごとに段階が1つ作られます。', rows:'読み込む行', komaNames:"セル名・番号", renumber:'順番に振り直す', manualInput:'手入力', resetOriginal:'元に戻す', name:'名前', role:'役割', confirm:'読み込む', cancel:'キャンセル', cel:'セル', hidden:'{app} で非表示', empty:'このファイルにセルとして読める行が見つかりませんでした。', reading:'{app} のファイルを読み込み中…', loaded:'{app} のファイルを読み込みました：{name} · 段階 {stages}個' },
+        ko:{ preroll:"컷 시작 전 코마는 숨겨져 있습니다. 용지 영역에서 표시할 수 있습니다.", paperFailed:"용지를 읽지 못했습니다. 시트는 불러왔습니다. 용지 영역에서 원인을 확인하세요.", paperCanceled:"용지 불러오기를 취소해 현재 용지를 유지했습니다.", sideHidden:"TVPaint에서 비표시 ({count})", paperPreviewFallback:"원본 크기로 합성하지 못했습니다. 저장된 미리보기({width}×{height})로 가져오면 선이나 글자가 흐려질 수 있습니다. 미리보기를 사용할까요? 원본 품질이 필요하면 취소하고 CLIP STUDIO PAINT에서 출력한 PNG를 골라 주세요.", paperPreviewContinue:"미리보기로 가져오기", paperCompositeUnsupported:"이 CLIP에는 용지 불러오기에서 재현할 수 없는 레이어 효과가 있습니다. CLIP STUDIO PAINT에서 합성된 PNG 또는 PSD로 출력해 주세요.", orderTitle:"셀 순서",  paperAnimation:"애니메이션 타임라인이 있는 CLIP이라 용지 파일이 아닐 수 있습니다. 저장 당시 합성 이미지를 용지로 가져올까요? 셀 배치를 읽으려면 취소하고 시트 미리보기에 놓아 주세요.", paperContinue:"용지로 가져오기", paperFullMissing:"CLIP 원본 크기 합성 이미지가 없습니다. CLIP STUDIO PAINT에서 PNG 또는 PSD로 출력한 파일을 골라 주세요.", revisionE:"연출", revisionS:"작감", revisionSS:"총작감", revisionK:"감독", numberingAuto:'인스턴스 이름 미지정', numberingMixed:'일부 인스턴스 이름 미지정', numberingDetail:'자동 번호(원본 프레임): {values}', cutReference:'컷번호 참고 레이어', revision:"수정 공정: {name}", revisionGeneration:' · {count}차', sideUnread:"셀 지정 없음·읽기 실패 ({count})", sideAside:'배경 · 참고 ({count})', sideOffstage:'다른 공정의 셀 ({count})', paper:'용지', paperDrop:'용지 이미지 선택 · 드롭', paperKeep:'미선택 · 현재 용지 유지', paperChosen:'{name} 으로 바꿉니다', identity:'작품 정보', identityTitle:'작품명', identityEpisode:'화수', identityCut:'컷번호', identityStage:'단계 이름', identityStageHint:'단계 이름은 첫 단계에만 붙습니다.', tidyNumbers:'셀 번호 다듬기', pickedRows:'고른 행 {count}', blockedStart:'{start} 프레임에서 시작 — 아직 지원하지 않음', allBlocked:'이 파일의 타임라인이 전부 0프레임이 아닌 자리에서 시작합니다. 확인되지 않은 배치라 아무것도 읽지 않았습니다.', noExposure:"이 타임라인에 셀 지정 없음", failed:'읽지 못했습니다: {error}', oddTiming:'24fps가 아닌 타임라인이 {count}개 있습니다({fps}fps). 프레임 수는 그대로 옮겼습니다.', title:'{app}에서 시트 읽기', timelines:'타임라인', timelineHint:'고른 타임라인마다 단계가 하나씩 만들어집니다.', rows:'가져올 행', komaNames:"그림 이름/번호", renumber:"순서대로 번호 매기기", manualInput:'수동 입력', resetOriginal:'원본 복원', name:'이름', role:'역할', confirm:'불러오기', cancel:'취소', cel:'셀', hidden:'{app}에서 숨김', empty:'이 파일에서 셀로 읽을 줄을 찾지 못했습니다.', reading:'{app} 파일을 읽는 중…', loaded:'{app} 파일을 읽었습니다: {name} · 단계 {stages}개' },
+        zh:{ preroll:"镜头开始前的画格已隐藏，可在纸张区域中显示。", paperFailed:"纸张读取失败，摄影表已导入。请在纸张区域查看原因。", paperCanceled:"已取消纸张读取，保留当前纸张。", sideHidden:"在TVPaint中隐藏（{count}）", paperPreviewFallback:"无法以原尺寸合成。使用保存的预览（{width}×{height}）可能使线条和文字模糊。要导入预览吗？如需原始质量，请取消并选择从CLIP STUDIO PAINT导出的PNG。", paperPreviewContinue:"导入预览", paperCompositeUnsupported:"此CLIP含有纸张导入无法重现的图层效果。请从CLIP STUDIO PAINT导出合成后的PNG或PSD。", orderTitle:"图层顺序",  paperAnimation:"此CLIP包含动画时间轴，可能不是纸张模板。要将保存时的合成图像作为纸张导入吗？如需读取图层的时间配置，请取消并拖到摄影表预览中。", paperContinue:"作为纸张导入", paperFullMissing:"无法读取CLIP的原尺寸合成图像。请从CLIP STUDIO PAINT导出PNG或PSD后选择该文件。", revisionE:"演出", revisionS:"作画监督", revisionSS:"总作画监督", revisionK:"导演", numberingAuto:'未设置实例名称', numberingMixed:'部分实例名称未设置', numberingDetail:'自动编号（原始帧）：{values}', cutReference:'镜头编号参考图层', revision:'修正工序：{name}', revisionGeneration:' · 第{count}次', sideUnread:"未指定画稿曝光或读取失败（{count}）", sideAside:'背景 · 参考（{count}）', sideOffstage:"其他工序的图层（{count}）", paper:'纸张', paperDrop:'选择或拖入纸张图像', paperKeep:'未选择 · 保留当前纸张', paperChosen:'将替换为 {name}', identity:'作品信息', identityTitle:'作品名', identityEpisode:'集数', identityCut:'镜号', identityStage:'阶段名', identityStageHint:'阶段名仅用于第一个阶段。', tidyNumbers:"整理画稿编号", pickedRows:'已选 {count}', blockedStart:'从第 {start} 帧开始 — 尚不支持', allBlocked:'此文件的时间轴都不是从第 0 帧开始。该排列尚未验证，因此未读取任何内容。', noExposure:"此时间轴未指定画稿曝光", failed:'无法读取：{error}', oddTiming:'有 {count} 条时间轴不是 24 fps（{fps} fps）。已保留原帧数。', title:'从 {app} 读取摄影表', timelines:'时间轴', timelineHint:'所选的每条时间轴都会生成一个阶段。', rows:'要读取的行', komaNames:"画稿名称/编号", renumber:'按顺序重编', manualInput:'手动输入', resetOriginal:'恢复原值', name:'名称', role:'用途', confirm:'读取', cancel:'取消', cel:"图层", hidden:'在 {app} 中隐藏', empty:"此文件中没有可导入的画稿图层。", reading:'正在读取 {app} 文件…', loaded:'已读取 {app} 文件：{name} · {stages} 个阶段' }
       };
       return formatSheetMessage(docs, key, Object.assign({app:app || CLIP_SHEET_APPS.clip}, values));
     }
@@ -25322,7 +25205,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const revision = sheetLayerRevisionInfo(item.name);
       const nativeHidden = source === 'tvpp' && item.visible === false;
       return { cutReference:cutReference, revision:revision, nativeHidden:nativeHidden, pick:{
-        checked: !nativeHidden && !cutReference && !revision && clipSheetRowCheckedByDefault(item),
+        checked: !nativeHidden && !cutReference && clipSheetRowCheckedByDefault(item),
         name: item.name,
         order: count - 1 - index,
         role: cutReference ? 'hidden' : defaultLayerNameRole(item.name),
@@ -25478,6 +25361,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           if (target < 0) return;
           items.splice(target + (after ? 1 : 0), 0, item);
           items.forEach(function(row, index){ map[row.mainId].order = index; });
+          if (normalizeTextCommandRole(map[id].role) === 'cell') placement.select('source');
           renderOrderPreview();
           const focus = Array.from(orderPreview.querySelectorAll('button')).find(function(button){ return button.dataset.orderId === String(id); });
           if (focus) { focus.focus({ preventScroll:true }); focus.scrollIntoView({ block:'nearest', inline:'nearest' }); }
@@ -25793,9 +25677,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         state.currentPreviewPage = 0;
         stages.forEach(function(entry, index) {
           if (index > 0) pushNewSheetStage(SHEET_STAGE_CUSTOM_CODE, entry.label);
-          if (getSharedCutNumbers().includes(entry.label)) {
-            getSheetInputNode('cutNo').value = entry.label;
-            if (stages.length > 1) Object.assign(getActiveSheetStage(), { code:SHEET_STAGE_CUSTOM_CODE, customLabel:entry.label });
+          const cut = getSharedCutNumbers().find(function(no){ return normalizeCutNumber(no) === normalizeCutNumber(entry.label); });
+          if (cut) {
+            getSheetInputNode('cutNo').value = cut;
+            if (stages.length > 1) Object.assign(getActiveSheetStage(), { code:SHEET_STAGE_CUSTOM_CODE, customLabel:cut });
           }
           const previousText = getCommandTextValue(), previousDuration = getDurationFrameCount();
           resetImportedTimelineState();
@@ -25954,14 +25839,14 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const pasted = payload.pastedImages || {};
       const hasPasted = Object.keys(pasted).some(function(key){ return !!(pasted[key] || []).length; });
       if (!paper.imageDataUrl && !paper.memoDataUrl && !hasPasted) {
-        return { id:item.id, filename:item.filename, label:item.label, payload:payload };
+        return { id:item.id, filename:item.filename, label:item.label, added:item.added, payload:payload };
       }
       const light = Object.assign({}, payload, {
         paper:Object.assign({}, paper, { imageDataUrl:'', memoDataUrl:'' }),
         pastedImages:{},
         imagesOmitted:true
       });
-      return { id:item.id, filename:item.filename, label:item.label, payload:light };
+      return { id:item.id, filename:item.filename, label:item.label, added:item.added, payload:light };
     }
 
     function resetSheetTransientState(options) {
@@ -26109,6 +25994,10 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       state.loadedSettingsFiles = Array.from(new Map(items.concat(incoming).map(function(item){ return [item.filename,item]; })).values());
     }
 
+    function getAddedWorkLibraryItems() {
+      return state.loadedSettingsFiles.filter(function(item){ return item.added; });
+    }
+
     async function updateSavedWorkLibraryItem(fileHandle, payload) {
       const directory = state.loadedSettingsDirectoryHandle;
       const path = directory && await directory.resolve(fileHandle).catch(function(){ return null; });
@@ -26228,12 +26117,12 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
           const payload = JSON.parse(text);
           if (!isCurrentSettingsPayload(payload)) continue;
           const name = file.webkitRelativePath || file.name;
-          incoming.push(makeWorkLibraryItem(name, payload));
+          incoming.push(Object.assign(makeWorkLibraryItem(name, payload), { added:!replace }));
         } catch (err) { errors.push(err); }
       }
       if (generation !== settingsDirectoryGeneration) return;
       if (incoming.length) {
-        mergeWorkLibraryItems(replace ? [] : state.loadedSettingsFiles, incoming);
+        mergeWorkLibraryItems(replace ? getAddedWorkLibraryItems() : state.loadedSettingsFiles, incoming);
         if (replace) {
           workLibrarySelection.clear(); loadedSettingsSelectedId = '';
           state.loadedSettingsDirectoryHandle = null; state.loadedSettingsDirectoryUnavailable = false;
@@ -26311,7 +26200,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const sameFolder = previous === handle || !!previous && await previous.isSameEntry(handle);
       if (generation !== settingsDirectoryGeneration) return false;
       if (!sameFolder) { workLibrarySelection.clear(); loadedSettingsSelectedId = ''; }
-      mergeWorkLibraryItems(settingsItems, sameFolder ? state.loadedSettingsFiles.filter(function(item){ return item.savedGeneration === generation; }) : []);
+      mergeWorkLibraryItems(getAddedWorkLibraryItems().concat(settingsItems), sameFolder ? state.loadedSettingsFiles.filter(function(item){ return item.savedGeneration === generation; }) : []);
       state.loadedSettingsDirectoryHandle = handle; state.loadedSettingsDirectoryName = handle.name || '';
       state.loadedSettingsDirectoryUnavailable = false;
       refreshLoadedSettingsSelect(); saveSettingsJsonFolderCache();
@@ -26712,6 +26601,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function captureExportSnapshot() {
+      commitTypedCommand();
       if (flushPendingCommandInputRender()) flushQueuedRender();
       const model = getSyncedRenderModel();
       const snapshot = captureSheetSnapshot();
@@ -27078,6 +26968,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       const snapshot = cloneSheetData(settingsDocumentDefaults);
       SHEET_HEADER_INPUTS.concat(Object.values(SHEET_COMMAND_INPUTS)).forEach(function(id){ snapshot.inputs[id] = ''; });
       snapshot.inputs.seconds = '1'; snapshot.inputs.frames = '0';
+      snapshot.state.lang = state.lang;
       return snapshot;
     }
 
@@ -27091,7 +26982,6 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       payload = cloneSheetData(payload);
       const snapshot = withSheetSnapshot(createDocumentSnapshot(),function(){ return prepareCurrentSettingsPayload(payload); });
       withSheetSnapshot(snapshot,function(){
-        state.lang = normalizeLanguageCode(snapshot.inputs.languageSelect || 'ja');
         const model = getSyncedRenderModel();
         state.currentPreviewPage = Math.min(model.totalPages - 1,state.currentPreviewPage);
         prepareLoadedTextMemos(payload);
@@ -27671,6 +27561,14 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       requestCommandInputRender({ normalizeTextCommand:true });
     }
 
+    ['timelineCommandInput', 'timelineCommandCellView'].forEach(function(id){
+      const node = document.getElementById(id);
+      node.addEventListener('beforeinput', function(){
+        if (typedCommand?.node !== node || typedCommand.text !== node.value) typedCommand = { node:node, base:node.value };
+      });
+      node.addEventListener('input', function(){ if (typedCommand?.node === node) typedCommand.text = node.value; });
+      node.addEventListener('blur', commitTypedCommand);
+    });
     bindInput('timelineCommandInput', handleTimelineCommandInputChange);
     bindInput('dialogManual', function(){ applyLinkedEdit('dialogManual'); scheduleManualSourceRoleSync(); requestCommandInputRender(); });
     bindInput('cameraManual', function(){ applyLinkedEdit('cameraManual'); scheduleManualSourceRoleSync(); requestCommandInputRender(); });
@@ -27725,7 +27623,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
     setupDismissibleNotice('memoRightClickNotice', 'memoRightClick');
     openClipIntroNotice();
-    if (document.getElementById('cameraManual').value === DEFAULT_CAMERA_SAMPLE_LINE && !getTextMemoPageData(0).length) {
+    if (document.getElementById('cameraManual').value === DEFAULT_CAMERA_SAMPLE_LINE && !getStageTextMemos(0).length) {
       writeCameraLinesToMemo();
     }
     initContentHistory();
