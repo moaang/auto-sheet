@@ -10,7 +10,7 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Auto Sheet</title>
+  <title>MoArt Sheet</title>
   <style>
     :root {
       --bg: #f5f5f2;
@@ -1609,7 +1609,7 @@
     <div id="sidebarResizeHandle" class="panel-resize-handle" data-panel="sidebar" role="separator" aria-orientation="vertical" aria-label="Resize sidebar" data-ui-title="resizeSidebar"></div>
     <aside class="sidebar">
       <div class="topbar">
-        <h1 id="appTitle" class="title" role="button" tabindex="0" aria-haspopup="dialog" data-ui-title="updateHistory">Auto Sheet <span id="appVersionChip" class="ver-chip" aria-hidden="true"></span></h1>
+        <h1 id="appTitle" class="title" role="button" tabindex="0" aria-haspopup="dialog" data-ui-title="updateHistory">MoArt Sheet <span id="appVersionChip" class="ver-chip" aria-hidden="true"></span></h1>
         <div class="lang-wrap">
           <svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7.5"/><path d="M4.5 12h15M12 4.5c2.7 2.7 2.7 12.3 0 15-2.7-2.7-2.7-12.3 0-15Z"/></svg>
           <label for="languageSelect" data-ui-text="languageLabel">Language</label>
@@ -1936,7 +1936,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1101';
+    const APP_VERSION = '1102';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -2481,7 +2481,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     }
 
     function buildFeedbackPayload(message) {
-      return '[Auto Sheet ver' + APP_VERSION + ' / ' + (navigator.userAgent || '?') + ']\n' + message;
+      return '[MoArt Sheet ver' + APP_VERSION + ' / ' + (navigator.userAgent || '?') + ']\n' + message;
     }
 
     function updateFeedbackFormLinkHref() {
@@ -3105,6 +3105,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1102", "Now called MoArt Sheet", ["Auto Sheet is now called MoArt Sheet. The address, your saved settings and your sheet files all keep working. Batch export folders now start with “MoArtSheet_”.", "The TVPaint panel is still named AutoSheet."]],
         ["ver1101", "FI and FO on directions that end in a symbol", ["Choosing FI or FO for a direction that ends in a symbol, such as PAN→ or BG+, now draws the fade shape. Before, it stayed a ▲ mark."]],
         ["ver1100", "Better file matching in the cut folder report", ["The cut folder report now counts drawings named like A__0012, 0001_fix in a cel folder, or cut12_A1s under the right cel. Files such as BOOKA1_s or A1影 are no longer counted as drawing A1, and BG_1 is listed as a background."]],
         ["ver1099", "Camera direction text shows on the sheet", ["Directions between frame-number keys, such as 30k | PAN | 60k, now show their text on the sheet. Before, the text appeared only in the memo."]],
@@ -3324,6 +3325,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1102", "名前を MoArt Sheet に変更", ["Auto Sheet の名前を MoArt Sheet に変えました。URLはそのままで、保存済みの設定とシートのファイルもこれまでどおり使えます。一括書き出しのフォルダ名は「MoArtSheet_」で始まります。", "TVPaintパネルの名前は AutoSheet のままです。"]],
         ["ver1101", "記号で終わる指示のFI・FO", ["「PAN→」や「BG+」のように記号で終わる指示でFIやFOを選ぶと、図形で表示します。これまでは▲のままでした。"]],
         ["ver1100", "カットフォルダの照合を改善", ["カットフォルダの照合結果で、「A__0012」、セルのフォルダ内の「0001_fix」、「cut12_A1s」のような名前の絵を正しいセルに数えます。「BOOKA1_s」や「A1影」をA1の絵として数えることはなくなり、「BG_1」は背景として出ます。"]],
         ["ver1099", "カメラ指示の文字をシートに表示", ["「30k | PAN | 60k」のようにコマ番号の名前を使った指示も、文字がシートに出ます。これまではメモにしか出ませんでした。"]],
@@ -3543,6 +3545,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1102", "이름을 MoArt Sheet로 변경", ["Auto Sheet의 이름이 MoArt Sheet로 바뀌었습니다. 주소는 그대로이고 저장된 설정과 시트 파일도 전처럼 쓸 수 있습니다. 일괄 출력 폴더 이름은 「MoArtSheet_」로 시작합니다.", "TVPaint 패널의 이름은 AutoSheet 그대로입니다."]],
         ["ver1101", "기호로 끝나는 지시의 FI·FO", ["「PAN→」나 「BG+」처럼 기호로 끝나는 지시에서 FI나 FO를 고르면 도형으로 나옵니다. 전에는 ▲로 남았습니다."]],
         ["ver1100", "컷 폴더 대조 개선", ["컷 폴더 대조 결과에서 「A__0012」, 셀 폴더 안의 「0001_fix」, 「cut12_A1s」 같은 이름의 그림을 맞는 셀로 셉니다. 「BOOKA1_s」나 「A1影」을 A1 그림으로 세지 않고, 「BG_1」은 배경으로 나옵니다."]],
         ["ver1099", "카메라 지시 글을 시트에 표시", ["「30k | PAN | 60k」처럼 코마 번호 이름을 쓴 지시도 글이 시트에 나옵니다. 전에는 메모에만 나왔습니다."]],
@@ -3762,6 +3765,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1102", "更名为 MoArt Sheet", ["Auto Sheet 已更名为 MoArt Sheet。网址不变，已保存的设置和摄影表文件也可照常使用。批量导出的文件夹名称以「MoArtSheet_」开头。", "TVPaint 面板的名称仍为 AutoSheet。"]],
         ["ver1101", "以符号结尾的指示可使用 FI、FO", ["在「PAN→」或「BG+」这类以符号结尾的指示中选择 FI 或 FO 时，会显示为图形。以前仍显示为▲。"]],
         ["ver1100", "改进镜头文件夹核对", ["在镜头文件夹核对结果中，「A__0012」、图层文件夹内的「0001_fix」、「cut12_A1s」这类名称的画稿会计入正确的图层。「BOOKA1_s」或「A1影」不会再算作 A1 的画稿，「BG_1」会列为背景。"]],
         ["ver1099", "在摄影表上显示镜头指示文字", ["像「30k | PAN | 60k」这样使用帧编号名称的指示，文字也会显示在摄影表上。以前只显示在备注中。"]],
@@ -27045,7 +27049,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
     function makeBatchRunName() {
       const now = new Date();
       const stamp = now.getFullYear() + String(now.getMonth() + 1).padStart(2,'0') + String(now.getDate()).padStart(2,'0') + '_' + [now.getHours(),now.getMinutes(),now.getSeconds()].map(function(value){ return String(value).padStart(2,'0'); }).join('');
-      return 'AutoSheet_' + stamp;
+      return 'MoArtSheet_' + stamp;
     }
 
     const EXPORT_RENDER_RETRY_COUNT = 2;
