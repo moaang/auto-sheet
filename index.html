@@ -1936,7 +1936,7 @@
     const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/viewform?usp=header';
     const FEEDBACK_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfdry_8FH3Ouv2u7MOYgpGh7QIqBQdslT8McCT8czTJ2Lbjag/formResponse';
     const FEEDBACK_FORM_MESSAGE_ENTRY = 'entry.1858865602';
-    const APP_VERSION = '1099';
+    const APP_VERSION = '1100';
     (function(){ const chip = document.getElementById('appVersionChip'); if (chip) chip.textContent = 'v' + APP_VERSION; })();
     const USAGE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2Dr0BtQLFHvJW6z4ge2PHbL38mjRvxZ3NuKzTM-e7GK4p60lHW5TgDGpWU3bEpZwJYg/exec';
     const USAGE_GEO_ENDPOINT = 'https://ipapi.co/json/';
@@ -3105,6 +3105,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
 
     const updateLogRecentDocs = {
       en: [
+        ["ver1100", "Better file matching in the cut folder report", ["The cut folder report now counts drawings named like A__0012, 0001_fix in a cel folder, or cut12_A1s under the right cel. Files such as BOOKA1_s or A1影 are no longer counted as drawing A1, and BG_1 is listed as a background."]],
         ["ver1099", "Camera direction text shows on the sheet", ["Directions between frame-number keys, such as 30k | PAN | 60k, now show their text on the sheet. Before, the text appeared only in the memo."]],
         ["ver1098", "Fixes for sheet editing, camera memos and import", ["Editing several places on one command line keeps △ marks and cel transfers on the same drawings. ○ and × are converted even if you pause while typing. The number box in the dialogue sheet window accepts × too.", "Dragging a number or an inbetween dot keeps the blanks in the middle of the row. Dropping it above or below the paper returns it to its place. After typing, one click on a sheet cell opens its editor.", "Renaming a camera key keeps its scale. Adding a line before a direction with an edited memo no longer creates a second memo. Cel scales on a FIX section are written in the memo.", "Directions for different cels are no longer joined because their names match. Words that end in OL are not drawn as O.L. Choosing FI, FO or OL and going back restores the original text.", "When a cut folder has several sheets, their sheet images are not counted as cels, and names such as BOOK_1 and BOOKA are matched. If an import leaves memos on hidden pages, a notice says so.", "Saving a work you added updates it in the work list right away."]],
         ["ver1097", "Sheets with camera scales open again", ["Fixed a problem where a sheet with scales on two or more cels did not open.", "A direction after one with the same name at both ends shows its start name again."]],
@@ -3322,6 +3323,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "Camera marks, continuation lines and merged memos", ["Loading a settings file now rebuilds the camera column mark selectors. They used to keep the selectors from the file loaded before, so a line could show the wrong mark (a stray O.L) and any extra lines got no mark at all.", "The camera memo is now written automatically when a settings file is loaded, so there is no need to press the camera-to-memo button first.", "The vertical continuation line no longer breaks where two connected camera works meet: it runs through the boundary and the mark sits on top of it.", "When the mark style is a triangle, a junction now draws both marks (the end of the previous work and the start of the next one), because a triangle marks a single instant and cannot show a shared boundary. The dash style still shares one mark.", "Camera works that connect end to end now become a single memo line, for example \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\"."]],
       ],
       ja: [
+        ["ver1100", "カットフォルダの照合を改善", ["カットフォルダの照合結果で、「A__0012」、セルのフォルダ内の「0001_fix」、「cut12_A1s」のような名前の絵を正しいセルに数えます。「BOOKA1_s」や「A1影」をA1の絵として数えることはなくなり、「BG_1」は背景として出ます。"]],
         ["ver1099", "カメラ指示の文字をシートに表示", ["「30k | PAN | 60k」のようにコマ番号の名前を使った指示も、文字がシートに出ます。これまではメモにしか出ませんでした。"]],
         ["ver1098", "シート編集・カメラメモ・読み込みの不具合修正", ["コマンド入力欄で1行の複数箇所を続けて直しても、△とセル移動が同じ絵に残ります。入力の途中で止まっても○と×を変換します。セリフシート画面の番号欄も×を受け付けます。", "番号や動画点をドラッグしても、行の途中の空欄が残ります。用紙の上や下で離すと元の位置に戻ります。入力した後、シートのマスを1回押すだけで編集欄が開きます。", "カメラの名前を変えると倍率も一緒に移ります。直したメモがある指示の前に行を足しても、メモが重複しません。FIX区間のセルの倍率をメモに書きます。", "別のセルの指示が、名前が同じだけでつながることはありません。OLで終わる単語をO.Lとして描きません。FI・FO・OLを選んでから戻すと、元の文字に戻ります。", "カットフォルダにシートが複数あっても、シート画像をセルの絵に数えません。BOOK_1やBOOKAのような名前も対応する絵を見つけます。読み込みでページが減ってメモが隠れたときは知らせます。", "追加した作業を保存すると、作業リストにもすぐ反映します。"]],
         ["ver1097", "倍率付きのシートが開かない問題を修正", ["2つ以上のセルに倍率を付けたシートが開かなくなっていた問題を直しました。", "両端が同じ名前の指示の次の行でも、始まりの名前が出ます。"]],
@@ -3539,6 +3541,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "カメラ記号・持続線・メモの連結", ["設定ファイルを読み込んだときに、カメラ欄のマーク選択を作り直すようにしました。これまでは前に読み込んだファイルの選択が残り、間違ったマーク（不要なO.L）が表示されたり、増えた行にマークが出ないことがありました。", "設定ファイルを読み込んだ時点でカメラのメモを自動生成するようにしました。「カメラ→メモ」を押す必要はありません。", "つながっているカメラワークの境目で持続線が切れなくなりました。境目を貫いて1本で描かれ、マークはその上に乗ります。", "マークが三角の場合、境目に両方のマーク（前の動きの終わりと次の動きの始まり）を描くようにしました。三角は一瞬を指す記号で、共有された境目を表せないためです。ダッシュ（-）は従来どおり1つを共有します。", "端が接してつながるカメラワークは、1行のメモにまとめるようにしました（例：「・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr」）。"]],
       ],
       ko: [
+        ["ver1100", "컷 폴더 대조 개선", ["컷 폴더 대조 결과에서 「A__0012」, 셀 폴더 안의 「0001_fix」, 「cut12_A1s」 같은 이름의 그림을 맞는 셀로 셉니다. 「BOOKA1_s」나 「A1影」을 A1 그림으로 세지 않고, 「BG_1」은 배경으로 나옵니다."]],
         ["ver1099", "카메라 지시 글을 시트에 표시", ["「30k | PAN | 60k」처럼 코마 번호 이름을 쓴 지시도 글이 시트에 나옵니다. 전에는 메모에만 나왔습니다."]],
         ["ver1098", "시트 편집·카메라 메모·불러오기 결함 수정", ["명령 입력란에서 한 줄의 여러 곳을 이어서 고쳐도 △와 셀 이관이 같은 그림에 남습니다. 치다가 잠깐 멈춰도 ○와 ×가 바뀝니다. 대사 시트 창의 번호 칸도 ×를 받습니다.", "번호와 동화점을 끌 때 줄 가운데의 빈칸이 그대로 남습니다. 용지 위나 아래에 놓으면 원래 자리로 돌아갑니다. 글을 친 뒤 시트 칸을 한 번만 눌러도 편집칸이 열립니다.", "카메라 이름을 바꾸면 배율도 따라갑니다. 고친 메모가 있는 지시 앞에 줄을 더해도 메모가 겹쳐 생기지 않습니다. FIX 구간의 셀 배율을 메모에 적습니다.", "다른 셀의 지시가 이름이 같다고 이어지지 않습니다. OL로 끝나는 낱말을 O.L로 그리지 않습니다. FI·FO·OL을 골랐다가 되돌리면 글이 처음 그대로 돌아옵니다.", "컷 폴더에 시트가 여러 개여도 시트 그림을 셀 그림으로 세지 않고, BOOK_1이나 BOOKA 같은 이름도 짝을 찾습니다. 불러온 뒤 쪽이 줄어 가려진 메모가 있으면 알려 줍니다.", "추가한 작업을 저장하면 작업 목록에도 바로 반영합니다."]],
         ["ver1097", "배율이 있는 시트가 열리지 않던 문제 수정", ["셀 둘 이상에 배율이 있는 시트가 열리지 않던 문제를 고쳤습니다.", "양 끝 이름이 같은 지시의 다음 줄에도 시작 이름이 나옵니다."]],
@@ -3756,6 +3759,7 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         ["ver838", "카메라 표식·지속선·메모 연결", ["설정 파일을 불러올 때 카메라란의 표식 선택을 다시 만들도록 했습니다. 이전에는 먼저 불러온 파일의 선택이 남아서 엉뚱한 표식(불필요한 O.L)이 뜨거나, 늘어난 줄에는 표식이 아예 안 나오는 일이 있었습니다.", "설정 파일을 불러온 시점에 카메라 메모를 자동으로 생성합니다. \"카메라→메모\"를 누를 필요가 없습니다.", "이어지는 카메라워크의 경계에서 지속선이 끊기지 않습니다. 경계를 관통해 한 줄로 그려지고 표식이 그 위에 얹힙니다.", "표식이 삼각형일 때는 경계에 두 표식(앞 동작의 끝과 다음 동작의 시작)을 모두 그립니다. 삼각형은 한 순간을 가리키는 기호라 공유된 경계를 표현할 수 없기 때문입니다. 대시(-)는 종전대로 하나를 공유합니다.", "끝이 맞닿아 이어지는 카메라워크는 메모 한 줄로 합칩니다(예: \"・Ⓐ→Ⓑ PAN Ⓑ→Ⓒ T.B 100Fr→114Fr\")."]],
       ],
       zh: [
+        ["ver1100", "改进镜头文件夹核对", ["在镜头文件夹核对结果中，「A__0012」、图层文件夹内的「0001_fix」、「cut12_A1s」这类名称的画稿会计入正确的图层。「BOOKA1_s」或「A1影」不会再算作 A1 的画稿，「BG_1」会列为背景。"]],
         ["ver1099", "在摄影表上显示镜头指示文字", ["像「30k | PAN | 60k」这样使用帧编号名称的指示，文字也会显示在摄影表上。以前只显示在备注中。"]],
         ["ver1098", "修复摄影表编辑、镜头备注与导入的问题", ["在命令输入栏连续修改同一行的多处时，△和图层移交仍留在同一张画上。输入中途停顿也会转换○和×。台词表窗口的编号栏也可以输入×。", "拖动编号或动画点时，行中间的空格会保留。在纸张上方或下方松开会回到原位。输入后只需点一次摄影表格子就能打开编辑框。", "更改镜头名称时倍率会一起保留。在带有已修改备注的指示前添加一行，不会再生成重复备注。FIX 区间的图层倍率会写入备注。", "不同图层的指示不会因为名称相同而连在一起。以 OL 结尾的单词不会画成 O.L。选择 FI、FO、OL 后再改回，文字会恢复原样。", "镜头文件夹中有多张摄影表时，不会把摄影表图片算作画稿，BOOK_1、BOOKA 这样的名称也能对应。导入后页数减少而有备注被隐藏时会提示。", "保存已添加的作品时，作品列表会立即更新。"]],
         ["ver1097", "修复带倍率的摄影表无法打开的问题", ["修复了两个以上赛璐珞带有倍率时摄影表无法打开的问题。", "两端名称相同的指示之后，下一行也会显示开始名称。"]],
@@ -24134,8 +24138,8 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
       function embeddedCel(text) {
         for (let i = 0; i < labels.length; i++) {
           if (labels[i].length > 2) continue;
-          const m = new RegExp('(?:^|[_\\-\\s])' + labels[i].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + NUM + '(?=$|[_\\-\\s(])', 'i').exec(text);
-          if (m) return { layer:labels[i], number:m[1] };
+          const m = new RegExp('(?:^|[_\\-\\s])' + labels[i].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + NUM + '([A-Za-z][A-Za-z0-9]{0,7})?(?=$|[_\\-\\s(])', 'i').exec(text);
+          if (m) return { layer:labels[i], number:m[1], suffix:m[2] };
         }
         return null;
       }
@@ -24147,7 +24151,9 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         const label = plate[1].toUpperCase() + plate[2];
         if (!plate[3]) return Object.assign(out, { kind:'plate', layer:label });
         if (/^[A-Za-z][A-Za-z0-9]{0,7}$/.test(plate[3])) return Object.assign(out, { kind:'plate', layer:label, revision:plate[3] });
-        const shared = embeddedCel(plate[3]);
+        const numbered = /^[_\-\s]+0*(\d+(?:\.\d+)?)$/.exec(plate[3]);
+        if (numbered) return Object.assign(out, { kind:'plate', layer:label, number:numbered[1] });
+        const shared = /^[_\-\s]/.test(plate[3]) && embeddedCel(plate[3]);
         if (shared) return Object.assign(out, { kind:'cel', layer:shared.layer, number:shared.number, tail:plate[3] });
         return Object.assign(out, { kind:'unmapped', layer:label + plate[3] });
       }
@@ -24164,15 +24170,15 @@ const APP_PANEL_LAYOUT_STORAGE_KEY = 'autoSheetPanelLayout.v1';
         if (!upper.startsWith(labels[i])) continue;
         const rest = base.slice(labels[i].length);
         if (!rest) return Object.assign(out, { kind:'unresolved', layer:labels[i] });
-        const m = new RegExp('^[_\\-\\s]?' + NUM + '([A-Za-z][A-Za-z0-9]{0,7})?(.*)$').exec(rest);
-        if (m && (m[2] === undefined || !m[3] || /^[_\-\s]/.test(m[3]))) return cel(labels[i], m[1], m[2], m[3]);
+        const m = new RegExp('^[_\\-\\s]*' + NUM + '([A-Za-z][A-Za-z0-9]{0,7})?((?:[_\\-\\s(].*)?)$').exec(rest);
+        if (m) return cel(labels[i], m[1], m[2], m[3]);
       }
       if (parentLabel) {
-        const m = new RegExp('^' + NUM + '([A-Za-z][A-Za-z0-9]{0,7})?$').exec(base);
-        if (m) return cel(parentLabel, m[1], m[2], '');
+        const m = new RegExp('^' + NUM + '([A-Za-z][A-Za-z0-9]{0,7})?((?:[_\\-\\s(].*)?)$').exec(base);
+        if (m) return cel(parentLabel, m[1], m[2], m[3]);
       }
       const embedded = embeddedCel(base);
-      if (embedded) return cel(embedded.layer, embedded.number, '', '');
+      if (embedded) return cel(embedded.layer, embedded.number, embedded.suffix, '');
       const unknown = /^([A-Za-z]{1,4})[_\-\s]?0*(\d+(?:\.\d+)?)/.exec(stripped);
       if (unknown) return Object.assign(out, { kind:'unmapped', layer:unknown[1].toUpperCase(), number:unknown[2] });
       return out;
